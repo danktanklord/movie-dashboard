@@ -1,6 +1,46 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T14:55:18+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "One button now does it all: Upload to Github gathers the latest changes, shows the list, then uploads. Update Github is gone."
+                },
+                {
+                    "at":  "2026-12-31T14:47:42+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "The small line by the Github buttons now says whether the folder was updated or uploaded to Github, and when."
+                },
+                {
+                    "at":  "2026-12-31T14:42:08+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Added Link Github and Upload buttons. Anyone with a copy can upload to their own repository or fork."
+                },
+                {
+                    "at":  "2026-12-31T14:36:19+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "The button now says Update Github."
+                },
+                {
+                    "at":  "2026-12-31T14:33:06+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Moved the Update GitHub button to the top right, with a small last updated line."
+                },
+                {
+                    "at":  "2026-12-31T14:16:44+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Added an Update GitHub button that asks Claude to refresh the GitHub folder on this PC."
+                },
+                {
+                    "at":  "2026-12-31T14:14:40+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Questions and checks are now one section, For you to Action. The text under Test results is shorter."
+                },
+                {
+                    "at":  "2026-12-31T14:12:56+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "The change log and decision history are now collapsible lists near the bottom of the page."
+                },
+                {
                     "at":  "2026-12-31T14:11:29+10:00",
                     "area":  "GitHub folder",
                     "text":  "Made a separate GitHub-ready folder with a clean copy: neutral title and no films marked watched. The checks passed on it in Firefox and Chrome."
@@ -52,6 +92,21 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2026-12-31T14:38:35+10:00",
+                          "q":  "Where on Github should your project go?",
+                          "a":  "New public repository"
+                      },
+                      {
+                          "at":  "2026-12-31T14:38:35+10:00",
+                          "q":  "What should happen on your own page when you update?",
+                          "a":  "Two separate steps"
+                      },
+                      {
+                          "at":  "2026-12-31T14:38:34+10:00",
+                          "q":  "How should people link their Github account?",
+                          "a":  "Buttons on this page"
+                      },
                       {
                           "at":  "2026-12-31T14:08:06+10:00",
                           "q":  "What should I put in a GitHub-ready folder for your friends?",
@@ -199,30 +254,26 @@
 
                   ],
     "task":  {
-                 "title":  "Building a GitHub-ready folder",
-                 "started":  "2026-12-31T14:08:06+10:00",
-                 "finished":  "2026-12-31T14:11:29+10:00",
+                 "title":  "One Upload to Github button",
+                 "started":  "2026-12-31T14:54:40+10:00",
+                 "finished":  "2026-12-31T14:55:18+10:00",
                  "part":  0,
-                 "note":  "The GitHub folder is ready for you to upload.",
+                 "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Check what would become public",
+                                   "t":  "Merge the two buttons",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Build the folder",
+                                   "t":  "Test in Firefox and Chrome",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test both pages from it",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Confirm the originals are unchanged",
+                                   "t":  "Put it on the live page",
                                    "s":  "done"
                                }
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T14:11:29+10:00"
+    "updated":  "2026-12-31T14:55:18+10:00"
 }

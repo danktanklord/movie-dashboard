@@ -2,3 +2,5 @@
 project-dashboard/activity.json
 # Personal Claude settings
 .claude/settings.local.json
+# Your own Github link settings
+project-dashboard/github-local.json

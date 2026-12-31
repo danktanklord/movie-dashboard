@@ -35,3 +35,15 @@ The page changes only when Claude, or you, run `update.ps1`. Clicking an answer 
 ### Live "Doing now" line
 
 This needs a Claude Code hook, which is not switched on by default. To use it, copy the contents of `project-dashboard/hook-example.json` into `.claude/settings.local.json` in the main folder, then start Claude Code from that folder. If you already have that file, merge the `hooks` section in instead of replacing the file.
+
+### Upload your changes to Github
+
+The project page can send your changes to your own fork. You need a Github account, but not Claude or Git.
+
+1. Install Github's free command-line tool once: `winget install --id GitHub.cli --exact --source winget`
+2. Open the project page and choose **Link Github**. Sign in on Github's website with the code shown in the window that opens. The page never sees your password.
+3. Choose **Upload to Github**, then **Make my fork** the first time. Check the list of files, then choose **Upload now**.
+
+The page only uploads to the repository it shows you. The sign-in itself belongs to Github's tool and can reach your other repositories. To unlink, run `gh auth logout`.
+
+Uploading adds and replaces files. It never deletes files on Github, and it doesn't bring down changes made there. Your film ratings are saved in your browser and are not uploaded.

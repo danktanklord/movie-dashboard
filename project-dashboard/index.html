@@ -17,6 +17,14 @@ h1{font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1.15;margin:0 0 4p
 h2{font-size:18px;margin:24px 0 8px}
 h3{font-size:17px;margin:0}
 p{margin:0;color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#github{flex:none;max-width:45%;text-align:right}
+#github p{font-size:12px;margin-top:4px}
+#github .btns{margin:0;justify-content:flex-end}
+#ghpanel{margin-top:14px}
+#ghpanel ul{margin:4px 0 0;padding-left:20px}
+#ghpanel code{user-select:all}
+#ghpanel a{color:var(--hi)}
 #live{color:var(--mute)}
 .now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin:18px 0 8px}
 .now h2{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 2px}
@@ -51,7 +59,6 @@ input::placeholder{color:var(--mute);opacity:1}
 .row p{color:var(--ink);margin-top:4px}
 .row p.mute,.mute{color:var(--mute)}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 16px}
 #tests{background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:4px 12px;margin-top:8px}
 summary{cursor:pointer}
 summary h2{display:inline-block;margin:24px 0 8px}
@@ -68,17 +75,19 @@ td:not(:first-child),th:not(:first-child){width:88px}
 </head>
 <body>
 <header><div class="wrap">
- <h1>Movie project dashboard</h1><p id="live" role="status">Connecting…</p>
+ <div class="top"><h1>Movie project dashboard</h1><div id="github"><div class="btns"><button class="send" id="ghbtn" hidden>Link Github</button></div><p id="githubinfo" role="status"></p></div></div>
+ <p id="live" role="status">Connecting…</p>
+ <div class="ask" id="ghpanel" role="region" aria-label="Github upload" hidden></div>
  <div class="now"><div><h2 id="task">Loading…</h2><p id="note"></p><p id="doing"></p></div><div class="pct" id="pct" role="progressbar" aria-label="Progress of the current task" aria-valuemin="0" aria-valuemax="100"></div></div>
  <div id="meter"><i id="fill"></i></div>
  <ol id="steps"></ol>
 </div></header>
 <main class="wrap">
- <section><h2>Questions for you</h2><div id="questions"></div></section>
- <section><h2>Needs your testing</h2><div id="checks"></div></section>
- <div class="two"><section><h2>Change log</h2><div id="log"></div></section><section><h2>Decision history</h2><div id="decisions"></div></section></div>
+ <section><h2>For you to Action</h2><div id="questions"></div><div id="checks"></div><p class="mute" id="nothing" hidden>Nothing for you to do right now. New questions and things to test appear here.</p></section>
  <section><h2>Test results</h2><p class="mute" id="testinfo"></p><div id="tests"></div></section>
  <section id="answered" hidden><details id="answeredbox"><summary><h2>Checks you’ve answered (<span id="answeredn"></span>)</h2></summary><div id="answeredlist"></div></details></section>
+ <section><details id="logbox"><summary><h2>Change log (<span id="logn">0</span>)</h2></summary><div id="log"></div></details></section>
+ <section><details id="decbox"><summary><h2>Decision history (<span id="decn">0</span>)</h2></summary><div id="decisions"></div></details></section>
 </main>
 <script>
 {
@@ -102,8 +111,9 @@ function question(q){const box=el('div',null,'ask'),a=answerTo(q.id);box.append(
   if(q.multi){b.setAttribute('aria-pressed',chosen.has(o.label));b.onclick=()=>{chosen.has(o.label)?chosen.delete(o.label):chosen.add(o.label);b.setAttribute('aria-pressed',chosen.has(o.label))}}else b.onclick=()=>send(q.id,[o.label],'',box);opts.append(b)}
  const own=el('form',null,'own'),i=el('input'),s=el('button',q.multi?'Send choices':'Send my own answer','send');i.id='own-'+q.id;i.maxLength=1000;i.placeholder=q.multi?'Anything to add (optional)':'Or type your own answer';i.setAttribute('aria-label',i.placeholder);
  own.onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(q.multi||t)send(q.id,[...chosen],t||(chosen.size?'':'None of these'),box);else i.focus()};own.append(i,s);box.append(opts,own);return box}
-const drawQ=()=>{const qs=data.state.questions||[];$('questions').replaceChildren(...(qs.length?qs.map(question):[el('p','No questions right now. New ones appear here with buttons.','mute')]))};
-// Unanswered checks sit in "Needs your testing". Answered ones move to the collapsible list near the bottom and stay there while being changed.
+const empty=()=>{$('nothing').hidden=!!($('questions').children.length||$('checks').children.length)};
+const drawQ=()=>{const qs=data.state.questions||[];$('questions').replaceChildren(...qs.map(question));empty()};
+// Unanswered checks sit in "For you to Action", under any questions. Answered ones move to the collapsible list near the bottom and stay there while being changed.
 const unfolded=new Set();
 function checkForm(c,box){const i=el('input'),r=el('div',null,'btns');i.id='check-'+c.id;i.maxLength=1000;i.placeholder='What happened? (optional)';i.setAttribute('aria-label','What happened with: '+c.text);
  for(const v of['Works','Doesn’t work']){const b=el('button',v);b.onclick=()=>send(c.id,[v],i.value.trim(),box);r.append(b)}r.append(i);box.append(r)}
@@ -111,8 +121,33 @@ function check(c){const box=el('div',null,'row');box.append(el('strong',c.text))
 function answered(c){const a=answerTo(c.id),box=el('details',null,'row'),s=el('summary');box.open=unfolded.has(c.id);box.ontoggle=()=>box.open?unfolded.add(c.id):unfolded.delete(c.id);
  s.append(el('strong',c.text),el('span',[...a.value].join(', ')||'Answered','sent'));box.append(s);if(c.how)box.append(el('p',c.how,'mute'));box.append(el('p','You said: '+[...a.value,a.note].filter(Boolean).join('. ')+' ('+when(a.at)+')'));
  if(editing.has(c.id))checkForm(c,box);else{const r=el('div',null,'btns'),b=el('button','Change');b.onclick=()=>{editing.add(c.id);drawC();$('check-'+c.id).focus()};r.append(b);box.append(r)}return box}
-const drawC=()=>{const cs=data.state.checks||[],done=cs.filter(c=>answerTo(c.id)),todo=cs.filter(c=>!answerTo(c.id));$('checks').replaceChildren(...(todo.length?todo.map(check):[el('p','Nothing for you to test right now.','mute')]));
+const drawC=()=>{const cs=data.state.checks||[],done=cs.filter(c=>answerTo(c.id)),todo=cs.filter(c=>!answerTo(c.id));$('checks').replaceChildren(...todo.map(check));empty();
  $('answered').hidden=!done.length;$('answeredn').textContent=done.length;$('answeredlist').replaceChildren(...done.map(answered))};
+// "Link Github" and "Upload to Github" work without Claude: the page's own server runs Github's command-line tool.
+let ghOpen=false,ghErr='',ghAsked=false;
+async function gh(action,extra){ghErr='';if(action!='status')ghOpen=true;
+ try{const r=await fetch('/api/github',{method:'POST',headers:{'Content-Type':'application/json','X-Dash':'1'},body:JSON.stringify({action,...extra})});if(!r.ok)throw r.status;data.ghBusy=true}
+ catch(e){if(action!='status')ghErr=e==409?'Still busy with the last step. Try again in a moment.':e==400?'That name can’t be used. Use letters, numbers, dashes, dots and underscores.':'That didn’t start. The page’s server may be closed.'}ghDraw()}
+$('ghbtn').onclick=()=>gh(data.gh&&data.gh.login?'review':'link');
+const ghForm=(id,label,value,button,go)=>{const f=el('form',null,'own'),i=el('input');i.id=id;i.value=value;i.maxLength=140;i.setAttribute('aria-label',label);i.placeholder=label;f.onsubmit=e=>{e.preventDefault();i.value.trim()?go(i.value.trim()):i.focus()};f.append(i,el('button',button,'send'));return f};
+const ghList=(title,items)=>{const d=el('details'),u=el('ul');d.open=items.length<9;d.append(el('summary',title+' ('+items.length+')'));items.forEach(x=>u.append(el('li',x)));d.append(u);return d};
+function ghPanel(){const g=data.gh||{},busy=data.ghBusy,r=g.review,out=[],btns=el('div',null,'btns'),add=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;btns.append(b)},link=(t,u)=>{const a=el('a',t);a.href=u;a.target='_blank';a.rel='noopener';return a};
+ if(busy)out.push(el('h3','Working with Github'),el('p',g.view=='working'?g.text:'One moment'));
+ else if(g.view=='install'){const c=el('p');c.append(el('code','winget install --id GitHub.cli --exact --source winget'));out.push(el('h3','Install Github’s free tool first'),el('p','You only do this once. Open PowerShell from the Start menu, run this line, then come back and choose Try again.'),c,link('Or download it from Github','https://cli.github.com/'));add('Try again',()=>gh('link'),'send')}
+ else if(g.view=='linked'){out.push(el('h3',g.text),el('p','Nothing has been uploaded. Next, see what would change.'));add('See what will upload',()=>gh('review'),'send')}
+ else if(g.view=='choose'){const theirs=g.upstream&&g.upstream.split('/')[0]!=g.login;out.push(el('h3','Where should '+g.login+'’s copy go?'));
+  if(theirs){out.push(el('p','Make your own fork of '+g.upstream+'. It will be public if the original is.'));add('Make my fork',()=>gh('fork'),'send');out.push(btns)}
+  else out.push(el('p','Create a new public repository. Anyone can see it and fork it.'),ghForm('gh-new','Name for the new repository','movie-dashboard','Create public repository',v=>gh('create',{repo:v})));
+  out.push(el('p','Or use one you already have:'),ghForm('gh-use','owner/name or its Github link','','Use this one',v=>gh('use',{repo:v.replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').replace(/(\.git)?\/*$/,'')})))}
+ else if(g.view=='review'&&r){out.push(el('h3','Upload to '+g.target+'?'));if(g.text)out.push(el('p',g.text,'err'));out.push(el('p',(r.public?'This repository is public, so anyone will be able to see these files, including the answers and history on this page.':'This repository is private.')+' Your film ratings stay in your browser and aren’t uploaded.'));
+  if(r.added.length)out.push(ghList('Adds',r.added));if(r.changed.length)out.push(ghList('Replaces',r.changed));if(r.kept)out.push(el('p',r.kept+(r.kept==1?' other file':' other files')+' already on Github will be left as is.'));r.warn.forEach(w=>out.push(el('p',w,'err')));
+  add('Upload now',()=>gh('upload',{head:r.head,print:r.print}),'send')}
+ else if(g.view=='done')out.push(el('h3',g.text),link('Open it on Github',g.url));
+ else if(g.view=='error'){out.push(el('h3','That didn’t work'),el('p',g.text));if(g.login)add('Try again',()=>gh('review'),'send')}
+ if(ghErr)out.push(el('p',ghErr,'err'));if(!busy)add('Close',()=>{ghOpen=false;ghDraw();$('ghbtn').focus()});if(!btns.parentNode&&btns.children.length)out.push(btns);return out}
+function ghDraw(){if(data.ghBusy==null)return;const g=data.gh;$('ghbtn').hidden=false;$('ghbtn').textContent=g&&g.login?'Upload to Github':'Link Github';$('ghbtn').disabled=data.ghBusy;$('githubinfo').textContent=g&&g.uploaded?'Uploaded to Github '+when(g.uploaded):'';
+ $('ghpanel').hidden=!ghOpen;part('gh',[g,data.ghBusy,ghOpen,ghErr],()=>$('ghpanel').replaceChildren(...(ghOpen?ghPanel():[])));
+ if(!ghAsked){ghAsked=true;if(!data.ghBusy&&(!g||Date.now()-new Date(g.at)>600000))gh('status')}}
 const entry=(at,head,text)=>{const d=el('div',null,'row');d.append(el('div',head?when(at)+', '+head:when(at),'mute'),...[].concat(text));return d};
 function render(){const s=data.state;if(!s||!s.task){$('task').textContent='Nothing started yet';return}
  const st=s.task.steps,done=st.filter(x=>x.s=='done').length,cur=st.find(x=>x.s=='now'),open=(s.questions||[]).filter(q=>!answerTo(q.id)).length;
@@ -123,11 +158,11 @@ function render(){const s=data.state;if(!s||!s.task){$('task').textContent='Noth
  document.title=(open?'('+open+') ':'')+(s.status=='working'?p+'% ':'')+'Movie project dashboard';
  const relevant=list=>[list,(list||[]).map(q=>answerTo(q.id))];
  part('q',relevant(s.questions),drawQ);part('c',relevant(s.checks),drawC);
- part('log',s.log,()=>$('log').replaceChildren(...(s.log.length?s.log.map(x=>entry(x.at,x.area,el('p',x.text))):[el('p','No changes yet.','mute')])));
- part('dec',s.decisions,()=>$('decisions').replaceChildren(...(s.decisions.length?s.decisions.map(x=>entry(x.at,'',[el('p',x.q),el('strong',x.a)])):[el('p','No decisions yet.','mute')])));
- part('tests',s.tests,()=>{const t=s.tests;if(!t){$('tests').textContent='No tests yet.';return}const all=t.rows.flatMap(r=>r.slice(1)),n=v=>all.filter(x=>x==v).length;$('testinfo').textContent=`Last round ${when(t.at)}: ${n('Pass')} passed, ${n('Fail')} failed, ${n('Not tested')} not tested. ${t.info||''}`;
+ part('log',s.log,()=>{$('logn').textContent=s.log.length;$('log').replaceChildren(...(s.log.length?s.log.map(x=>entry(x.at,x.area,el('p',x.text))):[el('p','No changes yet.','mute')]))});
+ part('dec',s.decisions,()=>{$('decn').textContent=s.decisions.length;$('decisions').replaceChildren(...(s.decisions.length?s.decisions.map(x=>entry(x.at,'',[el('p',x.q),el('strong',x.a)])):[el('p','No decisions yet.','mute')]))});
+ part('tests',s.tests,()=>{const t=s.tests;if(!t){$('tests').textContent='No tests yet.';return}const all=t.rows.flatMap(r=>r.slice(1)),n=v=>all.filter(x=>x==v).length;$('testinfo').textContent=`Last round ${when(t.at)}: ${n('Pass')} passed, ${n('Fail')} failed, ${n('Not tested')} not tested.`;
   const tb=el('table'),h=el('tr');['Check',...t.cols].forEach(c=>h.append(el('th',c)));tb.append(h);t.rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>tr.append(el('td',c,i&&c!='Pass'?(c=='Fail'?'fail':'mute'):'')));tb.append(tr)});$('tests').replaceChildren(tb)});
- clock()}
+ ghDraw();clock()}
 function clock(){const s=data&&data.state;if(!online){$('live').textContent=data?'Not live: connection lost. Showing the last known progress.':'Can’t connect. Claude’s app may be closed.';return}if(!s)return;
  const v=data.activity;$('doing').textContent=v?(v.running?'Doing now: ':'Last action: ')+v.text+', '+ago(v.at):'';
  const quiet=s.status=='working'&&Date.now()-new Date(s.updated)>180000;$('live').textContent='Live. Last update '+ago(s.updated)+(quiet?'. Claude may be on a long step or may have stopped.':'')}
