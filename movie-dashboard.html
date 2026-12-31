@@ -133,7 +133,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 #stremiostate{margin-top:8px;color:var(--ink)}
 #setup .addon .note{font-size:13px;color:var(--ink)}
 #getapp,#backup{margin-top:10px;padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
-#setup #appstate,#setup #backupstate{margin-top:8px}#appstate:empty,#backupstate:empty{display:none}
+#approw,#backup>.row:not(#backuprow){justify-content:flex-end}#setup #appstate,#setup #backupstate{margin-top:8px}#appstate:empty,#backupstate:empty{display:none}
 #watchrow{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;text-align:center}
 #watchhint:empty{display:none}
 #watchmovies{background:var(--tag);color:#14213d;font-weight:600}
@@ -17039,7 +17039,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 09:49:52',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 09:59:00',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
