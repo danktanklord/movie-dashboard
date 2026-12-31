@@ -26,3 +26,29 @@
 {"id":"page-colours","value":["Charcoal movies, plum TV"],"note":"","at":"2026-12-31T18:48:40+10:00"}
 {"id":"update-how","value":["Updater + notice on page"],"note":"","at":"2026-12-31T19:08:56+10:00"}
 {"id":"package-how","value":["Website, installable as an app"],"note":"","at":"2026-12-31T19:26:53+10:00"}
+{"id":"acct-host","value":["Stay on Github, sign in with Google"],"note":"","at":"2026-12-31T21:27:11+10:00"}
+{"id":"acct-signup","value":["Username, password and email"],"note":"","at":"2026-12-31T21:27:20+10:00"}
+{"id":"acct-who","value":["Anyone"],"note":"","at":"2026-12-31T21:27:58+10:00"}
+{"id":"acct-optional","value":["Yes, accounts are optional"],"note":"","at":"2026-12-31T21:28:49+10:00"}
+{"id":"acct-save","value":["Everything"],"note":"","at":"2026-12-31T21:29:02+10:00"}
+{"id":"acct-show","value":["Favourites","Recently watched","Their star ratings","Their shortlist"],"note":"Also include their friends list, so you can find more movies from friends of friends","at":"2026-12-31T21:29:37+10:00"}
+{"id":"acct-friends","value":["Follow without asking"],"note":"","at":"2026-12-31T21:29:45+10:00"}
+{"id":"acct-friends","value":[],"note":"Follow without asking, but give people the power on their profiles to block people from following them","at":"2026-12-31T21:30:10+10:00"}
+{"id":"acct-link","value":["Anyone with the link"],"note":"","at":"2026-12-31T21:30:19+10:00"}
+{"id":"acct-login","value":["Username, password and email"],"note":"","at":"2026-12-31T21:34:49+10:00"}
+{"id":"acct-login","value":[],"note":"Option 2, but also setup a redirect from the old github link to the new firebase link so that people with the old link either land on the new website or a landing page saying something like we have moved and then click here to go to the new website","at":"2026-12-31T21:35:08+10:00"}
+{"id":"acct-block","value":["Blocking, plus a private switch"],"note":"","at":"2026-12-31T21:35:12+10:00"}
+{"id":"acct-friendlist","value":["Anyone with the link"],"note":"","at":"2026-12-31T21:35:19+10:00"}
+{"id":"acct-name","value":["movieshelf.web.app"],"note":"","at":"2026-12-31T21:35:58+10:00"}
+{"id":"acct-moved","value":["Show a “We’ve moved” page"],"note":"","at":"2026-12-31T21:36:10+10:00"}
+{"id":"acct-plan","value":["Yes, start with Firebase setup"],"note":"","at":"2026-12-31T21:38:39+10:00"}
+{"id":"fb-where","value":["A real mix"],"note":"","at":"2026-12-31T21:54:16+10:00"}
+{"id":"fb-login","value":["Yes, Email/Password is on"],"note":"","at":"2026-12-31T21:57:12+10:00"}
+{"id":"fb-db","value":["Yes, in the United States (nam5)"],"note":"","at":"2026-12-31T22:01:08+10:00"}
+{"id":"fb-tools","value":["Yes, download both"],"note":"","at":"2026-12-31T22:03:02+10:00"}
+{"id":"fb-signin","value":["Yes, I’m logged in"],"note":"","at":"2026-12-31T22:07:47+10:00"}
+{"id":"acct-keep","value":["They stay, and can be removed"],"note":"","at":"2026-12-31T22:10:20+10:00"}
+{"id":"acct-live","value":["Yes, put accounts live"],"note":"","at":"2026-12-31T23:27:59+10:00"}
+{"id":"acct-when","value":["Only the date"],"note":"","at":"2026-12-31T23:28:07+10:00"}
+{"id":"acct-ignored","value":["Yes, show the rating"],"note":"","at":"2026-12-31T23:28:25+10:00"}
+{"id":"acct-youlike","value":["Remove it"],"note":"","at":"2026-12-31T23:28:43+10:00"}

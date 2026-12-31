@@ -161,7 +161,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <body>
 <main>
 <div id="update" role="status" hidden></div>
-<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
+<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button><button id="acctbtn" class="acct-open" hidden>Account</button></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
 <div id="picked" aria-live="polite"></div>
@@ -16966,8 +16966,9 @@ $('filter').onkeydown=e=>{if(e.key=='Escape'&&!$('filterbox').hidden){openFilter
 function shown(){const status=showing;return S.F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&inLang(f)&&($('sort').value!='ign'||isIgnored(f))&&(status=='all'||(status=='fav'?isFav(f):state(f)==status)))}
 let limit=24,lastKey='';
 function draw(){
+ window.accountShelf?.changed();
  const seen=S.F.filter(f=>state(f)!='new').length;
- $('sum').textContent=`${S.F.length.toLocaleString()} ${S.many} on the shelf, ${seen} watched.`+(S==MOVIE?' You like action, comedy and sci-fi from 1990 onwards.':'');
+ $('sum').textContent=`${S.F.length.toLocaleString()} ${S.many} on the shelf, ${seen} watched.`;
  $('bars').replaceChildren(...G.map((g,i)=>{const n=S.F.filter(f=>f[2].includes(gkey(i))).length,d=document.createElement('div');d.className='bar';d.append(btn(g,picks.has(i),()=>{picks.has(i)?picks.delete(i):picks.add(i);draw()}),document.createElement('i'),String(n));d.children[1].style.width=n/(S.F.length||1)*100+'%';return d}));
  const status=showing;$('filterbtn').textContent=$('filterbtn').title=SHOW[status]+(langs.size?': '+(langs.size>2?langs.size+' languages':[...langs].join(', ')):'');$('nolang').hidden=!langs.size;$('listname').textContent=$('sort').value=='ign'?'Ignored '+S.many:status=='fav'?'Favourites':S.list;
  const by={az:(a,b)=>a[0].localeCompare(b[0]),new:(a,b)=>b[1]-a[1],old:(a,b)=>a[1]-b[1],date:(a,b)=>(rec(b).d||0)-(rec(a).d||0),rate:(a,b)=>rec(b).r-rec(a).r,ign:(a,b)=>ignored.findIndex(x=>x.t==K(a))-ignored.findIndex(x=>x.t==K(b))}[$('sort').value];
@@ -17059,13 +17060,14 @@ function readBackup(j){const isObj=x=>x&&typeof x=='object'&&!Array.isArray(x);i
 // Saves everything or nothing, so a full or blocked store can't leave half an import behind.
 function useData(d){const keys=Object.keys(d);let old;try{old=keys.map(k=>localStorage.getItem(k));keys.forEach(k=>localStorage.setItem(k,JSON.stringify(d[k])))}catch(e){try{if(old)keys.forEach((k,i)=>old[i]===null?localStorage.removeItem(k):localStorage.setItem(k,old[i]))}catch(e){}return false}
  saved=d.shelf;favs=d.shelfFavourites;watching=d.shelfWatching;ignored=d.shelfIgnored;draw();return true}
+function gone(from,to){const shelf={...to.shelf};for(const t of Object.keys(from.shelf))if(!shelf[t])shelf[t]={w:false,r:0,d:0};return{...to,shelf}}
 function backupSay(text,...buttons){$('backupstate').textContent=text;$('backuprow').replaceChildren(...buttons)}
 $('export').onclick=()=>{const day=new Date(),pad=n=>String(n).padStart(2,'0'),name=`movie-shelf-backup-${day.getFullYear()}-${pad(day.getMonth()+1)}-${pad(day.getDate())}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'movie-shelf',version:1,saved:day.toISOString(),data:mine()})],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);backupSay(`Your browser is saving ${name}. Look in your downloads.`)};
 $('import').onclick=()=>$('importfile').click();
 $('importfile').onchange=async()=>{const file=$('importfile').files[0];$('importfile').value='';if(!file)return;let b;try{if(file.size>2e7)throw new Error('too big');b=readBackup(JSON.parse(await file.text()))}catch(e){backupSay('That file isn’t a backup from this page, so nothing was changed.');return}
- const n=Object.values(b.shelf).filter(isDone).length,before=mine(),finish=(d,text)=>{if(!useData(d))return backupSay('Your browser couldn’t save the import, so nothing was changed.');const u=plain('Undo import',()=>backupSay(useData(before)?'Import undone.':'Your browser couldn’t undo the import.'));backupSay(text,u);u.focus()};
+ const n=Object.values(b.shelf).filter(isDone).length,before=mine(),finish=(d,text)=>{if(!useData(d))return backupSay('Your browser couldn’t save the import, so nothing was changed.');const u=plain('Undo import',()=>backupSay(useData(gone(d,before))?'Import undone.':'Your browser couldn’t undo the import.'));backupSay(text,u);u.focus()};
  const add=plain('Add to mine',()=>{const d={...b,shelf:{...before.shelf,...b.shelf}};for(const[t,v]of Object.entries(before.shelf))if(isDone(v)&&(v.r||!d.shelf[t]?.r))d.shelf[t]=v;for(const k of['shelfFavourites','shelfWatching','shelfIgnored'])d[k]=[...before[k],...b[k].filter(x=>!before[k].some(y=>y.t==x.t))];finish(d,'Added. Where both had a rating, yours was kept.')});add.className='go';
- const swap=plain('Replace mine',()=>{const d={...b,shelf:{...b.shelf}};F.forEach(f=>{if(f[3]&&!d.shelf[f[0]])d.shelf[f[0]]={w:false,r:0,d:0}});finish(d,'Replaced with the backup.')});
+ const swap=plain('Replace mine',()=>{const d={...b,shelf:{...b.shelf}};F.forEach(f=>{if(f[3]&&!d.shelf[f[0]])d.shelf[f[0]]={w:false,r:0,d:0}});finish(gone(before,d),'Replaced with the backup.')});
  backupSay(`This backup has ${n} watched or rated, ${b.shelfFavourites.length} favourites, ${b.shelfWatching.length} on the shortlist and ${b.shelfIgnored.length} ignored. Add it to what you have here, or replace what you have?`,add,swap,plain('Cancel',()=>{backupSay('Import cancelled. Nothing was changed.');$('import').focus()}));add.focus()};
 // Taskbar and desktop. Chrome and Edge let a button open their install box. Firefox doesn't, so there the button shows where to click.
 let installBox=null;
@@ -17083,7 +17085,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 11:13:16',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 13:31:06',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
@@ -17106,6 +17108,12 @@ function setSide(to){if(to==S)return;S.recent=recent;S=to;recent=S.recent;
 $('sides').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSide(b.dataset.side=='tv'?TV:MOVIE);try{localStorage.setItem('shelfSide',S.id)}catch(e){}};
 draw();
 try{if(localStorage.getItem('shelfSide')=='tv')setSide(TV)}catch(e){}
+</script>
+<script type="module">
+if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.all([import('./accounts.js'),import('./accounts-config.js'),new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='accounts.css';l.onload=ok;l.onerror=no;document.head.append(l)})]).then(([{startAccounts},{config,options}])=>{
+ window.accountShelf=startAccounts({config,...options,button:$('acctbtn'),apply(d){if(!useData(d))return false;MOVIE.recent=d.shelfRecent;TV.recent=d.shelfTvRecent;recent=S.recent;undo=null;armed=false;label();return true}});
+ $('acctbtn').hidden=false;
+}).catch(e=>console.warn('Accounts are not available',e));
 </script>
 </body>
 </html>

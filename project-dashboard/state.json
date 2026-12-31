@@ -1,6 +1,51 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T23:27:33+10:00",
+                    "area":  "Profiles",
+                    "text":  "Login screens built and joined to a copy of the page. All 76 account tests and the older movie tests pass in Firefox and Chrome"
+                },
+                {
+                    "at":  "2026-12-31T22:26:20+10:00",
+                    "area":  "Profiles",
+                    "text":  "Security rules written. All 333 allowed-action and break-in tests pass on this PC. Not on the real database yet"
+                },
+                {
+                    "at":  "2026-12-31T22:09:30+10:00",
+                    "area":  "Profiles",
+                    "text":  "Current site uploaded to your-movieshelf.web.app and tested in Firefox and Chrome. The Github site is unchanged"
+                },
+                {
+                    "at":  "2026-12-31T22:06:11+10:00",
+                    "area":  "Profiles",
+                    "text":  "Firebase upload tool and Java 25 downloaded, and both match their publishers fingerprints"
+                },
+                {
+                    "at":  "2026-12-31T22:01:45+10:00",
+                    "area":  "Profiles",
+                    "text":  "Firebase setup finished: address, logins, locked database and web app"
+                },
+                {
+                    "at":  "2026-12-31T22:01:23+10:00",
+                    "area":  "Profiles",
+                    "text":  "Database created in the United States (nam5)"
+                },
+                {
+                    "at":  "2026-12-31T21:57:40+10:00",
+                    "area":  "Profiles",
+                    "text":  "Email and password logins turned on in Firebase"
+                },
+                {
+                    "at":  "2026-12-31T21:54:10+10:00",
+                    "area":  "Profiles",
+                    "text":  "Firebase project created and the address your-movieshelf.web.app set up. Nothing is uploaded there yet"
+                },
+                {
+                    "at":  "2026-12-31T21:50:47+10:00",
+                    "area":  "Profiles",
+                    "text":  "Firebase project ID is your-movieshelf, so the new address is planned as your-movieshelf.web.app instead of movieshelf.web.app"
+                },
+                {
                     "at":  "2026-12-31T21:13:16+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Shorter language list using primary languages, plus language filter and restrict in Refine Recommendations"
@@ -308,6 +353,131 @@
             ],
     "decisions":  [
                       {
+                          "at":  "2026-12-31T23:29:26+10:00",
+                          "q":  "4. Every visitor sees “You like action, comedy and sci-fi from 1990 onwards”. What should happen to it?",
+                          "a":  "Remove it"
+                      },
+                      {
+                          "at":  "2026-12-31T23:29:26+10:00",
+                          "q":  "3. If someone rated a title and also chose “do not show this again”, should it be on their profile?",
+                          "a":  "Yes, show the rating"
+                      },
+                      {
+                          "at":  "2026-12-31T23:29:26+10:00",
+                          "q":  "2. What should Recently watched show on a profile?",
+                          "a":  "Only the date"
+                      },
+                      {
+                          "at":  "2026-12-31T23:29:26+10:00",
+                          "q":  "1. Can Claude put accounts live on your-movieshelf.web.app?",
+                          "a":  "Yes, put accounts live"
+                      },
+                      {
+                          "at":  "2026-12-31T22:11:01+10:00",
+                          "q":  "When someone turns their profile private, what happens to people already following them?",
+                          "a":  "They stay, and can be removed"
+                      },
+                      {
+                          "at":  "2026-12-31T22:08:11+10:00",
+                          "q":  "Have you logged in to the Firebase tool?",
+                          "a":  "Yes, logged in"
+                      },
+                      {
+                          "at":  "2026-12-31T22:03:24+10:00",
+                          "q":  "Can Claude download two free tools to this PC?",
+                          "a":  "Yes, download both"
+                      },
+                      {
+                          "at":  "2026-12-31T22:01:23+10:00",
+                          "q":  "Have you created the database?",
+                          "a":  "Yes, in the United States (nam5)"
+                      },
+                      {
+                          "at":  "2026-12-31T21:57:40+10:00",
+                          "q":  "2. Have you turned on logins in Firebase?",
+                          "a":  "Yes, Email/Password is on"
+                      },
+                      {
+                          "at":  "2026-12-31T21:57:40+10:00",
+                          "q":  "1. Where will most people using the site live?",
+                          "a":  "A real mix"
+                      },
+                      {
+                          "at":  "2026-12-31T21:54:10+10:00",
+                          "q":  "Did you get your-movieshelf.web.app?",
+                          "a":  "Yes. The Firebase page shows the site is set up at your-movieshelf.web.app"
+                      },
+                      {
+                          "at":  "2026-12-31T21:38:54+10:00",
+                          "q":  "3. Are you happy with the plan for profiles?",
+                          "a":  "Yes, start with Firebase setup"
+                      },
+                      {
+                          "at":  "2026-12-31T21:38:54+10:00",
+                          "q":  "2. What should the old Github link do?",
+                          "a":  "Show a \"We have moved\" page"
+                      },
+                      {
+                          "at":  "2026-12-31T21:38:54+10:00",
+                          "q":  "1. What should the new web address be?",
+                          "a":  "movieshelf.web.app"
+                      },
+                      {
+                          "at":  "2026-12-31T21:35:49+10:00",
+                          "q":  "1. Who can see someone’s friends list?",
+                          "a":  "Anyone with the link"
+                      },
+                      {
+                          "at":  "2026-12-31T21:35:39+10:00",
+                          "q":  "2. How private can someone make their profile?",
+                          "a":  "Blocking, plus a private switch"
+                      },
+                      {
+                          "at":  "2026-12-31T21:35:39+10:00",
+                          "q":  "1. How should people log in?",
+                          "a":  "Username, password and email, on Firebase hosting. The old Github link sends people to the new site or to a page saying we have moved"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "8. When someone shares their profile link, who can open it?",
+                          "a":  "Anyone with the link"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "7. How do people become friends?",
+                          "a":  "Follow without asking, but people can block others from following them"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "6. What should friends see on a profile? Pick all you want.",
+                          "a":  "Favourites, recently watched, star ratings and shortlist. Also their friends list, to find more movies from friends of friends"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "5. What should be saved to someone’s account?",
+                          "a":  "Everything"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "4. Can people use the site without an account?",
+                          "a":  "Yes, accounts are optional"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "3. Who can create an account?",
+                          "a":  "Anyone"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "2. What should people sign up with?",
+                          "a":  "Username, password and email (clashes with the hosting answer, so asked again)"
+                      },
+                      {
+                          "at":  "2026-12-31T21:30:42+10:00",
+                          "q":  "1. Where should the site with logins live?",
+                          "a":  "Stay on Github, sign in with Google (clashes with the sign-up answer, so asked again)"
+                      },
+                      {
                           "at":  "2026-12-31T19:27:43+10:00",
                           "q":  "How should people get the movie dashboard?",
                           "a":  "Website, installable as an app"
@@ -589,34 +759,38 @@
                                ]
                            ]
               },
-    "questions":  [
-
-                  ],
     "task":  {
-                 "title":  "Primary languages, and languages in Refine",
-                 "started":  "2026-12-31T21:09:06+10:00",
+                 "title":  "Profiles and friends",
+                 "started":  "2026-12-31T21:38:54+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Uploading, then checking the live site",
+                 "note":  "Tests pass. Turning on the security rules, then putting accounts live",
                  "steps":  [
                                {
-                                   "t":  "Check the language data",
+                                   "t":  "Set up Firebase",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Build it on a copy",
+                                   "t":  "Move the site",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test in Firefox and Chrome",
+                                   "t":  "Add accounts",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Save, upload and check the website",
+                                   "t":  "Add profiles and following",
                                    "s":  "now"
+                               },
+                               {
+                                   "t":  "Add friends activity",
+                                   "s":  "todo"
                                }
                            ]
              },
+    "questions":  [
+
+                  ],
     "status":  "working",
-    "updated":  "2026-12-31T21:13:16+10:00"
+    "updated":  "2026-12-31T23:31:06+10:00"
 }
