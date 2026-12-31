@@ -16445,7 +16445,7 @@ $('addonlist').replaceChildren(...ADDONS.map(([name,about,url,text,note])=>{cons
 stremioStep('start');addonState();
 $('setupbtn').onclick=()=>$('setup').showModal();
 $('setupclose').onclick=()=>$('setup').close();
-$('watchmovies').onclick=()=>{$('setup').close();$('listname').scrollIntoView()};
+$('watchmovies').onclick=()=>{$('setup').close();scrollTo(0,0)};
 $('setup').onclick=e=>{if(e.target==$('setup')){const r=$('setup').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('setup').close()}};
 let undo=null,armed=false;
 function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}}

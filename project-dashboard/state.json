@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T17:10:18+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Watch Movies in Setup now goes to the top of the page"
+                },
+                {
                     "at":  "2026-12-31T17:03:13+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Film library grown from 671 to 15,423 films (1990 to 2027), six new genres, descriptions load as you scroll"
@@ -449,34 +454,30 @@
                                ]
                            ]
               },
+    "questions":  [
+
+                  ],
     "task":  {
-                 "title":  "Bigger film library, 1990 to 2027",
-                 "started":  "2026-12-31T16:34:26+10:00",
-                 "finished":  "2026-12-31T17:03:13+10:00",
+                 "title":  "Watch Movies goes to the top of the page",
+                 "started":  "2026-12-31T17:09:29+10:00",
+                 "finished":  "2026-12-31T17:10:18+10:00",
                  "part":  0,
-                 "note":  "Bigger film library saved. Refresh the movie dashboard to see it",
+                 "note":  "Saved. Refresh the movie dashboard to see it",
                  "steps":  [
                                {
-                                   "t":  "Count films and test limits",
+                                   "t":  "Look at the button",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Your choices",
+                                   "t":  "Change and test on a copy",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Gather and check the films",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Add, test and update the real file",
+                                   "t":  "Save to the real file",
                                    "s":  "done"
                                }
                            ]
              },
-    "questions":  [
-
-                  ],
     "status":  "done",
-    "updated":  "2026-12-31T17:03:13+10:00"
+    "updated":  "2026-12-31T17:10:18+10:00"
 }
