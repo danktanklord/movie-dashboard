@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:21:52+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Temporary \"this is a test\" message under the title, for trying the updater"
+                },
+                {
                     "at":  "2026-12-31T19:18:28+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Update button in the top left checks for a new version, or says you are up to date"
@@ -508,22 +513,14 @@
 
                   ],
     "task":  {
-                 "title":  "Update button in the top left",
-                 "started":  "2026-12-31T19:15:03+10:00",
-                 "finished":  "2026-12-31T19:18:28+10:00",
+                 "title":  "Test message for the updater",
+                 "started":  "2026-12-31T19:21:29+10:00",
+                 "finished":  "2026-12-31T19:21:52+10:00",
                  "part":  0,
-                 "note":  "Saved. Click Upload to Github to send it to your friends",
+                 "note":  "Saved. Click Upload to Github, then have your friend check for updates",
                  "steps":  [
                                {
-                                   "t":  "Check how to ask Github",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Add it on a copy",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test and look at both sides",
+                                   "t":  "Add it on a copy and test",
                                    "s":  "done"
                                },
                                {
@@ -533,5 +530,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T19:18:28+10:00"
+    "updated":  "2026-12-31T19:21:52+10:00"
 }

@@ -111,7 +111,7 @@ main>.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 main>.head h1{grid-column:2;margin:0;text-align:center}
 main>.head #setupbtn{grid-area:1/3;justify-self:end;margin:0}
 main>.head #updatebtn{grid-area:1/1;justify-self:start;margin:0}
-main>.head #sides{grid-area:2/1/3/4;justify-self:center}
+main>.head #testnote{grid-area:2/1/3/4;margin:0;text-align:center}main>.head #sides{grid-area:3/1/4/4;justify-self:center}
 @media(max-width:420px){main>.head h1{font-size:22px}main>.head #updatebtn,main>.head #setupbtn{padding:6px 7px;font-size:14px}}
 #sides button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -142,7 +142,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <body>
 <main>
 <div id="update" role="status" hidden></div>
-<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
+<div class="head"><h1>My Movie shelf</h1><p id="testnote">this is a test</p><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
 <div id="picked" aria-live="polite"></div>
@@ -17001,7 +17001,7 @@ document.addEventListener('click',e=>{if(e.target.id!='clearshort'&&sure)ask(fal
 $('watching').onscroll=arrows;addEventListener('resize',arrows);
 $('more').onclick=()=>{limit+=24;draw()};
 // The upload to Github fills in v, so only downloaded copies have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 09:18:59',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 09:21:58',repo:'danktanklord/movie-dashboard'};
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  return fresh?get(`https://api.github.com/repos/${UPDATE.repo}/contents/version.txt`,{headers:{Accept:'application/vnd.github.raw+json'}}).catch(raw):raw()}
 function notice(...text){const p=document.createElement('p'),x=plain('✕',()=>{$('update').hidden=true;$('updatebtn').focus()});p.append(...text);x.setAttribute('aria-label','Close update notice');x.style.padding='2px 9px';$('update').hidden=false;$('update').replaceChildren(p,x)}
