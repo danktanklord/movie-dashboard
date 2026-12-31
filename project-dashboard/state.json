@@ -1,6 +1,21 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T01:04:25+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The Find a friend box no longer gets your email filled in"
+                },
+                {
+                    "at":  "2027-01-01T01:00:00+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The Friends pop-up is now a page, and you can choose up to 8 top friends for your profile"
+                },
+                {
+                    "at":  "2027-01-01T00:34:54+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "New header: Setup on the left with Update inside it, Login or View my profile with a dropdown on the right"
+                },
+                {
                     "at":  "2027-01-01T00:11:30+10:00",
                     "area":  "Website",
                     "text":  "The old Github link now shows We have moved. Checked live in Firefox and Chrome"
@@ -397,6 +412,146 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T01:20:37+10:00",
+                          "q":  "Badges are ready. Should they go live?",
+                          "a":  "Yes, put them live"
+                      },
+                      {
+                          "at":  "2027-01-01T01:07:46+10:00",
+                          "q":  "Pending invites 3. How should someone notice a new invite?",
+                          "a":  "A number on the arrow and a small message"
+                      },
+                      {
+                          "at":  "2027-01-01T01:07:46+10:00",
+                          "q":  "Pending invites 2. When should Pending invites show in the dropdown?",
+                          "a":  "Always. With no invites, hovering turns the text into Start watch party, and clicking starts one"
+                      },
+                      {
+                          "at":  "2027-01-01T01:07:46+10:00",
+                          "q":  "Pending invites 1. Who can a host invite by name?",
+                          "a":  "Anyone, by username"
+                      },
+                      {
+                          "at":  "2027-01-01T01:07:46+10:00",
+                          "q":  "Which should be built first, badges or the watch party?",
+                          "a":  "Badges, then the watch party"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:35+10:00",
+                          "q":  "Badges 9. Which extra badges do you want to start with?",
+                          "a":  "World tour, Superfan, Good company, Time traveller, Genre hopper"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:35+10:00",
+                          "q":  "Badges 8. Do people need to be logged in to earn badges?",
+                          "a":  "Yes, logged in only"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:35+10:00",
+                          "q":  "Badges 7. What counts as one use of the suggestions?",
+                          "a":  "One click, at most one every 10 seconds"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:34+10:00",
+                          "q":  "Badges 6. Do TV shows count?",
+                          "a":  "Separate badges for TV shows"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:34+10:00",
+                          "q":  "Badges 5. What happens when you earn one?",
+                          "a":  "A small message on the page"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:34+10:00",
+                          "q":  "Badges 4. Should badges have tiers?",
+                          "a":  "Yes, bronze, silver and gold"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:34+10:00",
+                          "q":  "Badges 3. Which design do you like?",
+                          "a":  "Style B: cinema tickets"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:34+10:00",
+                          "q":  "Badges 2. Who can see badges on a profile?",
+                          "a":  "Everything, same as my profile"
+                      },
+                      {
+                          "at":  "2027-01-01T01:04:25+10:00",
+                          "q":  "Have you tried the Friends page, and do you approve stage 1?",
+                          "a":  "Approved, start stage 2"
+                      },
+                      {
+                          "at":  "2027-01-01T00:59:17+10:00",
+                          "q":  "The Friends page and top friends are built and tested. Put them live?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Can I start stage 1, the Friends page?",
+                          "a":  "Yes, start stage 1"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 7. Where should the Start watch party button go?",
+                          "a":  "On the library page and the Friends page"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 6. Can someone who joins late see earlier messages?",
+                          "a":  "Yes, all of them"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 5. Is the chat deleted when the party ends?",
+                          "a":  "Delete it, after a warning and the chance to download a copy as a .txt file first"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 4. What if the host’s connection drops or they close the page?",
+                          "a":  "Wait 5 minutes for them"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 3. What happens when someone opens the invite link and logs in?",
+                          "a":  "They click Join and they are in"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 2. What account does a guest need?",
+                          "a":  "Any finished account, old or new"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:28+10:00",
+                          "q":  "Watch party 1. How many guests at most, not counting the host?",
+                          "a":  "4 guests"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:27+10:00",
+                          "q":  "Friends page 4. What should the What friends watched section show?",
+                          "a":  "The newest few, plus See all"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:27+10:00",
+                          "q":  "Friends page 3. Who can you pick as a top friend?",
+                          "a":  "Only people who follow me back"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:27+10:00",
+                          "q":  "Friends page 2. Who can see your top friends?",
+                          "a":  "Same as my profile"
+                      },
+                      {
+                          "at":  "2027-01-01T00:52:27+10:00",
+                          "q":  "Friends page 1. How many top friends can someone choose?",
+                          "a":  "8"
+                      },
+                      {
+                          "at":  "2027-01-01T00:44:24+10:00",
+                          "q":  "Does the new header work with your real account?",
+                          "a":  "Yes, it all works"
+                      },
                       {
                           "at":  "2027-01-01T00:32:55+10:00",
                           "q":  "The new header is built and tested. Put it live?",
@@ -890,14 +1045,14 @@
                            ]
               },
     "task":  {
-                 "title":  "Tidy up the header buttons",
-                 "started":  "2027-01-01T00:21:39+10:00",
+                 "title":  "Badges for profiles",
+                 "started":  "2027-01-01T01:07:46+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Putting the new header live",
+                 "note":  "Putting the badges live",
                  "steps":  [
                                {
-                                   "t":  "Show you the plan",
+                                   "t":  "Plan and your answers",
                                    "s":  "done"
                                },
                                {
@@ -905,7 +1060,11 @@
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test in Firefox and Chrome",
+                                   "t":  "Test at the exact targets",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Example profiles",
                                    "s":  "done"
                                },
                                {
@@ -918,5 +1077,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T00:32:55+10:00"
+    "updated":  "2027-01-01T01:20:38+10:00"
 }

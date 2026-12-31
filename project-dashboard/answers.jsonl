@@ -69,3 +69,32 @@
 {"id":"head-unfinished","value":["A Finish setup button"],"note":"","at":"2027-01-01T00:24:48+10:00"}
 {"id":"two-accounts","value":["Yes, it all worked"],"note":"","at":"2027-01-01T00:24:53+10:00"}
 {"id":"header-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T00:32:31+10:00"}
+{"id":"header-try","value":["Yes, it all works"],"note":"","at":"2027-01-01T00:42:37+10:00"}
+{"id":"top-max","value":["8"],"note":"","at":"2027-01-01T00:49:39+10:00"}
+{"id":"top-see","value":["Same as my profile"],"note":"","at":"2027-01-01T00:49:45+10:00"}
+{"id":"top-who","value":["Only people who follow me back"],"note":"","at":"2027-01-01T00:49:55+10:00"}
+{"id":"page-watched","value":["The newest few, plus See all"],"note":"","at":"2027-01-01T00:50:08+10:00"}
+{"id":"party-max","value":["4 guests"],"note":"","at":"2027-01-01T00:50:38+10:00"}
+{"id":"party-account","value":["Any finished account, old or new"],"note":"","at":"2027-01-01T00:50:50+10:00"}
+{"id":"party-join","value":["They click Join and they’re in"],"note":"","at":"2027-01-01T00:50:56+10:00"}
+{"id":"party-host","value":["Wait 5 minutes for them"],"note":"","at":"2027-01-01T00:51:03+10:00"}
+{"id":"party-chat","value":[],"note":"Delete it, but after warning them it will be deleted and prompting them to download a copy of the chat as a txt file first if they want","at":"2027-01-01T00:51:38+10:00"}
+{"id":"party-late","value":["Yes, all of them"],"note":"","at":"2027-01-01T00:51:42+10:00"}
+{"id":"party-button","value":["On the library page and the Friends page"],"note":"","at":"2027-01-01T00:51:50+10:00"}
+{"id":"stage1-go","value":["Yes, start stage 1"],"note":"","at":"2027-01-01T00:52:04+10:00"}
+{"id":"friends-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T00:58:55+10:00"}
+{"id":"stage1-ok","value":["Approved, start stage 2"],"note":"","at":"2027-01-01T01:01:44+10:00"}
+{"id":"badge-see","value":["Everything, same as my profile"],"note":"","at":"2027-01-01T01:02:09+10:00"}
+{"id":"badge-style","value":["Style B: cinema tickets"],"note":"","at":"2027-01-01T01:02:13+10:00"}
+{"id":"badge-tiers","value":["Yes, bronze, silver and gold"],"note":"","at":"2027-01-01T01:02:19+10:00"}
+{"id":"badge-notify","value":["A small message on the page"],"note":"","at":"2027-01-01T01:02:29+10:00"}
+{"id":"badge-tv","value":["Separate badges for TV shows"],"note":"","at":"2027-01-01T01:02:54+10:00"}
+{"id":"badge-suggest","value":["One click, at most one every 10 seconds"],"note":"","at":"2027-01-01T01:03:17+10:00"}
+{"id":"badge-account","value":["Yes, logged in only"],"note":"","at":"2027-01-01T01:03:23+10:00"}
+{"id":"badge-extra","value":["World tour","Superfan","Good company","Time traveller","Genre hopper"],"note":"","at":"2027-01-01T01:03:36+10:00"}
+{"id":"badge-order","value":["Badges, then the watch party"],"note":"","at":"2027-01-01T01:05:31+10:00"}
+{"id":"invite-who","value":["Anyone, by username"],"note":"","at":"2027-01-01T01:05:43+10:00"}
+{"id":"invite-show","value":["Always"],"note":"","at":"2027-01-01T01:05:52+10:00"}
+{"id":"invite-show","value":[],"note":"Make it aways show, but when they mouse over the no pending invite text, replace it with \"start watch party\" and update the functionatiy on click to do that instead","at":"2027-01-01T01:06:50+10:00"}
+{"id":"invite-message","value":["A number on the arrow and a small message"],"note":"","at":"2027-01-01T01:06:55+10:00"}
+{"id":"badge-live","value":["Yes, put them live"],"note":"","at":"2027-01-01T01:20:11+10:00"}
