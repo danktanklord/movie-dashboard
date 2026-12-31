@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T15:48:45+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Open Stremio in Setup now goes to your installed addons."
+                },
+                {
+                    "at":  "2026-12-31T15:45:56+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Open Stremio in Setup now goes to the Stremio home page."
+                },
+                {
                     "at":  "2026-12-31T15:38:44+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Added a Setup button that checks for Stremio and links to the addons."
@@ -128,6 +138,11 @@
             ],
     "decisions":  [
                       {
+                          "at":  "2026-12-31T15:48:23+10:00",
+                          "q":  "Which addons page should Open Stremio land on?",
+                          "a":  "Addons I have installed"
+                      },
+                      {
                           "at":  "2026-12-31T15:37:59+10:00",
                           "q":  "Which Stremio addons should Setup list as needed?",
                           "a":  "All three everywhere, with a short note about the law"
@@ -240,34 +255,6 @@
                        "how":  "After changing the Torrentio and Peerflix settings I suggested, open a film in Stremio and look at the top streams."
                    }
                ],
-    "task":  {
-                 "title":  "Setup button for Stremio",
-                 "started":  "2026-12-31T15:35:35+10:00",
-                 "finished":  "2026-12-31T15:38:44+10:00",
-                 "part":  0,
-                 "note":  "",
-                 "steps":  [
-                               {
-                                   "t":  "Check what can be detected",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Your choices",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Build it",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test in Firefox and Chrome",
-                                   "s":  "done"
-                               }
-                           ]
-             },
-    "questions":  [
-
-                  ],
     "tests":  {
                   "at":  "2026-12-31T15:38:44+10:00",
                   "cols":  [
@@ -372,6 +359,30 @@
                                ]
                            ]
               },
+    "task":  {
+                 "title":  "Open Stremio goes to the addons page",
+                 "started":  "2026-12-31T15:47:22+10:00",
+                 "finished":  "2026-12-31T15:48:45+10:00",
+                 "part":  0,
+                 "note":  "",
+                 "steps":  [
+                               {
+                                   "t":  "Find the right link",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Change and test on a copy",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Update the real file",
+                                   "s":  "done"
+                               }
+                           ]
+             },
+    "questions":  [
+
+                  ],
     "status":  "done",
-    "updated":  "2026-12-31T15:38:44+10:00"
+    "updated":  "2026-12-31T15:48:45+10:00"
 }
