@@ -1,6 +1,36 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T17:03:13+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Film library grown from 671 to 15,423 films (1990 to 2027), six new genres, descriptions load as you scroll"
+                },
+                {
+                    "at":  "2026-12-31T16:33:46+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Suggestions now have Watch on Stremio first and Mark as watched last."
+                },
+                {
+                    "at":  "2026-12-31T16:26:35+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Clear languages is now Clear filter, above the languages."
+                },
+                {
+                    "at":  "2026-12-31T16:22:19+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The All list can now filter films by language."
+                },
+                {
+                    "at":  "2026-12-31T16:18:21+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Added language data for all 671 films. Nothing looks different yet."
+                },
+                {
+                    "at":  "2026-12-31T16:02:31+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Shortlist tiles now have the favourite star."
+                },
+                {
                     "at":  "2026-12-31T15:58:20+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Setup: the Still to do line is above Watch Movies and says install, not tick."
@@ -153,6 +183,41 @@
             ],
     "decisions":  [
                       {
+                          "at":  "2026-12-31T16:37:38+10:00",
+                          "q":  "Some new films won’t fit your 8 genres. What should happen?",
+                          "a":  "Add Documentary, War, Western, Crime, Musical and Family"
+                      },
+                      {
+                          "at":  "2026-12-31T16:37:38+10:00",
+                          "q":  "What should “Pick something for me” choose from?",
+                          "a":  "The whole library"
+                      },
+                      {
+                          "at":  "2026-12-31T16:36:35+10:00",
+                          "q":  "What should the new films show for a description?",
+                          "a":  "Load it when shown"
+                      },
+                      {
+                          "at":  "2026-12-31T16:36:35+10:00",
+                          "q":  "How many films should the library have?",
+                          "a":  "About 15,400 films"
+                      },
+                      {
+                          "at":  "2026-12-31T16:20:26+10:00",
+                          "q":  "Your message ended with “This should”. What was the rest?",
+                          "a":  "Sent by accident, nothing to add"
+                      },
+                      {
+                          "at":  "2026-12-31T16:20:26+10:00",
+                          "q":  "Where should the language list go?",
+                          "a":  "Inside the All list"
+                      },
+                      {
+                          "at":  "2026-12-31T16:19:38+10:00",
+                          "q":  "Which languages should count when you filter?",
+                          "a":  "Main languages only"
+                      },
+                      {
                           "at":  "2026-12-31T15:53:24+10:00",
                           "q":  "What should Watch Movies do when it’s clicked?",
                           "a":  "Close Setup and show my films"
@@ -276,7 +341,7 @@
                    }
                ],
     "tests":  {
-                  "at":  "2026-12-31T15:38:44+10:00",
+                  "at":  "2026-12-31T16:22:19+10:00",
                   "cols":  [
                                "Firefox",
                                "Chrome"
@@ -363,6 +428,11 @@
                                    "Pass"
                                ],
                                [
+                                   "Every film has language data and the language filter works",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
                                    "All 671 films find a Stremio movie page",
                                    "Pass",
                                    "Not tested"
@@ -379,26 +449,34 @@
                                ]
                            ]
               },
-    "questions":  [
-
-                  ],
     "task":  {
-                 "title":  "Still to do line in Setup",
-                 "started":  "2026-12-31T15:58:12+10:00",
-                 "finished":  "2026-12-31T15:58:20+10:00",
+                 "title":  "Bigger film library, 1990 to 2027",
+                 "started":  "2026-12-31T16:34:26+10:00",
+                 "finished":  "2026-12-31T17:03:13+10:00",
                  "part":  0,
-                 "note":  "",
+                 "note":  "Bigger film library saved. Refresh the movie dashboard to see it",
                  "steps":  [
                                {
-                                   "t":  "Move, reword and test on a copy",
+                                   "t":  "Count films and test limits",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Update the real file",
+                                   "t":  "Your choices",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Gather and check the films",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Add, test and update the real file",
                                    "s":  "done"
                                }
                            ]
              },
+    "questions":  [
+
+                  ],
     "status":  "done",
-    "updated":  "2026-12-31T15:58:20+10:00"
+    "updated":  "2026-12-31T17:03:13+10:00"
 }
