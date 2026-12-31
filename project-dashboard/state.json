@@ -1,6 +1,131 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T06:58:45+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Profile pictures are live. Animated ones are locked"
+                },
+                {
+                    "at":  "2027-01-01T06:56:40+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Profile pictures tested. Watch party asks Chrome for window sound"
+                },
+                {
+                    "at":  "2027-01-01T06:45:02+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Profile pictures built on a copy. Animated ones are locked for now"
+                },
+                {
+                    "at":  "2027-01-01T06:38:48+10:00",
+                    "area":  "Accounts",
+                    "text":  "You approved profile pictures. Building on a copy."
+                },
+                {
+                    "at":  "2027-01-01T06:35:44+10:00",
+                    "area":  "Accounts",
+                    "text":  "The profile picture plan is ready for you. Nothing built yet."
+                },
+                {
+                    "at":  "2027-01-01T06:34:50+10:00",
+                    "area":  "Accounts",
+                    "text":  "Looking into profile pictures, read only."
+                },
+                {
+                    "at":  "2027-01-01T06:34:50+10:00",
+                    "area":  "Accounts",
+                    "text":  "Emails now arrive through the new Gmail sender. The app password had been made in the wrong Google account."
+                },
+                {
+                    "at":  "2027-01-01T06:22:45+10:00",
+                    "area":  "Accounts",
+                    "text":  "Admin page updated: if a change fails, the box now stays open and says why. The cause on your real project is not known yet."
+                },
+                {
+                    "at":  "2027-01-01T06:20:36+10:00",
+                    "area":  "Accounts",
+                    "text":  "You reported that verifying someone by hand changes nothing. Looking into it."
+                },
+                {
+                    "at":  "2027-01-01T06:19:34+10:00",
+                    "area":  "Accounts",
+                    "text":  "Nothing in Gmail\u0027s Sent folder, so Firebase isn\u0027t getting through to Gmail. Finding out why."
+                },
+                {
+                    "at":  "2027-01-01T06:18:26+10:00",
+                    "area":  "Accounts",
+                    "text":  "You logged in to the live admin page and can see your users."
+                },
+                {
+                    "at":  "2027-01-01T06:16:15+10:00",
+                    "area":  "Accounts",
+                    "text":  "The admin page is live at your-movieshelf.web.app/admin. It needs your first login to confirm it works with real accounts."
+                },
+                {
+                    "at":  "2027-01-01T06:09:57+10:00",
+                    "area":  "Accounts",
+                    "text":  "Your admin service is made. Checking it, then connecting the page."
+                },
+                {
+                    "at":  "2027-01-01T05:47:37+10:00",
+                    "area":  "Accounts",
+                    "text":  "Email check: Google\u0027s mail server answers. Firebase and Gmail need you to sign in before I can look further. Nothing changed."
+                },
+                {
+                    "at":  "2027-01-01T05:46:43+10:00",
+                    "area":  "Accounts",
+                    "text":  "No email arrived from the new Gmail sender. Finding out why."
+                },
+                {
+                    "at":  "2027-01-01T05:42:11+10:00",
+                    "area":  "Accounts",
+                    "text":  "You said yes to putting the admin page live. Waiting for your setup and the address of the new Cloudflare service."
+                },
+                {
+                    "at":  "2027-01-01T05:40:46+10:00",
+                    "area":  "Accounts",
+                    "text":  "Admin page ready to look at. Moderator and VIP are labels for now. Moderator powers would be a separate step."
+                },
+                {
+                    "at":  "2027-01-01T05:37:25+10:00",
+                    "area":  "Accounts",
+                    "text":  "Admin dashboard built on a copy. 70 tests pass, including the break-in attempts."
+                },
+                {
+                    "at":  "2027-01-01T05:34:28+10:00",
+                    "area":  "Accounts",
+                    "text":  "You approved the admin dashboard with a new admin-only account. Building it on a copy."
+                },
+                {
+                    "at":  "2027-01-01T05:32:16+10:00",
+                    "area":  "Accounts",
+                    "text":  "Looked into the admin dashboard, read only. Nothing changed. The plan waits for your approval."
+                },
+                {
+                    "at":  "2027-01-01T05:20:57+10:00",
+                    "area":  "Watch party",
+                    "text":  "The relay is connected to the live site. My test browsers are muted now."
+                },
+                {
+                    "at":  "2027-01-01T05:16:42+10:00",
+                    "area":  "Watch party",
+                    "text":  "Got the relay address. Checking it, then connecting it to the site."
+                },
+                {
+                    "at":  "2027-01-01T05:00:03+10:00",
+                    "area":  "Accounts",
+                    "text":  "You chose a new Gmail account as the sender. The setup steps are in the chat. Nothing on the site changed."
+                },
+                {
+                    "at":  "2027-01-01T04:57:08+10:00",
+                    "area":  "Accounts",
+                    "text":  "Looked into the verification emails, read only. Nothing changed. The plan waits for your choice."
+                },
+                {
+                    "at":  "2027-01-01T04:48:35+10:00",
+                    "area":  "Watch party",
+                    "text":  "The watch party is live. 38 live checks pass in Chrome and Firefox, and the Github copy matches."
+                },
+                {
                     "at":  "2027-01-01T04:45:32+10:00",
                     "area":  "Watch party",
                     "text":  "You said yes: putting the watch party live."
@@ -437,6 +562,31 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T06:57:40+10:00",
+                          "q":  "Put profile pictures live?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2027-01-01T06:56:40+10:00",
+                          "q":  "What did the host’s page say under the video?",
+                          "a":  "Not looked at"
+                      },
+                      {
+                          "at":  "2027-01-01T06:56:40+10:00",
+                          "q":  "What was being shared when there was no sound?",
+                          "a":  "The Stremio window, which Chrome often sends without sound"
+                      },
+                      {
+                          "at":  "2027-01-01T06:49:26+10:00",
+                          "q":  "Did the watch party work with a friend?",
+                          "a":  "Video worked with a friend on another network, but no sound"
+                      },
+                      {
+                          "at":  "2027-01-01T06:45:02+10:00",
+                          "q":  "Where should animated pictures move?",
+                          "a":  "Everywhere, but animated pictures stay locked until a paid feature is built later"
+                      },
                       {
                           "at":  "2027-01-01T01:25:42+10:00",
                           "q":  "Apart from that note, do you approve the watch party layout?",
@@ -1089,56 +1239,50 @@
                                ]
                            ]
               },
-    "task":  {
-                 "title":  "Watch party",
-                 "started":  "2027-01-01T01:35:44+10:00",
-                 "finished":  null,
-                 "part":  0,
-                 "note":  "",
-                 "steps":  [
-                               {
-                                   "t":  "Page layout picture",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Your approval",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Build on a copy",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Put it live",
-                                   "s":  "now"
-                               }
-                           ]
-             },
     "questions":  [
                       {
-                          "why":  "It works between two separate Chrome programs on this PC. Next it needs a try with a friend on another network. Some networks will block the video until the free Cloudflare relay is set up.",
-                          "id":  "party-live",
-                          "text":  "Put the watch party live?",
+                          "id":  "role-fix",
+                          "text":  "Can you make someone a Moderator now?",
+                          "why":  "Your 6 permissions are right. In the role Movie Shelf Admin, add these two as well: datastore.entities.allocateIds (I think this one causes the message) and datastore.entities.delete (for removing pictures). Press Edit role, Add permissions, search each name, tick it, Add, then Update. Wait about 5 minutes and try again.",
                           "options":  [
                                           {
-                                              "desc":  "You and a friend can try it right away. I give you the relay steps next.",
-                                              "label":  "Yes, put it live"
+                                              "label":  "Yes, it works now"
                                           },
                                           {
-                                              "desc":  "You make the Cloudflare account and key first. It goes live after that.",
-                                              "label":  "Set up the relay first"
+                                              "label":  "Same message as before"
                                           },
                                           {
-                                              "desc":  "Nothing changes on the site.",
-                                              "label":  "Not yet"
+                                              "label":  "A different message",
+                                              "desc":  "Type it in the box below instead."
                                           }
                                       ]
                       }
                   ],
-    "status":  "working",
-    "updated":  "2027-01-01T04:45:32+10:00"
+    "task":  {
+                 "title":  "Profile pictures",
+                 "started":  "2027-01-01T06:58:45+10:00",
+                 "finished":  null,
+                 "part":  0,
+                 "note":  "Live. Try adding a picture",
+                 "steps":  [
+                               {
+                                   "t":  "Build on a copy",
+                                   "s":  "now"
+                               },
+                               {
+                                   "t":  "Test",
+                                   "s":  "todo"
+                               },
+                               {
+                                   "t":  "Go live",
+                                   "s":  "todo"
+                               },
+                               {
+                                   "t":  "You try it",
+                                   "s":  "todo"
+                               }
+                           ]
+             },
+    "status":  "waiting",
+    "updated":  "2027-01-01T06:58:45+10:00"
 }

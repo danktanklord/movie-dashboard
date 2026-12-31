@@ -104,3 +104,30 @@
 {"id":"view-badges","value":["My profile, at the badges"],"note":"","at":"2027-01-01T01:24:16+10:00"}
 {"id":"party-layout","value":["Approved, start building"],"note":"","at":"2027-01-01T01:25:02+10:00"}
 {"id":"party-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T04:45:04+10:00"}
+{"id":"mail-plan","value":["Send from a new Gmail"],"note":"","at":"2027-01-01T04:59:09+10:00"}
+{"id":"mail-header","value":[],"note":"SPF and DKIM pass but DMARC fails","at":"2027-01-01T05:00:34+10:00"}
+{"id":"mail-who","value":["Yahoo"],"note":"","at":"2027-01-01T05:00:40+10:00"}
+{"id":"party-relay","value":[],"note":"https://tight-smoke-5bf7.stard3v.workers.dev/","at":"2027-01-01T05:16:26+10:00"}
+{"id":"party-try","value":["I can\u0027t test it yet"],"note":"","at":"2027-01-01T05:16:29+10:00"}
+{"id":"mail-set","value":[],"note":"I have set up the Gmail account but am unsure where to go from here","at":"2027-01-01T05:16:50+10:00"}
+{"id":"admin-plan","value":["Yes, build it on a copy"],"note":"","at":"2027-01-01T05:33:35+10:00"}
+{"id":"admin-who","value":["A new account just for admin"],"note":"","at":"2027-01-01T05:33:39+10:00"}
+{"id":"mod-can","value":["End a watch party","See the user list, without emails","Verify accounts"],"note":"","at":"2027-01-01T05:33:59+10:00"}
+{"id":"role-seen","value":["Everyone, as a later step"],"note":"","at":"2027-01-01T05:34:12+10:00"}
+{"id":"vip-can","value":["Nothing yet, just a label"],"note":"","at":"2027-01-01T05:35:21+10:00"}
+{"id":"admin-live","value":["Yes, I\u0027ll do the setup"],"note":"","at":"2027-01-01T05:41:05+10:00"}
+{"id":"mail-saved","value":["No email arrived"],"note":"","at":"2027-01-01T05:45:52+10:00"}
+{"id":"admin-try","value":["Yes, I see my users"],"note":"","at":"2027-01-01T06:18:04+10:00"}
+{"id":"next-job","value":["Fix the verification emails"],"note":"","at":"2027-01-01T06:19:09+10:00"}
+{"id":"mail-sent","value":["No, nothing in Sent"],"note":"","at":"2027-01-01T06:19:20+10:00"}
+{"id":"verify-now","value":[],"note":"I  tried to make someone a moderator and it said: he service account is missing a permission.","at":"2027-01-01T06:36:58+10:00"}
+{"id":"pic-plan","value":["Yes, build it on a copy"],"note":"","at":"2027-01-01T06:37:02+10:00"}
+{"id":"pic-who","value":["Anyone, like usernames"],"note":"","at":"2027-01-01T06:37:06+10:00"}
+{"id":"pic-anim","value":["Yes"],"note":"","at":"2027-01-01T06:37:09+10:00"}
+{"id":"pic-admin","value":["Yes, add it"],"note":"","at":"2027-01-01T06:37:13+10:00"}
+{"id":"role-fix","value":[],"note":"Im not sure what to look for in the permissions role","at":"2027-01-01T06:40:35+10:00"}
+{"id":"pic-move","value":[],"note":"Everywhere, but for now lock the animated pictures behind a paid feature that we will implement later","at":"2027-01-01T06:41:15+10:00"}
+{"id":"party-real","value":[],"note":"video, no sound","at":"2027-01-01T06:48:19+10:00"}
+{"id":"party-sound","value":["The Stremio app or another window"],"note":"","at":"2027-01-01T06:49:35+10:00"}
+{"id":"party-said","value":["I didn’t look"],"note":"","at":"2027-01-01T06:49:40+10:00"}
+{"id":"pic-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T06:57:16+10:00"}
