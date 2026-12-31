@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T20:12:29+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Refine Recommendations remembers your choices and has a Reset search conditions button"
+                },
+                {
                     "at":  "2026-12-31T20:09:12+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Genres now filter only the library. New Refine Recommendations button sets years and genres for suggestions"
@@ -553,30 +558,26 @@
 
                   ],
     "task":  {
-                 "title":  "Genres and Refine Recommendations",
-                 "started":  "2026-12-31T20:03:59+10:00",
-                 "finished":  null,
+                 "title":  "Remember Refine choices and add a reset button",
+                 "started":  "2026-12-31T20:11:50+10:00",
+                 "finished":  "2026-12-31T20:12:29+10:00",
                  "part":  0,
-                 "note":  "Uploading, then checking the live site",
+                 "note":  "Saved and uploaded",
                  "steps":  [
                                {
-                                   "t":  "Look at how it works now",
+                                   "t":  "Remember the choices",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Build it on a copy",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test in Firefox and Chrome",
+                                   "t":  "Add Reset search conditions and test",
                                    "s":  "done"
                                },
                                {
                                    "t":  "Save, upload and check the website",
-                                   "s":  "now"
+                                   "s":  "done"
                                }
                            ]
              },
-    "status":  "working",
-    "updated":  "2026-12-31T20:09:12+10:00"
+    "status":  "done",
+    "updated":  "2026-12-31T20:12:29+10:00"
 }
