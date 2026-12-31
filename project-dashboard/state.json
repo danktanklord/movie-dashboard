@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T01:31:22+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Badges moved to the bottom of the profile, with View badges in the dropdown"
+                },
+                {
+                    "at":  "2027-01-01T01:22:18+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Profiles now have badges, with progress for the locked ones"
+                },
+                {
                     "at":  "2027-01-01T01:04:25+10:00",
                     "area":  "Movie dashboard",
                     "text":  "The Find a friend box no longer gets your email filled in"
@@ -412,6 +422,26 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T01:25:42+10:00",
+                          "q":  "Apart from that note, do you approve the watch party layout?",
+                          "a":  "Approved, start building"
+                      },
+                      {
+                          "at":  "2027-01-01T01:25:42+10:00",
+                          "q":  "What should “View badges” in the View my profile dropdown open?",
+                          "a":  "My profile, at the badges"
+                      },
+                      {
+                          "at":  "2027-01-01T01:25:42+10:00",
+                          "q":  "You wrote “move it to the bottom of the page”. What should move?",
+                          "a":  "The badges on my profile"
+                      },
+                      {
+                          "at":  "2027-01-01T01:23:15+10:00",
+                          "q":  "Do the badges work on your real account?",
+                          "a":  "Yes, they work"
+                      },
                       {
                           "at":  "2027-01-01T01:20:37+10:00",
                           "q":  "Badges are ready. Should they go live?",
@@ -1045,31 +1075,31 @@
                            ]
               },
     "task":  {
-                 "title":  "Badges for profiles",
-                 "started":  "2027-01-01T01:07:46+10:00",
+                 "title":  "Watch party",
+                 "started":  "2027-01-01T01:22:18+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Putting the badges live",
+                 "note":  "Moving the badges to the bottom of the profile and adding View badges, then the watch party",
                  "steps":  [
                                {
-                                   "t":  "Plan and your answers",
+                                   "t":  "Page layout picture",
                                    "s":  "done"
+                               },
+                               {
+                                   "t":  "Your approval",
+                                   "s":  "now"
                                },
                                {
                                    "t":  "Build on a copy",
-                                   "s":  "done"
+                                   "s":  "todo"
                                },
                                {
-                                   "t":  "Test at the exact targets",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Example profiles",
-                                   "s":  "done"
+                                   "t":  "Test",
+                                   "s":  "todo"
                                },
                                {
                                    "t":  "Put it live",
-                                   "s":  "now"
+                                   "s":  "todo"
                                }
                            ]
              },
@@ -1077,5 +1107,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T01:20:38+10:00"
+    "updated":  "2027-01-01T01:31:22+10:00"
 }

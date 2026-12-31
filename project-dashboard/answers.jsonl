@@ -98,3 +98,8 @@
 {"id":"invite-show","value":[],"note":"Make it aways show, but when they mouse over the no pending invite text, replace it with \"start watch party\" and update the functionatiy on click to do that instead","at":"2027-01-01T01:06:50+10:00"}
 {"id":"invite-message","value":["A number on the arrow and a small message"],"note":"","at":"2027-01-01T01:06:55+10:00"}
 {"id":"badge-live","value":["Yes, put them live"],"note":"","at":"2027-01-01T01:20:11+10:00"}
+{"id":"badge-try","value":["Yes, they work"],"note":"","at":"2027-01-01T01:23:04+10:00"}
+{"id":"party-layout","value":[],"note":"move it to the bottom of the page. Also add a drop down in the view profile menu for \"view badges\"","at":"2027-01-01T01:23:26+10:00"}
+{"id":"move-what","value":["The badges on my profile"],"note":"","at":"2027-01-01T01:23:57+10:00"}
+{"id":"view-badges","value":["My profile, at the badges"],"note":"","at":"2027-01-01T01:24:16+10:00"}
+{"id":"party-layout","value":["Approved, start building"],"note":"","at":"2027-01-01T01:25:02+10:00"}
