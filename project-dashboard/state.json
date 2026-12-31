@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:49:52+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Setup now has Add to taskbar and Desktop shortcut buttons"
+                },
+                {
                     "at":  "2026-12-31T19:42:56+10:00",
                     "area":  "Website",
                     "text":  "The web address now ends in /home. The old address still works"
@@ -538,26 +543,30 @@
 
                   ],
     "task":  {
-                 "title":  "Web address ending in /home",
-                 "started":  "2026-12-31T19:41:50+10:00",
+                 "title":  "Install and taskbar buttons in Setup",
+                 "started":  "2026-12-31T19:48:11+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "Uploading, then checking the live site",
                  "steps":  [
                                {
-                                   "t":  "Build it on copies",
+                                   "t":  "Check the browser rules",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test, save and upload",
+                                   "t":  "Build it on a copy",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Check the live website",
+                                   "t":  "Test in Firefox and Chrome",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Save, upload and check the website",
                                    "s":  "now"
                                }
                            ]
              },
     "status":  "working",
-    "updated":  "2026-12-31T19:42:56+10:00"
+    "updated":  "2026-12-31T19:49:52+10:00"
 }
