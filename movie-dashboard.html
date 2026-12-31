@@ -46,15 +46,18 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #filterbtn::after{content:' ▾'}
 #filterbox,#refinebox{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:min(360px,calc(100vw - 40px));max-height:min(440px,65vh);overflow:auto;padding:12px;background:var(--bg);border:2px solid var(--hi);border-radius:6px;box-shadow:0 8px 24px rgba(5,10,25,.5)}
 #filterbox[hidden],#nolang[hidden],#refinebox[hidden]{display:none}
+#filterbox{max-height:min(510px,75vh)}
 #refinebox{left:auto;right:0;max-width:100%;max-height:min(700px,75vh)}
 #pickright{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
 #refinebtn::after{content:' ▾'}
 #refinebtn.on{background:var(--tag);color:#14213d}
-#restrict{margin-bottom:12px;padding:6px 10px;border:2px solid var(--hi);border-radius:6px}
-#restrict summary{cursor:pointer}
-#restrict summary strong{font-weight:600}
-#restrict p{margin:6px 0;font-size:13px}
-#restrict .choices{margin-bottom:0}
+#filterbox label[hidden],#refinebox label[hidden]{display:none}
+.morelang{grid-column:1/-1;justify-self:start;margin-top:4px;padding:3px 9px;font-size:13px}
+.fold{margin-bottom:12px;padding:6px 10px;border:2px solid var(--hi);border-radius:6px}
+.fold summary{cursor:pointer}
+.fold summary strong{font-weight:600}
+.fold p{margin:6px 0;font-size:13px}
+.fold .choices{align-items:start}
 #refinefoot{position:sticky;bottom:-12px;margin:0 0 -12px;padding:4px 0 12px;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
 #refinecount{flex:1 0 100%}#norefine,#setrefine{padding:3px 9px;font-size:13px}#setrefine{background:var(--tag);color:#14213d}
 #refinebox .years{display:flex;gap:16px;margin-bottom:12px}
@@ -160,7 +163,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <div id="update" role="status" hidden></div>
 <div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
-<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
+<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
@@ -16942,12 +16945,18 @@ function card(f){const a=document.createElement('article'),h=document.createElem
  r.append(link(f,'Open on Stremio','open'),shortBtn(f),seenBtn(f));if(isIgnored(f))r.append(unignoreBtn(f));
  const sum=document.createElement('p');sum.className='about';about(f,sum);
  a.append(h,p,sum,stars(f),note,r);return a}
-// The filter list: one Show choice, plus any number of languages. With languages ticked, a film shows only if all of its main languages are ticked.
+// The filter list: one Show choice, plus any number of languages. A film's primary language is the first of its main languages, and that's the only one these lists use.
 const SHOW={all:'All',new:'Not watched',seen:'Watched',fav:'Favourites'},langs=new Set();let showing='all';
-const inLang=f=>!langs.size||(f=>f.length?f:[''])(S.LANG.get(f[0])?.main||[]).every(l=>langs.has(l));
+const primary=(f,s=S)=>{const l=s.LANG.get(f[0])?.main[0]||'';return l=='Australian English'?'English':l};
+const inLang=f=>!langs.size||langs.has(primary(f));
+// Every primary language on one side, most common first.
+function langNames(s=S){if(!s.langNames){const n={};s.F.forEach(f=>{const l=primary(f,s);if(l)n[l]=(n[l]||0)+1});s.langNames=Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b))}return s.langNames}
+// Tick boxes for languages: the 20 most common, then a button for the rest. A ticked one always shows.
+function langChoices(box,ticked,change){const all=langNames().map(l=>choice('checkbox',l,ticked.has(l),on=>change(l,on))),rest=all.slice(20);let open=false;
+ const show=()=>{rest.forEach(l=>l.hidden=!open&&!l.firstChild.checked);more.textContent=open?'Show fewer languages':`Show ${rest.filter(l=>l.hidden).length} more languages`;more.setAttribute('aria-expanded',open)},more=plain('',()=>{open=!open;show()});more.className='morelang';box.replaceChildren(...all,...(rest.length?[more]:[]));show()}
 function choice(type,text,on,change){const l=document.createElement('label'),i=document.createElement('input');i.type=type;i.checked=on;i.autocomplete='off';i.onchange=()=>change(i.checked);l.append(i,text);return l}
 $('shows').append(...Object.entries(SHOW).map(([k,text])=>{const l=choice('radio',text,k==showing,()=>{showing=k;draw()});l.firstChild.name='show';l.firstChild.value=k;return l}));
-function drawLangs(){const n={};S.F.forEach(f=>S.LANG.get(f[0])?.main.forEach(l=>n[l]=(n[l]||0)+1));$('langhead').parentNode.hidden=!Object.keys(n).length;$('langs').replaceChildren(...Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).map(l=>choice('checkbox',l,false,on=>{on?langs.add(l):langs.delete(l);draw()})))}
+function drawLangs(){$('langhead').parentNode.hidden=!langNames().length;langChoices($('langs'),langs,(l,on)=>{on?langs.add(l):langs.delete(l);draw()})}
 drawLangs();
 function openFilter(on){$('filterbox').hidden=!on;$('filterbtn').setAttribute('aria-expanded',on)}
 $('filterbtn').onclick=()=>openFilter($('filterbox').hidden);
@@ -16969,32 +16978,34 @@ function draw(){
  const now=watching.map(x=>S.F.find(f=>K(f)==x.t)).filter(Boolean);
  const at=$('watching').scrollLeft;$('strip').hidden=$('clearshort').hidden=!now.length;$('watching').replaceChildren(...now.map(tile));arrows();$('watching').scrollLeft=at;arrows();
  $('list').replaceChildren(...list.slice(0,limit).map(card));
- if(!list.length)$('list').textContent=!S.F.length?`No ${S.many} here yet. The list hasn’t been added.`:$('sort').value=='ign'&&!S.F.some(isIgnored)?`No ignored ${S.many}. Choose “Do not show this again” on a suggestion to add it here.`:status=='fav'&&!S.F.some(isFav)?`No favourites yet. Click the star next to a ${S.one}’s name to add it.`:langs.size?`No ${S.many} match. A ${S.one} in more than one language only shows when all of its languages are ticked.`:'Nothing here yet. Try another filter.';
+ if(!list.length)$('list').textContent=!S.F.length?`No ${S.many} here yet. The list hasn’t been added.`:$('sort').value=='ign'&&!S.F.some(isIgnored)?`No ignored ${S.many}. Choose “Do not show this again” on a suggestion to add it here.`:status=='fav'&&!S.F.some(isFav)?`No favourites yet. Click the star next to a ${S.one}’s name to add it.`:langs.size?`No ${S.many} match. The language filter only looks at each ${S.one}’s main language.`:'Nothing here yet. Try another filter.';
 }
 let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
-// Refine Recommendations: years and genres for the suggestions only. Movies and TV shows each keep their own choices, saved in the browser under shelfRefine.
+// Refine Recommendations: years, genres and languages for the suggestions only. Movies and TV shows each keep their own choices, saved in the browser under shelfRefine.
 {let old={};try{old=JSON.parse(localStorage.getItem('shelfRefine'))||{}}catch(e){}
- for(const s of[MOVIE,TV]){const o=old[s.id]||{},ys=new Set(s.F.map(f=>f[1])),lo=Math.min(...ys),hi=Math.max(...ys),year=y=>Number.isInteger(y)&&y>=lo&&y<=hi?y:0;s.refine={from:year(o.from),to:year(o.to),genres:new Set((Array.isArray(o.genres)?o.genres:[]).map(g=>G.indexOf(g)).filter(i=>i>=0)),not:new Set((Array.isArray(o.not)?o.not:[]).map(g=>G.indexOf(g)).filter(i=>i>=0))};s.refine.not.forEach(i=>s.refine.genres.delete(i));if(s.refine.from&&s.refine.to&&s.refine.from>s.refine.to)s.refine.from=s.refine.to=0}}
-function keepRefine(){const o={};for(const s of[MOVIE,TV])o[s.id]={from:s.refine.from,to:s.refine.to,genres:[...s.refine.genres].map(i=>G[i]),not:[...s.refine.not].map(i=>G[i])};try{localStorage.setItem('shelfRefine',JSON.stringify(o))}catch(e){}refineState()}
-const canPick=f=>{const{from,to,genres,not}=S.refine;return![...not].some(i=>f[2].includes(gkey(i)))&&!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
-function refineState(){const{from,to,genres,not}=S.refine,no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size);$('restricted').textContent=no?': '+no:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
+ for(const s of[MOVIE,TV]){const o=old[s.id]||{},ys=new Set(s.F.map(f=>f[1])),lo=Math.min(...ys),hi=Math.max(...ys),year=y=>Number.isInteger(y)&&y>=lo&&y<=hi?y:0;s.refine={from:year(o.from),to:year(o.to),genres:new Set((Array.isArray(o.genres)?o.genres:[]).map(g=>G.indexOf(g)).filter(i=>i>=0)),not:new Set((Array.isArray(o.not)?o.not:[]).map(g=>G.indexOf(g)).filter(i=>i>=0))};s.refine.not.forEach(i=>s.refine.genres.delete(i));for(const k of['langs','notLangs'])s.refine[k]=new Set((Array.isArray(o[k])?o[k]:[]).filter(l=>langNames(s).includes(l)));s.refine.notLangs.forEach(l=>s.refine.langs.delete(l));if(s.refine.from&&s.refine.to&&s.refine.from>s.refine.to)s.refine.from=s.refine.to=0}}
+function keepRefine(){const o={};for(const s of[MOVIE,TV])o[s.id]={from:s.refine.from,to:s.refine.to,genres:[...s.refine.genres].map(i=>G[i]),not:[...s.refine.not].map(i=>G[i]),langs:[...s.refine.langs],notLangs:[...s.refine.notLangs]};try{localStorage.setItem('shelfRefine',JSON.stringify(o))}catch(e){}refineState()}
+const canPick=f=>{const{from,to,genres,not,langs,notLangs}=S.refine,l=primary(f);return!notLangs.has(l)&&(!langs.size||langs.has(l))&&![...not].some(i=>f[2].includes(gkey(i)))&&!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
+function refineState(){const{from,to,genres,not,langs,notLangs}=S.refine,inL=[...langs].join(', '),notL=[...notLangs].join(', '),no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size||langs.size||notLangs.size);$('restricted').textContent=no?': '+no:'';$('langson').textContent=inL?': '+inL:'';$('langsoff').textContent=notL?': '+notL:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no,inL&&'in '+inL,notL&&'not in '+notL].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
 function drawRefine(){const r=S.refine,ys=S.F.map(f=>f[1]),lo=Math.min(...ys),hi=Math.max(...ys);for(const[id,k]of[['yearfrom','from'],['yearto','to']]){$(id).replaceChildren(new Option('Any',0),...Array.from({length:ys.length?hi-lo+1:0},(_,i)=>new Option(hi-i,hi-i)));$(id).value=r[k];
   // Picking a From year after the To year, or the other way round, moves the other one along with it.
   $(id).onchange=()=>{r[k]=+$(id).value;if(r.from&&r.to&&r.from>r.to){r.from=r.to=r[k];$('yearfrom').value=$('yearto').value=r[k]}keepRefine()}}
  $('refineyear').textContent=S==TV?'Year it started':'Release year';// A genre can't be both wanted and restricted, so ticking it in one list unticks it in the other.
  for(const[id,mine,otherId,other]of[['refinegenres',r.genres,'restrictgenres',r.not],['restrictgenres',r.not,'refinegenres',r.genres]])$(id).replaceChildren(...G.map((g,i)=>choice('checkbox',g,mine.has(i),on=>{if(on){mine.add(i);other.delete(i);$(otherId).children[i].firstChild.checked=false}else mine.delete(i);keepRefine()})));
+ for(const[id,mine,otherId,other]of[['refinelangs',r.langs,'restrictlangs',r.notLangs],['restrictlangs',r.notLangs,'refinelangs',r.langs]])langChoices($(id),mine,(l,on)=>{if(on){mine.add(l);other.delete(l);$(otherId).children[langNames().indexOf(l)].firstChild.checked=false}else mine.delete(l);keepRefine()});
 refineState()}
 function openRefine(on){if(on)refineState();$('refinebox').hidden=!on;$('refinebtn').setAttribute('aria-expanded',on)}
 $('refinebtn').onclick=()=>openRefine($('refinebox').hidden);
-$('norefine').onclick=()=>{S.refine={from:0,to:0,genres:new Set(),not:new Set()};drawRefine();keepRefine()};
-$('restrict').ontoggle=()=>{if($('restrict').open)$('refinebox').scrollTop=$('refinebox').scrollHeight};
+$('norefine').onclick=()=>{S.refine={from:0,to:0,genres:new Set(),not:new Set(),langs:new Set(),notLangs:new Set()};drawRefine();keepRefine()};
+// Opening a drop-down scrolls it into view above the buttons, or to its top if it's too tall to fit.
+document.querySelectorAll('.fold').forEach(d=>d.ontoggle=()=>{const b=$('refinebox');if(d.open)b.scrollTop=Math.max(b.scrollTop,Math.min(d.offsetTop-8,d.offsetTop+d.offsetHeight+$('refinefoot').offsetHeight-b.clientHeight))});
 $('setrefine').onclick=()=>{openRefine(false);$('pick').click();$('pick').focus({preventScroll:true})};
 document.addEventListener('click',e=>{if(!$('refine').contains(e.target))openRefine(false)},true);
 $('refine').onkeydown=e=>{if(e.key=='Escape'&&!$('refinebox').hidden){openRefine(false);$('refinebtn').focus()}};
 drawRefine();
 $('pick').onclick=()=>{const c=S.F.filter(canPick);const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),ignoreBtn(f,li));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years or genres.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),ignoreBtn(f,li));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years, genres or languages.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
 // Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
 // It can't see the installed addons either, so those are ticked by hand and kept under their own key.
 const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio','This should come pre-installed with Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
@@ -17072,7 +17083,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 11:03:02',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 11:13:16',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});

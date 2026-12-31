@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T21:13:16+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Shorter language list using primary languages, plus language filter and restrict in Refine Recommendations"
+                },
+                {
                     "at":  "2026-12-31T21:03:03+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Refine Recommendations can restrict genres, so they are never suggested"
@@ -588,22 +593,30 @@
 
                   ],
     "task":  {
-                 "title":  "Restrict genres",
-                 "started":  "2026-12-31T21:00:42+10:00",
-                 "finished":  "2026-12-31T21:03:03+10:00",
+                 "title":  "Primary languages, and languages in Refine",
+                 "started":  "2026-12-31T21:09:06+10:00",
+                 "finished":  null,
                  "part":  0,
-                 "note":  "Saved and uploaded",
+                 "note":  "Uploading, then checking the live site",
                  "steps":  [
                                {
-                                   "t":  "Add it on a copy and test",
+                                   "t":  "Check the language data",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Build it on a copy",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test in Firefox and Chrome",
                                    "s":  "done"
                                },
                                {
                                    "t":  "Save, upload and check the website",
-                                   "s":  "done"
+                                   "s":  "now"
                                }
                            ]
              },
-    "status":  "done",
-    "updated":  "2026-12-31T21:03:03+10:00"
+    "status":  "working",
+    "updated":  "2026-12-31T21:13:16+10:00"
 }
