@@ -85,7 +85,9 @@ a:focus-visible{outline:3px solid var(--hi)}
 .head button{flex:none;margin-top:6px}
 #setup{width:min(600px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px 18px;color:var(--ink);background:var(--bg);border:2px solid var(--hi);border-radius:6px}
 #setup::backdrop{background:rgba(5,10,25,.65)}
-#setup h2{margin:0;font-size:22px}
+#setup .head{position:relative;justify-content:center;padding:0 44px;margin-bottom:6px}
+#setup h2{margin:0;font-size:22px;text-align:center}
+#setupclose{position:absolute;top:0;right:0}
 #setup h3{margin:0;font-size:17px}
 #setup ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 #setup ol>li{padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
@@ -97,7 +99,8 @@ a:focus-visible{outline:3px solid var(--hi)}
 #addonlist{margin:8px 0}
 #stremiostate{margin-top:8px;color:var(--ink)}
 #setup .addon .note{font-size:13px;color:var(--ink)}
-#watchrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+#watchrow{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;text-align:center}
+#watchhint:empty{display:none}
 #watchmovies{background:var(--tag);color:#14213d;font-weight:600}
 #watchmovies:disabled{background:var(--card);color:var(--ink);opacity:.45;cursor:not-allowed}
 </style>
@@ -125,7 +128,7 @@ a:focus-visible{outline:3px solid var(--hi)}
 <li><h3>2. Add the addons</h3><p>Addons are what find films inside Stremio. This page can’t see which ones you have, so look under Addons in Stremio and tick them here.</p><div id="addonlist"></div><p id="addonstate" role="status"></p><p style="margin-top:8px;font-size:13px">Torrentio and Peerflix find torrents. Downloading or sharing films without permission is illegal in many countries, so check the law where you live. WatchHub points to legal services.</p></li>
 <li><h3>3. Try it</h3><p>Close this and choose “Open on Stremio” on any film. The first time, your browser asks if it can open Stremio. Allow it.</p></li>
 </ol>
-<div id="watchrow"><button id="watchmovies" disabled aria-describedby="watchhint">Watch Movies</button><p id="watchhint" style="margin:0;font-size:13px"></p></div>
+<div id="watchrow"><p id="watchhint" style="margin:0;font-size:13px"></p><button id="watchmovies" disabled aria-describedby="watchhint">Watch Movies</button></div>
 </dialog>
 <div class="row" style="justify-content:center"><button id="more">Load more</button></div>
 </main>
@@ -949,7 +952,7 @@ let have=[];try{const v=JSON.parse(localStorage.getItem('shelfSetup'));if(Array.
 function away(text,url,cls){const a=document.createElement('a');a.textContent=text;a.href=url;a.className=cls;if(url.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}return a}
 // Watch Movies stays off until Stremio has answered and every addon is ticked.
 let stremioOk=false;
-function watchState(){const left=ADDONS.filter(a=>!have.includes(a[0])).length,todo=[];if(!stremioOk)todo.push('check for Stremio');if(left)todo.push('tick '+left+(left==1?' addon':' addons'));$('watchmovies').disabled=todo.length>0;$('watchhint').textContent=todo.length?'Still to do: '+todo.join(' and ')+'.':''}
+function watchState(){const left=ADDONS.filter(a=>!have.includes(a[0])).length,todo=[];if(!stremioOk)todo.push('check for Stremio');if(left)todo.push('install '+left+(left==1?' addon':' addons'));$('watchmovies').disabled=todo.length>0;$('watchhint').textContent=todo.length?'Still to do: '+todo.join(' and ')+'.':''}
 function stremioStep(s){stremioOk=s=='yes';watchState();const go=(t,c)=>{const b=plain(t,checkStremio);b.className=c;return b},open=away('Open Stremio','stremio:///addons','open'),get=c=>away('Download Stremio','https://www.stremio.com/downloads',c);
  $('stremiostate').textContent={start:'',busy:'Checking…',yes:'✓ Stremio is installed and running.',no:'Stremio didn’t answer. If you have it, open it, wait a few seconds and check again. If you don’t, download it.',blocked:'Your browser is blocking the check. Allow access to local apps for this page in its site settings, or skip this check if Stremio opens.'}[s];
  $('stremiorow').replaceChildren(...{start:[go('Check for Stremio','go')],busy:[],yes:[go('Check again','')],no:[open,go('Check again',''),get('open go')],blocked:[open,go('Check again',''),get('open')]}[s])}

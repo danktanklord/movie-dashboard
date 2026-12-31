@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T15:58:20+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Setup: the Still to do line is above Watch Movies and says install, not tick."
+                },
+                {
+                    "at":  "2026-12-31T15:56:36+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Centered the Setup title and the Watch Movies button."
+                },
+                {
                     "at":  "2026-12-31T15:53:51+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Setup has a Watch Movies button and a note that WatchHub comes with Stremio."
@@ -369,23 +379,18 @@
                                ]
                            ]
               },
+    "questions":  [
+
+                  ],
     "task":  {
-                 "title":  "Watch Movies button in Setup",
-                 "started":  "2026-12-31T15:52:36+10:00",
-                 "finished":  "2026-12-31T15:53:51+10:00",
+                 "title":  "Still to do line in Setup",
+                 "started":  "2026-12-31T15:58:12+10:00",
+                 "finished":  "2026-12-31T15:58:20+10:00",
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Your choice",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Add the button and WatchHub note",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test in Firefox and Chrome",
+                                   "t":  "Move, reword and test on a copy",
                                    "s":  "done"
                                },
                                {
@@ -394,9 +399,6 @@
                                }
                            ]
              },
-    "questions":  [
-
-                  ],
     "status":  "done",
-    "updated":  "2026-12-31T15:53:51+10:00"
+    "updated":  "2026-12-31T15:58:20+10:00"
 }
