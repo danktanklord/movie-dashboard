@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:37:25+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Removed the \"this is a test\" message"
+                },
+                {
+                    "at":  "2026-12-31T19:33:04+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Export and Import ratings in Setup, and the files for an installable website"
+                },
+                {
                     "at":  "2026-12-31T19:21:52+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Temporary \"this is a test\" message under the title, for trying the updater"
@@ -232,6 +242,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2026-12-31T19:27:43+10:00",
+                          "q":  "How should people get the movie dashboard?",
+                          "a":  "Website, installable as an app"
+                      },
                       {
                           "at":  "2026-12-31T19:09:58+10:00",
                           "q":  "How should your friends get updates?",
@@ -513,14 +528,14 @@
 
                   ],
     "task":  {
-                 "title":  "Test message for the updater",
-                 "started":  "2026-12-31T19:21:29+10:00",
-                 "finished":  "2026-12-31T19:21:52+10:00",
+                 "title":  "Remove the test message",
+                 "started":  "2026-12-31T19:37:13+10:00",
+                 "finished":  "2026-12-31T19:37:25+10:00",
                  "part":  0,
-                 "note":  "Saved. Click Upload to Github, then have your friend check for updates",
+                 "note":  "Saved. Click Upload to Github to send it out",
                  "steps":  [
                                {
-                                   "t":  "Add it on a copy and test",
+                                   "t":  "Remove it on a copy and test",
                                    "s":  "done"
                                },
                                {
@@ -530,5 +545,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T19:21:52+10:00"
+    "updated":  "2026-12-31T19:37:25+10:00"
 }

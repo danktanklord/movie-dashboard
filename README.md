@@ -8,7 +8,7 @@ A single-page movie list. Mark films as watched, rate them, star your favourites
 2. Put the folder somewhere permanent **before** you rate anything.
 3. Open `movie-dashboard.html` in your browser.
 
-Your ratings and lists are saved in your browser, not in the file. Moving or renaming the file, switching browser or clearing browser data can hide or remove them.
+Your ratings and lists are saved in your browser, not in the file. Moving or renaming the file, switching browser or clearing browser data can hide or remove them. To back them up or move them, choose **Setup**, then **Export ratings**, and **Import ratings** in the other place.
 
 The "Open on Stremio" links need [Stremio](https://www.stremio.com/) installed. The rest works without it. Choose **Setup** at the top right of the page for the steps. The page gets its font from Google Fonts and looks up films in Stremio's Cinemeta database.
 

@@ -111,7 +111,7 @@ main>.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 main>.head h1{grid-column:2;margin:0;text-align:center}
 main>.head #setupbtn{grid-area:1/3;justify-self:end;margin:0}
 main>.head #updatebtn{grid-area:1/1;justify-self:start;margin:0}
-main>.head #testnote{grid-area:2/1/3/4;margin:0;text-align:center}main>.head #sides{grid-area:3/1/4/4;justify-self:center}
+main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 @media(max-width:420px){main>.head h1{font-size:22px}main>.head #updatebtn,main>.head #setupbtn{padding:6px 7px;font-size:14px}}
 #sides button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -132,6 +132,8 @@ main>.head #testnote{grid-area:2/1/3/4;margin:0;text-align:center}main>.head #si
 #addonlist{margin:8px 0}
 #stremiostate{margin-top:8px;color:var(--ink)}
 #setup .addon .note{font-size:13px;color:var(--ink)}
+#backup{margin-top:10px;padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
+#setup #backupstate{margin-top:8px}#backupstate:empty{display:none}
 #watchrow{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;text-align:center}
 #watchhint:empty{display:none}
 #watchmovies{background:var(--tag);color:#14213d;font-weight:600}
@@ -142,7 +144,7 @@ main>.head #testnote{grid-area:2/1/3/4;margin:0;text-align:center}main>.head #si
 <body>
 <main>
 <div id="update" role="status" hidden></div>
-<div class="head"><h1>My Movie shelf</h1><p id="testnote">this is a test</p><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
+<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
 <div id="picked" aria-live="polite"></div>
@@ -163,6 +165,7 @@ main>.head #testnote{grid-area:2/1/3/4;margin:0;text-align:center}main>.head #si
 <li><h3>2. Add the addons</h3><p>Addons are what find films inside Stremio. This page can’t see which ones you have, so look under Addons in Stremio and tick them here.</p><div id="addonlist"></div><p id="addonstate" role="status"></p><p style="margin-top:8px;font-size:13px">Torrentio and Peerflix find torrents. Downloading or sharing films without permission is illegal in many countries, so check the law where you live. WatchHub points to legal services.</p></li>
 <li><h3>3. Try it</h3><p>Close this and choose “Open on Stremio” on any film. The first time, your browser asks if it can open Stremio. Allow it.</p></li>
 </ol>
+<section id="backup" aria-labelledby="backupname"><h3 id="backupname">Save or move your ratings</h3><p>Export saves your watched films and shows, ratings, favourites, shortlist and ignored titles to a file. Import brings them back, or moves them to another browser, computer or the website version.</p><div class="row"><button id="export">Export ratings</button><button id="import">Import ratings</button><input type="file" id="importfile" accept=".json,application/json" aria-label="Backup file" hidden></div><p id="backupstate" role="status"></p><div class="row" id="backuprow"></div></section>
 <div id="watchrow"><p id="watchhint" style="margin:0;font-size:13px"></p><button id="watchmovies" disabled aria-describedby="watchhint">Watch Movies</button></div>
 </dialog>
 <div class="row" style="justify-content:center"><button id="more">Load more</button></div>
@@ -17000,14 +17003,36 @@ $('clearshort').onclick=()=>{if(!sure)return ask(true);ask(false);{const here=ne
 document.addEventListener('click',e=>{if(e.target.id!='clearshort'&&sure)ask(false)},true);
 $('watching').onscroll=arrows;addEventListener('resize',arrows);
 $('more').onclick=()=>{limit+=24;draw()};
-// The upload to Github fills in v, so only downloaded copies have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 09:21:58',repo:'danktanklord/movie-dashboard'};
+// Export and Import. The file holds only what this page saves: watched and ratings, favourites, shortlist and ignored titles.
+const isDone=v=>!!v&&(typeof v=='object'?!!(v.w||v.r):v!='new');
+function mine(){const shelf={...saved};F.forEach(f=>{if(f[3]&&!shelf[f[0]])shelf[f[0]]={w:true,r:0,d:0}});return{shelf,shelfFavourites:favs,shelfWatching:watching,shelfIgnored:ignored}}
+// Checks a backup file and keeps only what belongs in one. Throws if it isn't one of ours.
+function readBackup(j){const isObj=x=>x&&typeof x=='object'&&!Array.isArray(x);if(!isObj(j)||j.app!='movie-shelf'||!isObj(j.data)||!isObj(j.data.shelf))throw new Error('not a backup');
+ const num=n=>Number.isFinite(n)&&n>0?n:0,out={shelf:{}};for(const[t,v]of Object.entries(j.data.shelf)){if(t=='__proto__'||!v)continue;const o=typeof v=='object'?v:{w:v!='new'};out.shelf[t]={w:!!o.w,r:Math.min(5,Math.round(num(o.r)*2)/2),d:num(o.d)}}
+ for(const k of['shelfFavourites','shelfWatching','shelfIgnored'])out[k]=(Array.isArray(j.data[k])?j.data[k]:[]).filter(x=>x&&typeof x.t=='string').map(x=>({t:x.t,d:num(x.d)}));return out}
+// Saves everything or nothing, so a full or blocked store can't leave half an import behind.
+function useData(d){const keys=Object.keys(d);let old;try{old=keys.map(k=>localStorage.getItem(k));keys.forEach(k=>localStorage.setItem(k,JSON.stringify(d[k])))}catch(e){try{if(old)keys.forEach((k,i)=>old[i]===null?localStorage.removeItem(k):localStorage.setItem(k,old[i]))}catch(e){}return false}
+ saved=d.shelf;favs=d.shelfFavourites;watching=d.shelfWatching;ignored=d.shelfIgnored;draw();return true}
+function backupSay(text,...buttons){$('backupstate').textContent=text;$('backuprow').replaceChildren(...buttons)}
+$('export').onclick=()=>{const day=new Date(),pad=n=>String(n).padStart(2,'0'),name=`movie-shelf-backup-${day.getFullYear()}-${pad(day.getMonth()+1)}-${pad(day.getDate())}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'movie-shelf',version:1,saved:day.toISOString(),data:mine()})],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);backupSay(`Your browser is saving ${name}. Look in your downloads.`)};
+$('import').onclick=()=>$('importfile').click();
+$('importfile').onchange=async()=>{const file=$('importfile').files[0];$('importfile').value='';if(!file)return;let b;try{if(file.size>2e7)throw new Error('too big');b=readBackup(JSON.parse(await file.text()))}catch(e){backupSay('That file isn’t a backup from this page, so nothing was changed.');return}
+ const n=Object.values(b.shelf).filter(isDone).length,before=mine(),finish=(d,text)=>{if(!useData(d))return backupSay('Your browser couldn’t save the import, so nothing was changed.');const u=plain('Undo import',()=>backupSay(useData(before)?'Import undone.':'Your browser couldn’t undo the import.'));backupSay(text,u);u.focus()};
+ const add=plain('Add to mine',()=>{const d={...b,shelf:{...before.shelf,...b.shelf}};for(const[t,v]of Object.entries(before.shelf))if(isDone(v)&&(v.r||!d.shelf[t]?.r))d.shelf[t]=v;for(const k of['shelfFavourites','shelfWatching','shelfIgnored'])d[k]=[...before[k],...b[k].filter(x=>!before[k].some(y=>y.t==x.t))];finish(d,'Added. Where both had a rating, yours was kept.')});add.className='go';
+ const swap=plain('Replace mine',()=>{const d={...b,shelf:{...b.shelf}};F.forEach(f=>{if(f[3]&&!d.shelf[f[0]])d.shelf[f[0]]={w:false,r:0,d:0}});finish(d,'Replaced with the backup.')});
+ backupSay(`This backup has ${n} watched or rated, ${b.shelfFavourites.length} favourites, ${b.shelfWatching.length} on the shortlist and ${b.shelfIgnored.length} ignored. Add it to what you have here, or replace what you have?`,add,swap,plain('Cancel',()=>{backupSay('Import cancelled. Nothing was changed.');$('import').focus()}));add.focus()};
+// Website only: lets browsers install the page as an app.
+if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
+// The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
+const UPDATE={v:'2026-12-31 09:37:25',repo:'danktanklord/movie-dashboard'};
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
+ if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
  return fresh?get(`https://api.github.com/repos/${UPDATE.repo}/contents/version.txt`,{headers:{Accept:'application/vnd.github.raw+json'}}).catch(raw):raw()}
 function notice(...text){const p=document.createElement('p'),x=plain('✕',()=>{$('update').hidden=true;$('updatebtn').focus()});p.append(...text);x.setAttribute('aria-label','Close update notice');x.style.padding='2px 9px';$('update').hidden=false;$('update').replaceChildren(p,x)}
-async function checkUpdate(asked){if(!UPDATE.v||location.protocol!='file:'){if(asked)notice('This is the original copy, so it’s always up to date.');return}
+async function checkUpdate(asked){if(!UPDATE.v){if(asked)notice('This is the original copy, so it’s always up to date.');return}
  let t;try{t=await newest(asked)}catch(e){if(asked)notice('Couldn’t check for updates. Check your internet connection and try again.');return}
  if(t<=UPDATE.v){if(asked)notice('You’re up to date.');return}
+ if(location.protocol!='file:'){const b=plain('Refresh now',()=>location.reload());b.style.cssText='padding:2px 9px;border-color:var(--hi)';return notice('A new version is ready. ',b)}
  if(/Win/.test(navigator.platform))return notice('A new version is ready. Double-click “Update Movie Dashboard” in the folder this page is in, then refresh this page.');
  const a=document.createElement('a');a.href=`https://github.com/${UPDATE.repo}/archive/HEAD.zip`;a.textContent='Download it from Github';notice('A new version is ready. ',a,', then replace this file with the new one. Keep the same name and folder so your ratings stay.')}
 $('updatebtn').onclick=async()=>{const b=$('updatebtn');if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy',true);notice('Checking for updates…');await checkUpdate(true);b.removeAttribute('aria-busy')};
