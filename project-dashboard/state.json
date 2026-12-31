@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:40:09+10:00",
+                    "area":  "Github",
+                    "text":  "The website is live. Claude now uploads to Github after each change"
+                },
+                {
                     "at":  "2026-12-31T19:37:25+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Removed the \"this is a test\" message"
@@ -528,22 +533,26 @@
 
                   ],
     "task":  {
-                 "title":  "Remove the test message",
-                 "started":  "2026-12-31T19:37:13+10:00",
-                 "finished":  "2026-12-31T19:37:25+10:00",
+                 "title":  "Upload to Github and check the website",
+                 "started":  "2026-12-31T19:39:11+10:00",
+                 "finished":  "2026-12-31T19:40:09+10:00",
                  "part":  0,
-                 "note":  "Saved. Click Upload to Github to send it out",
+                 "note":  "Uploaded to Github",
                  "steps":  [
                                {
-                                   "t":  "Remove it on a copy and test",
+                                   "t":  "Check the list",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Save to the real file",
+                                   "t":  "Upload",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Check the live website",
                                    "s":  "done"
                                }
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T19:37:25+10:00"
+    "updated":  "2026-12-31T19:40:09+10:00"
 }
