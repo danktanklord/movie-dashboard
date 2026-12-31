@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:04:15+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Suggestions have a \"Do not show this again\" button, and Sort by has \"Ignored\" to see and bring back ignored movies and shows"
+                },
+                {
                     "at":  "2026-12-31T18:53:41+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Movies side has theatre colours: curtain red, gold and cream"
@@ -488,18 +493,18 @@
 
                   ],
     "task":  {
-                 "title":  "Theatre colours for the Movies side",
-                 "started":  "2026-12-31T18:52:10+10:00",
-                 "finished":  "2026-12-31T18:53:41+10:00",
+                 "title":  "Ignore button for suggestions, for movies and TV",
+                 "started":  "2026-12-31T19:01:36+10:00",
+                 "finished":  "2026-12-31T19:04:15+10:00",
                  "part":  0,
-                 "note":  "Saved. Refresh the movie dashboard to see it",
+                 "note":  "Saved. Refresh the movie dashboard to use it",
                  "steps":  [
                                {
-                                   "t":  "Check colours",
+                                   "t":  "Look at the current code",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Change on a copy",
+                                   "t":  "Build on a copy",
                                    "s":  "done"
                                },
                                {
@@ -513,5 +518,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T18:53:41+10:00"
+    "updated":  "2026-12-31T19:04:15+10:00"
 }
