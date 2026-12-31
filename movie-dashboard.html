@@ -159,7 +159,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
-<h2 id="genrename">Library breakdown</h2>
+<h2 id="genrename">Library breakdown</h2><p id="genrehint" style="margin:-4px 0 8px">Tap to filter the library shown below</p>
 <div id="bars"></div>
 <h2 id="listname">Films</h2>
 <div class="row" style="align-items:center;gap:12px"><div id="filter"><button id="filterbtn" aria-expanded="false" aria-controls="filterbox">All</button><div id="filterbox" hidden><fieldset><legend>Show</legend><div class="choices" id="shows"></div></fieldset><div role="group" aria-labelledby="langname"><div id="langhead"><strong id="langname">Languages</strong><button id="nolang" hidden>Clear filter</button></div><div class="choices" id="langs"></div></div></div></div>
@@ -17063,7 +17063,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 10:24:50',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 10:28:27',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
