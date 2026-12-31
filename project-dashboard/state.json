@@ -1,6 +1,21 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T04:45:32+10:00",
+                    "area":  "Watch party",
+                    "text":  "You said yes: putting the watch party live."
+                },
+                {
+                    "at":  "2027-01-01T04:45:00+10:00",
+                    "area":  "Watch party",
+                    "text":  "Watch party tested: 24 party tests, 136 account tests, 300 page tests and 463 database rule tests all pass. Nothing of it is live yet."
+                },
+                {
+                    "at":  "2027-01-01T04:27:49+10:00",
+                    "area":  "Watch party",
+                    "text":  "Watch party: two separate Chrome programs now share moving video, sound and chat on this PC. Fixed a blurry picture."
+                },
+                {
                     "at":  "2027-01-01T01:31:22+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Badges moved to the bottom of the profile, with View badges in the dropdown"
@@ -1076,10 +1091,10 @@
               },
     "task":  {
                  "title":  "Watch party",
-                 "started":  "2027-01-01T01:22:18+10:00",
+                 "started":  "2027-01-01T01:35:44+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Moving the badges to the bottom of the profile and adding View badges, then the watch party",
+                 "note":  "",
                  "steps":  [
                                {
                                    "t":  "Page layout picture",
@@ -1087,25 +1102,43 @@
                                },
                                {
                                    "t":  "Your approval",
-                                   "s":  "now"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Build on a copy",
-                                   "s":  "todo"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Test",
-                                   "s":  "todo"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Put it live",
-                                   "s":  "todo"
+                                   "s":  "now"
                                }
                            ]
              },
     "questions":  [
-
+                      {
+                          "why":  "It works between two separate Chrome programs on this PC. Next it needs a try with a friend on another network. Some networks will block the video until the free Cloudflare relay is set up.",
+                          "id":  "party-live",
+                          "text":  "Put the watch party live?",
+                          "options":  [
+                                          {
+                                              "desc":  "You and a friend can try it right away. I give you the relay steps next.",
+                                              "label":  "Yes, put it live"
+                                          },
+                                          {
+                                              "desc":  "You make the Cloudflare account and key first. It goes live after that.",
+                                              "label":  "Set up the relay first"
+                                          },
+                                          {
+                                              "desc":  "Nothing changes on the site.",
+                                              "label":  "Not yet"
+                                          }
+                                      ]
+                      }
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T01:31:22+10:00"
+    "updated":  "2027-01-01T04:45:32+10:00"
 }
