@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:42:56+10:00",
+                    "area":  "Website",
+                    "text":  "The web address now ends in /home. The old address still works"
+                },
+                {
                     "at":  "2026-12-31T19:40:09+10:00",
                     "area":  "Github",
                     "text":  "The website is live. Claude now uploads to Github after each change"
@@ -533,26 +538,26 @@
 
                   ],
     "task":  {
-                 "title":  "Upload to Github and check the website",
-                 "started":  "2026-12-31T19:39:11+10:00",
-                 "finished":  "2026-12-31T19:40:09+10:00",
+                 "title":  "Web address ending in /home",
+                 "started":  "2026-12-31T19:41:50+10:00",
+                 "finished":  null,
                  "part":  0,
-                 "note":  "Uploaded to Github",
+                 "note":  "Uploading, then checking the live site",
                  "steps":  [
                                {
-                                   "t":  "Check the list",
+                                   "t":  "Build it on copies",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Upload",
+                                   "t":  "Test, save and upload",
                                    "s":  "done"
                                },
                                {
                                    "t":  "Check the live website",
-                                   "s":  "done"
+                                   "s":  "now"
                                }
                            ]
              },
-    "status":  "done",
-    "updated":  "2026-12-31T19:40:09+10:00"
+    "status":  "working",
+    "updated":  "2026-12-31T19:42:56+10:00"
 }

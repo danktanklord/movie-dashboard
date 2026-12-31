@@ -2,11 +2,17 @@
 
 A single-page movie list. Mark films as watched, rate them, star your favourites, keep track of what you are watching, and get suggestions for what to watch next.
 
-## Use it
+## Use it online
+
+Open https://danktanklord.github.io/movie-dashboard/home. It updates by itself, and Chrome and Edge can install it as an app. Your ratings are saved in your own browser.
+
+## Download it
 
 1. Choose **Code**, then **Download ZIP**, and unzip it.
 2. Put the folder somewhere permanent **before** you rate anything.
-3. Open `movie-dashboard.html` in your browser.
+3. Open `home.html` in your browser.
+
+`movie-dashboard.html` is the same page under its old name. If you already use it, keep opening that one, because your ratings may be saved with that file.
 
 Your ratings and lists are saved in your browser, not in the file. Moving or renaming the file, switching browser or clearing browser data can hide or remove them. To back them up or move them, choose **Setup**, then **Export ratings**, and **Import ratings** in the other place.
 
@@ -19,9 +25,9 @@ It has been tested on Windows in Firefox and Chrome.
 Double-click `Update Movie Dashboard.cmd` in this folder, then refresh the page. You don't need a Github account.
 
 - It downloads the newest public version from Github and replaces the old files here. It sends nothing about you or your ratings.
-- Your ratings, favourites and lists stay, because they are saved in your browser. Keep `movie-dashboard.html` where it is, with the same name.
+- Your ratings, favourites and lists stay, because they are saved in your browser. Keep the page you open where it is, with the same name.
 - Files it replaces are copied to the `.backups` folder first, and the three newest backups are kept. It never deletes your other files.
-- If you changed `movie-dashboard.html` yourself, an update replaces your changes. Your version will be in `.backups`.
+- If you changed the page yourself, an update replaces your changes. Your version will be in `.backups`.
 
 The first time, Windows may warn you because the file came from the internet. You can open it in Notepad to see what it does. If you trust it, choose **More info**, then **Run anyway**.
 
@@ -29,11 +35,11 @@ The page checks Github for a new version when you open it, and shows a notice if
 
 ## Make your own version
 
-Choose **Fork** on GitHub to get your own copy, then edit `movie-dashboard.html`. All the code is in that one file.
+Choose **Fork** on GitHub to get your own copy, then edit `home.html`. All the code is in that one file.
 
 ## Project dashboard (optional, Windows only)
 
-`project-dashboard` is the progress page used while building this with Claude Code. It shows the change log, decisions and test results from the original project. In that history, `movie-dashboard-1.html` is the original name of `movie-dashboard.html`. You don't need it to use the movie dashboard.
+`project-dashboard` is the progress page used while building this with Claude Code. It shows the change log, decisions and test results from the original project. In that history, `movie-dashboard-1.html` is the original name of `home.html`. You don't need it to use the movie dashboard.
 
 To open it, run this from the main folder, then go to http://localhost:8765:
 
