@@ -35,7 +35,7 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 .stars .fill{position:absolute;left:0;top:0;overflow:hidden;color:#e8a800}
 .stars .hit{position:absolute;inset:0;display:flex;touch-action:pan-y;cursor:pointer}
 .stars .hit button{flex:1;padding:0;border:0;background:none;border-radius:2px}
-#sort{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px}
+#sort,#status{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px}
 #picked ul{border:2px solid var(--hi);border-radius:6px;background:var(--card);padding:4px 14px 4px 34px;margin:4px 0}
 #picked li{padding:8px 0}
 #picked li>*{display:block}
@@ -47,7 +47,26 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #picked ul{padding-right:48px!important}
 #pickrow{margin-top:12px;margin-bottom:8px}
 #pick{background:var(--tag);color:#14213d}
-#watching{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fav{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);vertical-align:middle}
+.fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fav:hover{color:var(--hi)}
+.fav[aria-pressed=true]{color:#e8a800}
+.fav[aria-pressed=true] svg{fill:currentColor}
+article h3{display:flex;align-items:flex-start;gap:4px}
+article h3 .fav{margin-left:-4px}
+#strip{display:flex;align-items:center;gap:6px;margin-top:10px}
+#strip[hidden],#strip>button[hidden]{display:none}
+#strip>button{flex:none;width:30px;height:30px;padding:0;line-height:1}
+#strip>button:disabled{opacity:.4;cursor:default}
+#watching{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+#watching::-webkit-scrollbar{display:none}
+.tile{flex:none;display:flex;align-items:center;gap:2px;height:30px;padding:0 3px 0 8px;background:var(--card);border-left:4px solid var(--hi);border-radius:4px;font-size:13px;scroll-snap-align:start}
+.tile .title{max-width:200px;margin-right:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
+.tile button:hover:not(:disabled){color:var(--hi)}
+.tile button[aria-pressed=true]{background:var(--tag);color:#14213d}
+.tile button:disabled{cursor:default}
+.tile :focus-visible{outline-offset:-3px}
 .title{color:inherit;text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:3px}
 .title:hover{color:var(--hi)}
 .open{color:var(--ink);background:var(--card);border:2px solid var(--bg);border-radius:6px;padding:4px 9px;font-size:13px;text-decoration:none}
@@ -64,12 +83,11 @@ a:focus-visible{outline:3px solid var(--hi)}
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
 <div id="picked" aria-live="polite"></div>
-<h2>Watching</h2>
-<div id="watching"></div>
+<div id="strip" role="group" aria-label="Films you’re watching" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <h2>Genres (tap to filter films and picks)</h2>
 <div id="bars"></div>
-<h2>Films</h2>
-<div class="row" style="align-items:center;gap:12px"><div id="status" style="display:contents"></div>
+<h2 id="listname">Films</h2>
+<div class="row" style="align-items:center;gap:12px"><select id="status" aria-label="Show" autocomplete="off"><option value="all">All</option><option value="new">Not watched</option><option value="seen">Watched</option><option value="fav">Favourites</option></select>
 <input id="search" type="search" placeholder="Search titles" aria-label="Search titles" style="font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px;min-width:0;width:180px">
 <label style="margin-left:auto">Sort by <select id="sort"><option value="">Order suggested</option><option value="az">Title A to Z</option><option value="new">Year, newest first</option><option value="old">Year, oldest first</option><option value="date">Last watched</option><option value="rate">Highest rating</option></select></label></div>
 <div id="list"></div>
@@ -806,16 +824,19 @@ The Lego Movie|2014|162|An ordinary figure is mistaken for a hero
 Predestination|2014|23|A time agent chases an elusive bomber
 Paddington|2014|1|A young bear looks for a home in London
 Big Hero 6|2014|602|A boy and a care robot form a hero team`.split('\n').forEach(s=>{const[t,y,g,d]=s.split('|');if(!F.some(f=>f[0].toLowerCase()==t.toLowerCase())){F.push([t,+y,g]);D.push(d)}});
-const S={new:'Not watched',seen:'Watched'};
 let saved={};try{saved=JSON.parse(localStorage.getItem('shelf'))||{}}catch(e){}
-const picks=new Set();let status='all';
+const picks=new Set();
 const inGenre=f=>!picks.size||[...picks].some(i=>f[2].includes(i));
 const rec=f=>{const v=saved[f[0]];if(v&&typeof v=='object')return v;return{w:v?v!='new':!!f[3],r:0}};
 const state=f=>rec(f).w?'seen':'new';
-// Watching list: kept under its own key so the "shelf" data (watched and ratings) is never touched by it.
+// Films being watched (the small tiles): kept under its own key so the "shelf" data (watched and ratings) is never touched by it.
 let watching=[];try{const v=JSON.parse(localStorage.getItem('shelfWatching'));if(Array.isArray(v))watching=v.filter(x=>x&&typeof x.t=='string')}catch(e){}
 const isWatching=f=>watching.some(x=>x.t==f[0]);
 function setWatching(f,on){watching=watching.filter(x=>x.t!=f[0]);if(on)watching.unshift({t:f[0],d:Date.now()});try{localStorage.setItem('shelfWatching',JSON.stringify(watching))}catch(e){}}
+// Favourites: also under their own key, separate from ratings, watched marks and the tiles.
+let favs=[];try{const v=JSON.parse(localStorage.getItem('shelfFavourites'));if(Array.isArray(v))favs=v.filter(x=>x&&typeof x.t=='string')}catch(e){}
+const isFav=f=>favs.some(x=>x.t==f[0]);
+function setFav(f,on){favs=favs.filter(x=>x.t!=f[0]);if(on)favs.unshift({t:f[0],d:Date.now()});try{localStorage.setItem('shelfFavourites',JSON.stringify(favs))}catch(e){}}
 // Stremio links. Matching these titles by exact title and year in Cinemeta finds none, several or the wrong film, so their IDs were looked up there and checked by director and cast.
 const IDS={'Talk to Me':'tt10638522','Coco':'tt2380307','Transformers':'tt0418279','Spotlight':'tt1895587','Apollo 13':'tt0112384','Cloverfield':'tt1060277','Tangled':'tt0398286','Split':'tt4972582','Smile':'tt15474916','Civil War':'tt17279496','2 Fast 2 Furious':'tt0322259','Good Luck, Have Fun, Don’t Die':'tt1341338','Anchorman':'tt0357413','Se7en':'tt0114369','Star Wars: The Phantom Menace':'tt0120915','Mission: Impossible 2':'tt0120755','Harry Potter and the Philosopher’s Stone':'tt0241527','Star Wars: Revenge of the Sith':'tt0121766','Star Wars: The Force Awakens':'tt2488496','Interview with the Vampire':'tt0110148','Austin Powers':'tt0118655','X2':'tt0290334','Master and Commander':'tt0311113','The Cabin in the Woods':'tt1259521','Birdman':'tt2562232','It Follows':'tt3235888','Rogue One':'tt3748528','The Gentlemen':'tt8367814','Sound of Metal':'tt5363618','Shang-Chi':'tt9376612','Furiosa':'tt12037194','Mission: Impossible – Dead Reckoning':'tt9603212','Anchorman 2':'tt1229340','Knives Out: Wake Up Dead Man':'tt14364480','F9':'tt5433138','Legally Blonde 2':'tt0333780','Miss Congeniality 2':'tt0385307','Sister Act 2':'tt0108147','Madagascar 3':'tt1277953'};
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['‘’`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -848,35 +869,42 @@ function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document
 const $=id=>document.getElementById(id);
 function btn(text,on,fn){const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
 function plain(text,fn){const b=btn(text,false,fn);b.removeAttribute('aria-pressed');return b}
-function startBtn(f){const on=isWatching(f),b=plain(on?'In Watching':'Start watching',()=>{setWatching(f,true);draw()});b.classList.add('start');b.disabled=on;return b}
-function card(f,inWatching){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(link(f,f[0],'title',inWatching));p.textContent=f[1]+', '+[...f[2]].map(i=>G[i]).join(', ');r.className='row';
+function startBtn(f){const on=isWatching(f),b=plain(on?'Started':'Start watching',()=>{setWatching(f,true);draw()});b.classList.add('start');b.disabled=on;return b}
+function favBtn(f){const on=isFav(f),i=F.indexOf(f),b=btn('',on,()=>{const box=b.closest('#picked,#list').id;setFav(f,!on);draw();const n=$(box).querySelector(`[data-fav="${i}"]`);if(n)n.focus({preventScroll:true})});
+ b.className='fav';b.dataset.fav=i;b.title=on?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label','Favourite: '+f[0]);
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>';return b}
+// A small tile for a film being watched. Its tick is locked once the film has a rating, so a rating can't be lost by accident here.
+function tile(f){const d=document.createElement('div'),a=link(f,f[0],'title',true),{w,r}=rec(f),t=btn('✓',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})),x=plain('✕',()=>{setWatching(f,false);draw()});
+ d.className='tile';a.title=f[0]+' ('+f[1]+'), open on Stremio';t.disabled=!!r;t.title=r?'Watched and rated':w?'Watched. Click to undo':'Mark as watched';t.setAttribute('aria-label','Watched: '+f[0]);x.title='Remove';x.setAttribute('aria-label',`Remove ${f[0]} from the films you’re watching`);
+ d.append(a,t,x);return d}
+// The scroll buttons show only when the tiles are wider than the page.
+function arrows(){const w=$('watching'),wide=[...w.children].reduce((n,k)=>n+k.offsetWidth+6,-6)>$('strip').clientWidth;$('stripback').hidden=$('stripon').hidden=!wide;$('stripback').disabled=w.scrollLeft<=1;$('stripon').disabled=w.scrollLeft>=w.scrollWidth-w.clientWidth-1}
+function card(f){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(favBtn(f),link(f,f[0],'title'));p.textContent=f[1]+', '+[...f[2]].map(i=>G[i]).join(', ');r.className='row';
  const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
- r.append(link(f,'Open on Stremio','open',inWatching),btn('Watched',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})));
- if(inWatching){const b=plain('Remove',()=>{setWatching(f,false);draw()});b.setAttribute('aria-label',`Remove ${f[0]} from Watching`);r.append(b)}
+ r.append(link(f,'Open on Stremio','open'),btn('Watched',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})));
  const sum=document.createElement('p');sum.className='about';sum.textContent=D[F.indexOf(f)]+'.';
  a.append(h,p,sum,stars(f),note,r);return a}
-function shown(){return F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&(status=='all'||state(f)==status))}
+function shown(){const status=$('status').value;return F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&(status=='all'||(status=='fav'?isFav(f):state(f)==status)))}
 let limit=24,lastKey='';
 function draw(){
  const seen=F.filter(f=>state(f)!='new').length;
  $('sum').textContent=`${F.length} films on the shelf, ${seen} watched. You like action, comedy and sci-fi from 1990 onwards.`;
  $('bars').replaceChildren(...G.map((g,i)=>{const n=F.filter(f=>f[2].includes(i)).length,d=document.createElement('div');d.className='bar';d.append(btn(g,picks.has(i),()=>{picks.has(i)?picks.delete(i):picks.add(i);draw()}),document.createElement('i'),String(n));d.children[1].style.width=n/F.length*100+'%';return d}));
- $('status').replaceChildren(...[['all','All'],...Object.entries(S)].map(([k,v])=>btn(v,status==k,()=>{status=k;draw()})));
+ const status=$('status').value;$('listname').textContent=status=='fav'?'Favourites':'Films';
  const by={az:(a,b)=>a[0].localeCompare(b[0]),new:(a,b)=>b[1]-a[1],old:(a,b)=>a[1]-b[1],date:(a,b)=>(rec(b).d||0)-(rec(a).d||0),rate:(a,b)=>rec(b).r-rec(a).r}[$('sort').value];
  const list=shown();if(by)list.sort(by);
  const key=[status,...picks,$('sort').value,$('search').value].join();if(key!=lastKey){limit=24;lastKey=key}
  $('more').hidden=list.length<=limit;$('more').textContent=`Load more (${list.length-limit} left)`;
- document.querySelectorAll('#picked li').forEach(li=>{const f=F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.start').replaceWith(startBtn(f))});
+ document.querySelectorAll('#picked li').forEach(li=>{const f=F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.start').replaceWith(startBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});
  const now=watching.map(x=>F.find(f=>f[0]==x.t)).filter(Boolean);
- $('watching').replaceChildren(...now.map(f=>card(f,true)));
- if(!now.length)$('watching').textContent='Nothing in progress. Pick a film, then tap “Start watching”. It stays here until you rate it.';
- $('list').replaceChildren(...list.slice(0,limit).map(f=>card(f,false)));
- if(!shown().length)$('list').textContent='Nothing here yet. Try another filter.';
+ const at=$('watching').scrollLeft;$('strip').hidden=!now.length;$('watching').replaceChildren(...now.map(tile));arrows();$('watching').scrollLeft=at;arrows();
+ $('list').replaceChildren(...list.slice(0,limit).map(card));
+ if(!list.length)$('list').textContent=status=='fav'&&!favs.length?'No favourites yet. Click the star next to a film’s name to add it.':'Nothing here yet. Try another filter.';
 }
 let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
 $('pick').onclick=()=>{const c=F.filter(f=>!isWatching(f)&&($('inc').checked||state(f)=='new')&&inGenre(f));const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([` (${f[1]})`,[...f[2]].map(i=>G[i]).join(', '),D[F.indexOf(f)]+'.',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.firstChild.prepend(link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(startBtn(f),link(f,'Open on Stremio','open',true));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([` (${f[1]})`,[...f[2]].map(i=>G[i]).join(', '),D[F.indexOf(f)]+'.',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(startBtn(f),link(f,'Open on Stremio','open',true));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
 let undo=null,armed=false;
 function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}}
 $('clear').onclick=()=>{const b=$('clear');
@@ -888,6 +916,9 @@ function label(){$('clear').textContent=undo!==null?'Undo clear':armed?'Tap agai
 document.addEventListener('click',e=>{if(e.target.id!='clear'){armed=false;undo=null;label()}},true);
 $('search').oninput=draw;
 $('sort').onchange=draw;
+$('status').onchange=draw;
+for(const[id,way]of[['stripback',-1],['stripon',1]])$(id).onclick=()=>$('watching').scrollBy({left:way*$('watching').clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('watching').onscroll=arrows;addEventListener('resize',arrows);
 $('more').onclick=()=>{limit+=24;draw()};
 draw();
 </script>

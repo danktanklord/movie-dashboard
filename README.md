@@ -1,6 +1,6 @@
 # Movie dashboard
 
-A single-page movie list. Mark films as watched, rate them, keep a Watching list, and get suggestions for what to watch next.
+A single-page movie list. Mark films as watched, rate them, star your favourites, keep track of what you are watching, and get suggestions for what to watch next.
 
 ## Use it
 

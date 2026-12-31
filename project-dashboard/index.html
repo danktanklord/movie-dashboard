@@ -84,7 +84,7 @@ td:not(:first-child),th:not(:first-child){width:88px}
 </div></header>
 <main class="wrap">
  <section><h2>For you to Action</h2><div id="questions"></div><div id="checks"></div><p class="mute" id="nothing" hidden>Nothing for you to do right now. New questions and things to test appear here.</p></section>
- <section><h2>Test results</h2><p class="mute" id="testinfo"></p><div id="tests"></div></section>
+ <section><details id="testbox"><summary><h2>Test results (<span id="testn">0</span>)</h2></summary><p class="mute" id="testinfo"></p><div id="tests"></div></details></section>
  <section id="answered" hidden><details id="answeredbox"><summary><h2>Checks you’ve answered (<span id="answeredn"></span>)</h2></summary><div id="answeredlist"></div></details></section>
  <section><details id="logbox"><summary><h2>Change log (<span id="logn">0</span>)</h2></summary><div id="log"></div></details></section>
  <section><details id="decbox"><summary><h2>Decision history (<span id="decn">0</span>)</h2></summary><div id="decisions"></div></details></section>
@@ -160,7 +160,7 @@ function render(){const s=data.state;if(!s||!s.task){$('task').textContent='Noth
  part('q',relevant(s.questions),drawQ);part('c',relevant(s.checks),drawC);
  part('log',s.log,()=>{$('logn').textContent=s.log.length;$('log').replaceChildren(...(s.log.length?s.log.map(x=>entry(x.at,x.area,el('p',x.text))):[el('p','No changes yet.','mute')]))});
  part('dec',s.decisions,()=>{$('decn').textContent=s.decisions.length;$('decisions').replaceChildren(...(s.decisions.length?s.decisions.map(x=>entry(x.at,'',[el('p',x.q),el('strong',x.a)])):[el('p','No decisions yet.','mute')]))});
- part('tests',s.tests,()=>{const t=s.tests;if(!t){$('tests').textContent='No tests yet.';return}const all=t.rows.flatMap(r=>r.slice(1)),n=v=>all.filter(x=>x==v).length;$('testinfo').textContent=`Last round ${when(t.at)}: ${n('Pass')} passed, ${n('Fail')} failed, ${n('Not tested')} not tested.`;
+ part('tests',s.tests,()=>{const t=s.tests;if(!t){$('tests').textContent='No tests yet.';return}$('testn').textContent=t.rows.length;const all=t.rows.flatMap(r=>r.slice(1)),n=v=>all.filter(x=>x==v).length;$('testinfo').textContent=`Last round ${when(t.at)}: ${n('Pass')} passed, ${n('Fail')} failed, ${n('Not tested')} not tested.`;
   const tb=el('table'),h=el('tr');['Check',...t.cols].forEach(c=>h.append(el('th',c)));tb.append(h);t.rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>tr.append(el('td',c,i&&c!='Pass'?(c=='Fail'?'fail':'mute'):'')));tb.append(tr)});$('tests').replaceChildren(tb)});
  ghDraw();clock()}
 function clock(){const s=data&&data.state;if(!online){$('live').textContent=data?'Not live: connection lost. Showing the last known progress.':'Can’t connect. Claude’s app may be closed.';return}if(!s)return;

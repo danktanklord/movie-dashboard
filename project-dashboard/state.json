@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T15:10:16+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Added favourites with a star, a drop-down filter, and small tiles for films being watched. The old Watching section is gone."
+                },
+                {
+                    "at":  "2026-12-31T14:56:45+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Test results is now a collapsible list too."
+                },
+                {
                     "at":  "2026-12-31T14:55:18+10:00",
                     "area":  "Project dashboard",
                     "text":  "One button now does it all: Upload to Github gathers the latest changes, shows the list, then uploads. Update Github is gone."
@@ -93,6 +103,21 @@
             ],
     "decisions":  [
                       {
+                          "at":  "2026-12-31T15:09:23+10:00",
+                          "q":  "What should happen to films already in your Watching list?",
+                          "a":  "Move to the small tiles"
+                      },
+                      {
+                          "at":  "2026-12-31T15:09:23+10:00",
+                          "q":  "What should each small tile have on it?",
+                          "a":  "Name, Watched and Remove"
+                      },
+                      {
+                          "at":  "2026-12-31T15:09:23+10:00",
+                          "q":  "What should the 30px limit apply to on the small watching tiles?",
+                          "a":  "Height only"
+                      },
+                      {
                           "at":  "2026-12-31T14:38:35+10:00",
                           "q":  "Where on Github should your project go?",
                           "a":  "New public repository"
@@ -175,56 +200,98 @@
                        "how":  "After changing the Torrentio and Peerflix settings I suggested, open a film in Stremio and look at the top streams."
                    }
                ],
+    "task":  {
+                 "title":  "Favourites, drop-down filter and small watching tiles",
+                 "started":  "2026-12-31T15:06:21+10:00",
+                 "finished":  "2026-12-31T15:10:16+10:00",
+                 "part":  0,
+                 "note":  "",
+                 "steps":  [
+                               {
+                                   "t":  "Read the current code",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Your choices",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Build it",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test in Firefox and Chrome",
+                                   "s":  "done"
+                               }
+                           ]
+             },
+    "questions":  [
+
+                  ],
     "tests":  {
-                  "at":  "2026-12-31T13:52:05+10:00",
-                  "info":  "The checks on finding all 671 films and sending the right link are from the earlier round; this change didn\u0027t touch them. You confirmed the real Stremio launch from Firefox and Chrome yourself. You also confirmed that English, high-quality streams come first in Stremio.",
+                  "at":  "2026-12-31T15:10:15+10:00",
                   "cols":  [
                                "Firefox",
                                "Chrome"
                            ],
                   "rows":  [
                                [
-                                   "Existing ratings load and stay unchanged",
+                                   "Existing ratings and watched marks stay unchanged",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "“Start watching” is on picks only and adds the film",
+                                   "Films in Watching moved to the small tiles",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Suggestions skip films already in Watching",
+                                   "Tiles are 30px tall, with name, tick and cross",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Opening Stremio doesn’t add a film to Watching",
+                                   "Tiles scroll sideways and keep their place",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "“Watched” without a rating keeps the film in Watching",
+                                   "Start watching adds a tile",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Rating a film takes it out of Watching",
+                                   "Tick, undo and cross work on each tile",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "“Remove” takes out only that film",
+                                   "Rating a film takes it out of the tiles",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Watching survives a page reload",
+                                   "Drop-down shows All, Not watched, Watched, Favourites",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "“Clear all watched” and Undo keep ratings and Watching",
+                                   "Star adds and removes favourites",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Favourites show in the Films area",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Favourites and tiles survive a reload",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Clear all watched and Undo keep favourites",
                                    "Pass",
                                    "Pass"
                                ],
@@ -250,30 +317,6 @@
                                ]
                            ]
               },
-    "questions":  [
-
-                  ],
-    "task":  {
-                 "title":  "One Upload to Github button",
-                 "started":  "2026-12-31T14:54:40+10:00",
-                 "finished":  "2026-12-31T14:55:18+10:00",
-                 "part":  0,
-                 "note":  "",
-                 "steps":  [
-                               {
-                                   "t":  "Merge the two buttons",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test in Firefox and Chrome",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Put it on the live page",
-                                   "s":  "done"
-                               }
-                           ]
-             },
     "status":  "done",
-    "updated":  "2026-12-31T14:55:18+10:00"
+    "updated":  "2026-12-31T15:10:16+10:00"
 }
