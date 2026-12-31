@@ -44,12 +44,20 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #filter{position:relative}
 #filterbtn{max-width:min(320px,calc(100vw - 40px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 #filterbtn::after{content:' ▾'}
-#filterbox{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:min(360px,calc(100vw - 40px));max-height:min(440px,65vh);overflow:auto;padding:12px;background:var(--bg);border:2px solid var(--hi);border-radius:6px;box-shadow:0 8px 24px rgba(5,10,25,.5)}
-#filterbox[hidden],#nolang[hidden]{display:none}
-#filterbox fieldset{margin:0;padding:0;border:0;min-width:0}
-#filterbox legend{padding:0;margin-bottom:4px;font-weight:600}
-#filterbox .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin-bottom:12px}
-#filterbox label{display:flex;align-items:center;gap:6px;min-height:26px;cursor:pointer}
+#filterbox,#refinebox{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:min(360px,calc(100vw - 40px));max-height:min(440px,65vh);overflow:auto;padding:12px;background:var(--bg);border:2px solid var(--hi);border-radius:6px;box-shadow:0 8px 24px rgba(5,10,25,.5)}
+#filterbox[hidden],#nolang[hidden],#refinebox[hidden],#norefine[hidden]{display:none}
+#refinebox{left:auto;right:0;max-width:100%}
+#pickright{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
+#refinebtn::after{content:' ▾'}
+#refinebtn.on{background:var(--tag);color:#14213d}
+#refinefoot{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
+#norefine{padding:3px 9px;font-size:13px}
+#refinebox .years{display:flex;gap:16px;margin-bottom:12px}
+#refinebox select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:3px 6px}
+#filterbox fieldset,#refinebox fieldset{margin:0;padding:0;border:0;min-width:0}
+#filterbox legend,#refinebox legend{padding:0;margin-bottom:4px;font-weight:600}
+#filterbox .choices,#refinebox .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin-bottom:12px}
+#filterbox label,#refinebox label{display:flex;align-items:center;gap:6px;min-height:26px;cursor:pointer}
 #langhead{display:flex;justify-content:space-between;align-items:center;min-height:32px;margin-bottom:4px}
 #langname{font-weight:600}
 #nolang{padding:3px 9px;font-size:13px}
@@ -63,7 +71,7 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #picked{position:relative}
 #picked .close{position:absolute;top:8px;right:8px;padding:2px 9px}
 #picked ul{padding-right:48px!important}
-#pickrow{margin-top:12px;margin-bottom:8px}
+#pickrow{position:relative;margin-top:12px;margin-bottom:8px}
 #pick{background:var(--tag);color:#14213d}
 .fav{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);vertical-align:middle}
 .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
@@ -147,11 +155,11 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <div id="update" role="status" hidden></div>
 <div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
-<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
+<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>From <select id="yearfrom" autocomplete="off"></select></label><label>To <select id="yearto" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine" hidden>Clear choices</button></div></div></div><button id="clear">Clear all watched</button></div></div>
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
-<h2 id="genrename">Genres (tap to filter films and picks)</h2>
+<h2 id="genrename">Genres (tap to filter films)</h2>
 <div id="bars"></div>
 <h2 id="listname">Films</h2>
 <div class="row" style="align-items:center;gap:12px"><div id="filter"><button id="filterbtn" aria-expanded="false" aria-controls="filterbox">All</button><div id="filterbox" hidden><fieldset><legend>Show</legend><div class="choices" id="shows"></div></fieldset><div role="group" aria-labelledby="langname"><div id="langhead"><strong id="langname">Languages</strong><button id="nolang" hidden>Clear filter</button></div><div class="choices" id="langs"></div></div></div></div>
@@ -16959,9 +16967,23 @@ function draw(){
  if(!list.length)$('list').textContent=!S.F.length?`No ${S.many} here yet. The list hasn’t been added.`:$('sort').value=='ign'&&!S.F.some(isIgnored)?`No ignored ${S.many}. Choose “Do not show this again” on a suggestion to add it here.`:status=='fav'&&!S.F.some(isFav)?`No favourites yet. Click the star next to a ${S.one}’s name to add it.`:langs.size?`No ${S.many} match. A ${S.one} in more than one language only shows when all of its languages are ticked.`:'Nothing here yet. Try another filter.';
 }
 let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
-$('pick').onclick=()=>{const c=S.F.filter(f=>!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&inGenre(f));const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
+// Refine Recommendations: years and genres for the suggestions only. Movies and TV shows each keep their own choices until the page is reloaded.
+for(const s of[MOVIE,TV])s.refine={from:0,to:0,genres:new Set()};
+const canPick=f=>{const{from,to,genres}=S.refine;return!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
+function refineState(){const{from,to,genres}=S.refine,on=!!(from||to||genres.size),n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', ')].filter(Boolean).join(', '):'';$('norefine').hidden=!on;$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
+function drawRefine(){const r=S.refine,ys=S.F.map(f=>f[1]),lo=Math.min(...ys),hi=Math.max(...ys);for(const[id,k]of[['yearfrom','from'],['yearto','to']]){$(id).replaceChildren(new Option('Any',0),...Array.from({length:ys.length?hi-lo+1:0},(_,i)=>new Option(hi-i,hi-i)));$(id).value=r[k];
+  // Picking a From year after the To year, or the other way round, moves the other one along with it.
+  $(id).onchange=()=>{r[k]=+$(id).value;if(r.from&&r.to&&r.from>r.to){r.from=r.to=r[k];$('yearfrom').value=$('yearto').value=r[k]}refineState()}}
+ $('refineyear').textContent=S==TV?'Year it started':'Release year';$('refinegenres').replaceChildren(...G.map((g,i)=>choice('checkbox',g,r.genres.has(i),on=>{on?r.genres.add(i):r.genres.delete(i);refineState()})));refineState()}
+function openRefine(on){if(on)refineState();$('refinebox').hidden=!on;$('refinebtn').setAttribute('aria-expanded',on)}
+$('refinebtn').onclick=()=>openRefine($('refinebox').hidden);
+$('norefine').onclick=()=>{S.refine={from:0,to:0,genres:new Set()};drawRefine();$('yearfrom').focus()};
+document.addEventListener('click',e=>{if(!$('refine').contains(e.target))openRefine(false)},true);
+$('refine').onkeydown=e=>{if(e.key=='Escape'&&!$('refinebox').hidden){openRefine(false);$('refinebtn').focus()}};
+drawRefine();
+$('pick').onclick=()=>{const c=S.F.filter(canPick);const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),ignoreBtn(f,li));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?`No ${S.many} to pick in those genres.`:`No ${S.many} to pick yet. The list hasn’t been added.`};
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),ignoreBtn(f,li));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years or genres.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
 // Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
 // It can't see the installed addons either, so those are ticked by hand and kept under their own key.
 const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio','This should come pre-installed with Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
@@ -17039,7 +17061,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 09:59:00',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 10:09:12',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
@@ -17058,7 +17080,7 @@ Object.assign(MOVIE,{recent,h1:document.querySelector('h1').textContent,title:do
 TV.h1=MOVIE.h1.replace('Movie','TV');TV.title=MOVIE.title.replace('movie','TV');TV.recent=[];try{const v=JSON.parse(localStorage.getItem('shelfTvRecent'));if(Array.isArray(v))TV.recent=v}catch(e){}
 function setSide(to){if(to==S)return;S.recent=recent;S=to;recent=S.recent;
  undo=null;armed=false;label();ask(false);picks.clear();langs.clear();showing='all';$('shows').querySelector('input').checked=true;$('search').value='';$('sort').value='';$('inc').checked=false;openFilter(false);$('picked').replaceChildren();lastKey='';$('watching').scrollLeft=0;
- document.documentElement.dataset.side=S.id;document.querySelector('h1').textContent=S.h1;document.title=S.title;$('genrename').textContent=`Genres (tap to filter ${S.many} and picks)`;$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
+ document.documentElement.dataset.side=S.id;document.querySelector('h1').textContent=S.h1;document.title=S.title;$('genrename').textContent=`Genres (tap to filter ${S.many})`;openRefine(false);drawRefine();$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
 $('sides').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSide(b.dataset.side=='tv'?TV:MOVIE);try{localStorage.setItem('shelfSide',S.id)}catch(e){}};
 draw();
 try{if(localStorage.getItem('shelfSide')=='tv')setSide(TV)}catch(e){}

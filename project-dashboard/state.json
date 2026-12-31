@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T20:09:12+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Genres now filter only the library. New Refine Recommendations button sets years and genres for suggestions"
+                },
+                {
                     "at":  "2026-12-31T19:59:00+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Setup: taskbar, desktop, export and import buttons moved to the right"
@@ -548,22 +553,30 @@
 
                   ],
     "task":  {
-                 "title":  "Right-align the Setup buttons",
-                 "started":  "2026-12-31T19:58:31+10:00",
-                 "finished":  "2026-12-31T19:59:00+10:00",
+                 "title":  "Genres and Refine Recommendations",
+                 "started":  "2026-12-31T20:03:59+10:00",
+                 "finished":  null,
                  "part":  0,
-                 "note":  "Saved and uploaded",
+                 "note":  "Uploading, then checking the live site",
                  "steps":  [
                                {
-                                   "t":  "Change it on a copy and test",
+                                   "t":  "Look at how it works now",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Build it on a copy",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test in Firefox and Chrome",
                                    "s":  "done"
                                },
                                {
                                    "t":  "Save, upload and check the website",
-                                   "s":  "done"
+                                   "s":  "now"
                                }
                            ]
              },
-    "status":  "done",
-    "updated":  "2026-12-31T19:59:00+10:00"
+    "status":  "working",
+    "updated":  "2026-12-31T20:09:12+10:00"
 }
