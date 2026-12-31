@@ -96,6 +96,10 @@ a:focus-visible{outline:3px solid var(--hi)}
 #setup .addon label{white-space:nowrap}
 #addonlist{margin:8px 0}
 #stremiostate{margin-top:8px;color:var(--ink)}
+#setup .addon .note{font-size:13px;color:var(--ink)}
+#watchrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+#watchmovies{background:var(--tag);color:#14213d;font-weight:600}
+#watchmovies:disabled{background:var(--card);color:var(--ink);opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -121,6 +125,7 @@ a:focus-visible{outline:3px solid var(--hi)}
 <li><h3>2. Add the addons</h3><p>Addons are what find films inside Stremio. This page can’t see which ones you have, so look under Addons in Stremio and tick them here.</p><div id="addonlist"></div><p id="addonstate" role="status"></p><p style="margin-top:8px;font-size:13px">Torrentio and Peerflix find torrents. Downloading or sharing films without permission is illegal in many countries, so check the law where you live. WatchHub points to legal services.</p></li>
 <li><h3>3. Try it</h3><p>Close this and choose “Open on Stremio” on any film. The first time, your browser asks if it can open Stremio. Allow it.</p></li>
 </ol>
+<div id="watchrow"><button id="watchmovies" disabled aria-describedby="watchhint">Watch Movies</button><p id="watchhint" style="margin:0;font-size:13px"></p></div>
 </dialog>
 <div class="row" style="justify-content:center"><button id="more">Load more</button></div>
 </main>
@@ -939,24 +944,28 @@ $('pick').onclick=()=>{const c=F.filter(f=>!isWatching(f)&&($('inc').checked||st
  const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([` (${f[1]})`,[...f[2]].map(i=>G[i]).join(', '),D[F.indexOf(f)]+'.',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Start watching','open',true),shortBtn(f),link(f,'Open on Stremio','open',true));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
 // Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
 // It can't see the installed addons either, so those are ticked by hand and kept under their own key.
-const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
+const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio','This should come pre-installed with Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
 let have=[];try{const v=JSON.parse(localStorage.getItem('shelfSetup'));if(Array.isArray(v))have=v}catch(e){}
 function away(text,url,cls){const a=document.createElement('a');a.textContent=text;a.href=url;a.className=cls;if(url.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}return a}
-function stremioStep(s){const go=(t,c)=>{const b=plain(t,checkStremio);b.className=c;return b},open=away('Open Stremio','stremio:///addons','open'),get=c=>away('Download Stremio','https://www.stremio.com/downloads',c);
+// Watch Movies stays off until Stremio has answered and every addon is ticked.
+let stremioOk=false;
+function watchState(){const left=ADDONS.filter(a=>!have.includes(a[0])).length,todo=[];if(!stremioOk)todo.push('check for Stremio');if(left)todo.push('tick '+left+(left==1?' addon':' addons'));$('watchmovies').disabled=todo.length>0;$('watchhint').textContent=todo.length?'Still to do: '+todo.join(' and ')+'.':''}
+function stremioStep(s){stremioOk=s=='yes';watchState();const go=(t,c)=>{const b=plain(t,checkStremio);b.className=c;return b},open=away('Open Stremio','stremio:///addons','open'),get=c=>away('Download Stremio','https://www.stremio.com/downloads',c);
  $('stremiostate').textContent={start:'',busy:'Checking…',yes:'✓ Stremio is installed and running.',no:'Stremio didn’t answer. If you have it, open it, wait a few seconds and check again. If you don’t, download it.',blocked:'Your browser is blocking the check. Allow access to local apps for this page in its site settings, or skip this check if Stremio opens.'}[s];
  $('stremiorow').replaceChildren(...{start:[go('Check for Stremio','go')],busy:[],yes:[go('Check again','')],no:[open,go('Check again',''),get('open go')],blocked:[open,go('Check again',''),get('open')]}[s])}
 async function checkStremio(){stremioStep('busy');let s='yes';
  try{await fetch('http://127.0.0.1:11470/settings',{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(60000)})}
  catch(e){s='no';for(const name of['loopback-network','local-network-access'])try{if((await navigator.permissions.query({name})).state=='denied')s='blocked'}catch(e){}}
  stremioStep(s);const b=$('stremiorow').querySelector('button');if(b&&$('setup').open)b.focus()}
-function addonState(){const n=ADDONS.filter(a=>have.includes(a[0])).length;$('addonstate').textContent=n==ADDONS.length?'✓ You have all '+n+' addons.':n+' of '+ADDONS.length+' ticked. Use the links to get the rest.'}
-$('addonlist').replaceChildren(...ADDONS.map(([name,about,url,text])=>{const d=document.createElement('div'),info=document.createElement('div'),b=document.createElement('strong'),p=document.createElement('p'),row=document.createElement('div'),l=document.createElement('label'),c=document.createElement('input'),a=away(text,url,'open');
- d.className='addon';b.textContent=name;p.textContent=about;info.append(b,p);row.className='row';row.style.cssText='margin:0;align-items:center;gap:12px';a.setAttribute('aria-label',text+': '+name);c.type='checkbox';c.checked=have.includes(name);c.setAttribute('aria-label','I have '+name);a.hidden=c.checked;
+function addonState(){watchState();const n=ADDONS.filter(a=>have.includes(a[0])).length;$('addonstate').textContent=n==ADDONS.length?'✓ You have all '+n+' addons.':n+' of '+ADDONS.length+' ticked. Use the links to get the rest.'}
+$('addonlist').replaceChildren(...ADDONS.map(([name,about,url,text,note])=>{const d=document.createElement('div'),info=document.createElement('div'),b=document.createElement('strong'),p=document.createElement('p'),row=document.createElement('div'),l=document.createElement('label'),c=document.createElement('input'),a=away(text,url,'open');
+ d.className='addon';b.textContent=name;p.textContent=about;info.append(b,p);if(note){const n=document.createElement('p');n.className='note';n.textContent=note;info.append(n)}row.className='row';row.style.cssText='margin:0;align-items:center;gap:12px';a.setAttribute('aria-label',text+': '+name);c.type='checkbox';c.checked=have.includes(name);c.setAttribute('aria-label','I have '+name);a.hidden=c.checked;
  c.onchange=()=>{have=have.filter(x=>x!=name);if(c.checked)have.push(name);a.hidden=c.checked;try{localStorage.setItem('shelfSetup',JSON.stringify(have))}catch(e){}addonState()};
  l.append(c,' I have this');row.append(a,l);d.append(info,row);return d}));
 stremioStep('start');addonState();
 $('setupbtn').onclick=()=>$('setup').showModal();
 $('setupclose').onclick=()=>$('setup').close();
+$('watchmovies').onclick=()=>{$('setup').close();$('listname').scrollIntoView()};
 $('setup').onclick=e=>{if(e.target==$('setup')){const r=$('setup').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('setup').close()}};
 let undo=null,armed=false;
 function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}}

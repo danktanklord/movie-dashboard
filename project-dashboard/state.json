@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T15:53:51+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Setup has a Watch Movies button and a note that WatchHub comes with Stremio."
+                },
+                {
                     "at":  "2026-12-31T15:48:45+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Open Stremio in Setup now goes to your installed addons."
@@ -137,6 +142,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2026-12-31T15:53:24+10:00",
+                          "q":  "What should Watch Movies do when it’s clicked?",
+                          "a":  "Close Setup and show my films"
+                      },
                       {
                           "at":  "2026-12-31T15:48:23+10:00",
                           "q":  "Which addons page should Open Stremio land on?",
@@ -360,18 +370,22 @@
                            ]
               },
     "task":  {
-                 "title":  "Open Stremio goes to the addons page",
-                 "started":  "2026-12-31T15:47:22+10:00",
-                 "finished":  "2026-12-31T15:48:45+10:00",
+                 "title":  "Watch Movies button in Setup",
+                 "started":  "2026-12-31T15:52:36+10:00",
+                 "finished":  "2026-12-31T15:53:51+10:00",
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Find the right link",
+                                   "t":  "Your choice",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Change and test on a copy",
+                                   "t":  "Add the button and WatchHub note",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test in Firefox and Chrome",
                                    "s":  "done"
                                },
                                {
@@ -384,5 +398,5 @@
 
                   ],
     "status":  "done",
-    "updated":  "2026-12-31T15:48:45+10:00"
+    "updated":  "2026-12-31T15:53:51+10:00"
 }
