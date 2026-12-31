@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T18:53:41+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Movies side has theatre colours: curtain red, gold and cream"
+                },
+                {
+                    "at":  "2026-12-31T18:50:18+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "New colours: Movies are charcoal and orange, TV shows are plum and lavender"
+                },
+                {
                     "at":  "2026-12-31T18:43:27+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Title is centred, with the Movies / TV shows switch directly below it"
@@ -202,6 +212,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2026-12-31T18:49:06+10:00",
+                          "q":  "Which pair of colours should the Movies and TV sides use?",
+                          "a":  "Charcoal movies, plum TV"
+                      },
                       {
                           "at":  "2026-12-31T16:37:38+10:00",
                           "q":  "Some new films won’t fit your 8 genres. What should happen?",
@@ -473,18 +488,22 @@
 
                   ],
     "task":  {
-                 "title":  "Centred title with the switch below it",
-                 "started":  "2026-12-31T18:42:01+10:00",
-                 "finished":  "2026-12-31T18:43:27+10:00",
+                 "title":  "Theatre colours for the Movies side",
+                 "started":  "2026-12-31T18:52:10+10:00",
+                 "finished":  "2026-12-31T18:53:41+10:00",
                  "part":  0,
                  "note":  "Saved. Refresh the movie dashboard to see it",
                  "steps":  [
+                               {
+                                   "t":  "Check colours",
+                                   "s":  "done"
+                               },
                                {
                                    "t":  "Change on a copy",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test and look at both sides",
+                                   "t":  "Test and look at the page",
                                    "s":  "done"
                                },
                                {
@@ -494,5 +513,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T18:43:27+10:00"
+    "updated":  "2026-12-31T18:53:41+10:00"
 }

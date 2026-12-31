@@ -7,14 +7,14 @@
 <meta name="claude:search" content="A movie watchlist dashboard. Filter suggested films by genre and watched status, rate them, see counts by genre, and pick a random unwatched film. Styled like video rental shelves.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9eef5;--card:#fff;--ink:#14213d;--mute:#52607a;--hi:#1f4fd1;--tag:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}
+:root{color-scheme:light;--bg:#f8efdf;--card:#fff;--ink:#2e0d12;--mute:#704c48;--hi:#9e1b2b;--tag:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c080b;--card:#4a111a;--ink:#fff3dc;--mute:#dcbda6;--hi:#e3b04b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c080b;--card:#4a111a;--ink:#fff3dc;--mute:#dcbda6;--hi:#e3b04b}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-/* The TV side: the same layout in green. */
-:root[data-side=tv]{--bg:#e6f2ea;--card:#fff;--ink:#12301f;--mute:#486353;--hi:#17733a}
-@media(prefers-color-scheme:dark){:root[data-side=tv]:not([data-theme=light]){--bg:#0b2115;--card:#163825;--ink:#eaf7ef;--mute:#a5c4b2;--hi:#5fd38d}}
-:root[data-theme=dark][data-side=tv]{--bg:#0b2115;--card:#163825;--ink:#eaf7ef;--mute:#a5c4b2;--hi:#5fd38d}
+/* The TV side: the same layout in plum. Movies are theatre colours: curtain red, gold and cream. */
+:root[data-side=tv]{--bg:#f0eaf8;--card:#fff;--ink:#28163f;--mute:#635178;--hi:#6a35b8}
+@media(prefers-color-scheme:dark){:root[data-side=tv]:not([data-theme=light]){--bg:#1e1232;--card:#33214f;--ink:#f4eefc;--mute:#c3b4da;--hi:#bd9cff}}
+:root[data-theme=dark][data-side=tv]{--bg:#1e1232;--card:#33214f;--ink:#f4eefc;--mute:#c3b4da;--hi:#bd9cff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding:20px 16px 40px}
