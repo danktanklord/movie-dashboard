@@ -46,11 +46,16 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #filterbtn::after{content:' ▾'}
 #filterbox,#refinebox{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:min(360px,calc(100vw - 40px));max-height:min(440px,65vh);overflow:auto;padding:12px;background:var(--bg);border:2px solid var(--hi);border-radius:6px;box-shadow:0 8px 24px rgba(5,10,25,.5)}
 #filterbox[hidden],#nolang[hidden],#refinebox[hidden]{display:none}
-#refinebox{left:auto;right:0;max-width:100%}
+#refinebox{left:auto;right:0;max-width:100%;max-height:min(700px,75vh)}
 #pickright{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
 #refinebtn::after{content:' ▾'}
 #refinebtn.on{background:var(--tag);color:#14213d}
-#refinefoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
+#restrict{margin-bottom:12px;padding:6px 10px;border:2px solid var(--hi);border-radius:6px}
+#restrict summary{cursor:pointer}
+#restrict summary strong{font-weight:600}
+#restrict p{margin:6px 0;font-size:13px}
+#restrict .choices{margin-bottom:0}
+#refinefoot{position:sticky;bottom:-12px;margin:0 0 -12px;padding:4px 0 12px;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
 #refinecount{flex:1 0 100%}#norefine,#setrefine{padding:3px 9px;font-size:13px}#setrefine{background:var(--tag);color:#14213d}
 #refinebox .years{display:flex;gap:16px;margin-bottom:12px}
 #refinebox select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:3px 6px}
@@ -155,7 +160,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <div id="update" role="status" hidden></div>
 <div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
-<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
+<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
@@ -16969,17 +16974,20 @@ function draw(){
 let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
 // Refine Recommendations: years and genres for the suggestions only. Movies and TV shows each keep their own choices, saved in the browser under shelfRefine.
 {let old={};try{old=JSON.parse(localStorage.getItem('shelfRefine'))||{}}catch(e){}
- for(const s of[MOVIE,TV]){const o=old[s.id]||{},ys=new Set(s.F.map(f=>f[1])),lo=Math.min(...ys),hi=Math.max(...ys),year=y=>Number.isInteger(y)&&y>=lo&&y<=hi?y:0;s.refine={from:year(o.from),to:year(o.to),genres:new Set((Array.isArray(o.genres)?o.genres:[]).map(g=>G.indexOf(g)).filter(i=>i>=0))};if(s.refine.from&&s.refine.to&&s.refine.from>s.refine.to)s.refine.from=s.refine.to=0}}
-function keepRefine(){const o={};for(const s of[MOVIE,TV])o[s.id]={from:s.refine.from,to:s.refine.to,genres:[...s.refine.genres].map(i=>G[i])};try{localStorage.setItem('shelfRefine',JSON.stringify(o))}catch(e){}refineState()}
-const canPick=f=>{const{from,to,genres}=S.refine;return!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
-function refineState(){const{from,to,genres}=S.refine,on=!!(from||to||genres.size),n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', ')].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
+ for(const s of[MOVIE,TV]){const o=old[s.id]||{},ys=new Set(s.F.map(f=>f[1])),lo=Math.min(...ys),hi=Math.max(...ys),year=y=>Number.isInteger(y)&&y>=lo&&y<=hi?y:0;s.refine={from:year(o.from),to:year(o.to),genres:new Set((Array.isArray(o.genres)?o.genres:[]).map(g=>G.indexOf(g)).filter(i=>i>=0)),not:new Set((Array.isArray(o.not)?o.not:[]).map(g=>G.indexOf(g)).filter(i=>i>=0))};s.refine.not.forEach(i=>s.refine.genres.delete(i));if(s.refine.from&&s.refine.to&&s.refine.from>s.refine.to)s.refine.from=s.refine.to=0}}
+function keepRefine(){const o={};for(const s of[MOVIE,TV])o[s.id]={from:s.refine.from,to:s.refine.to,genres:[...s.refine.genres].map(i=>G[i]),not:[...s.refine.not].map(i=>G[i])};try{localStorage.setItem('shelfRefine',JSON.stringify(o))}catch(e){}refineState()}
+const canPick=f=>{const{from,to,genres,not}=S.refine;return![...not].some(i=>f[2].includes(gkey(i)))&&!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
+function refineState(){const{from,to,genres,not}=S.refine,no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size);$('restricted').textContent=no?': '+no:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
 function drawRefine(){const r=S.refine,ys=S.F.map(f=>f[1]),lo=Math.min(...ys),hi=Math.max(...ys);for(const[id,k]of[['yearfrom','from'],['yearto','to']]){$(id).replaceChildren(new Option('Any',0),...Array.from({length:ys.length?hi-lo+1:0},(_,i)=>new Option(hi-i,hi-i)));$(id).value=r[k];
   // Picking a From year after the To year, or the other way round, moves the other one along with it.
   $(id).onchange=()=>{r[k]=+$(id).value;if(r.from&&r.to&&r.from>r.to){r.from=r.to=r[k];$('yearfrom').value=$('yearto').value=r[k]}keepRefine()}}
- $('refineyear').textContent=S==TV?'Year it started':'Release year';$('refinegenres').replaceChildren(...G.map((g,i)=>choice('checkbox',g,r.genres.has(i),on=>{on?r.genres.add(i):r.genres.delete(i);keepRefine()})));refineState()}
+ $('refineyear').textContent=S==TV?'Year it started':'Release year';// A genre can't be both wanted and restricted, so ticking it in one list unticks it in the other.
+ for(const[id,mine,otherId,other]of[['refinegenres',r.genres,'restrictgenres',r.not],['restrictgenres',r.not,'refinegenres',r.genres]])$(id).replaceChildren(...G.map((g,i)=>choice('checkbox',g,mine.has(i),on=>{if(on){mine.add(i);other.delete(i);$(otherId).children[i].firstChild.checked=false}else mine.delete(i);keepRefine()})));
+refineState()}
 function openRefine(on){if(on)refineState();$('refinebox').hidden=!on;$('refinebtn').setAttribute('aria-expanded',on)}
 $('refinebtn').onclick=()=>openRefine($('refinebox').hidden);
-$('norefine').onclick=()=>{S.refine={from:0,to:0,genres:new Set()};drawRefine();keepRefine()};
+$('norefine').onclick=()=>{S.refine={from:0,to:0,genres:new Set(),not:new Set()};drawRefine();keepRefine()};
+$('restrict').ontoggle=()=>{if($('restrict').open)$('refinebox').scrollTop=$('refinebox').scrollHeight};
 $('setrefine').onclick=()=>{openRefine(false);$('pick').click();$('pick').focus({preventScroll:true})};
 document.addEventListener('click',e=>{if(!$('refine').contains(e.target))openRefine(false)},true);
 $('refine').onkeydown=e=>{if(e.key=='Escape'&&!$('refinebox').hidden){openRefine(false);$('refinebtn').focus()}};
@@ -17064,7 +17072,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 10:43:31',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 11:03:02',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});

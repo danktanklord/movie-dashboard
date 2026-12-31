@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T21:03:03+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Refine Recommendations can restrict genres, so they are never suggested"
+                },
+                {
                     "at":  "2026-12-31T20:43:31+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Refine Recommendations has a Set filter button that closes the menu and picks once"
@@ -583,9 +588,9 @@
 
                   ],
     "task":  {
-                 "title":  "Set filter button",
-                 "started":  "2026-12-31T20:42:52+10:00",
-                 "finished":  "2026-12-31T20:43:31+10:00",
+                 "title":  "Restrict genres",
+                 "started":  "2026-12-31T21:00:42+10:00",
+                 "finished":  "2026-12-31T21:03:03+10:00",
                  "part":  0,
                  "note":  "Saved and uploaded",
                  "steps":  [
@@ -600,5 +605,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T20:43:31+10:00"
+    "updated":  "2026-12-31T21:03:03+10:00"
 }
