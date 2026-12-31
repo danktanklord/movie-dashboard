@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T18:36:11+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "TV side is now green, the switch sits between the title and Setup, and the title says Movie with a capital M"
+                },
+                {
                     "at":  "2026-12-31T18:30:28+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Movies / TV shows switch, with the 500 best-known shows from 1990 to 2027"
@@ -463,22 +468,22 @@
 
                   ],
     "task":  {
-                 "title":  "Movies / TV shows switch, with the top 500 shows",
-                 "started":  "2026-12-31T18:24:20+10:00",
-                 "finished":  "2026-12-31T18:30:28+10:00",
+                 "title":  "Green TV side, centred switch and new title",
+                 "started":  "2026-12-31T18:34:31+10:00",
+                 "finished":  "2026-12-31T18:36:11+10:00",
                  "part":  0,
                  "note":  "Saved. Refresh the movie dashboard to see it",
                  "steps":  [
                                {
-                                   "t":  "Gather and check 500 shows",
+                                   "t":  "Check the colours and title",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Build on a copy",
+                                   "t":  "Change on a copy",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test in both browsers",
+                                   "t":  "Test and look at both sides",
                                    "s":  "done"
                                },
                                {
@@ -488,5 +493,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T18:30:28+10:00"
+    "updated":  "2026-12-31T18:36:11+10:00"
 }

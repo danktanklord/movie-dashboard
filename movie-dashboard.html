@@ -11,6 +11,10 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* The TV side: the same layout in green. */
+:root[data-side=tv]{--bg:#e6f2ea;--card:#fff;--ink:#12301f;--mute:#486353;--hi:#17733a}
+@media(prefers-color-scheme:dark){:root[data-side=tv]:not([data-theme=light]){--bg:#0b2115;--card:#163825;--ink:#eaf7ef;--mute:#a5c4b2;--hi:#5fd38d}}
+:root[data-theme=dark][data-side=tv]{--bg:#0b2115;--card:#163825;--ink:#eaf7ef;--mute:#a5c4b2;--hi:#5fd38d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding:20px 16px 40px}
@@ -97,8 +101,14 @@ a:focus-visible{outline:3px solid var(--hi)}
 #clearshort{display:block;margin:4px 0 0 auto;padding:2px 6px;background:none;color:var(--mute);font-size:12px}
 #clearshort:hover{color:var(--hi)}
 #clearshort[hidden]{display:none}
-#sides{display:inline-flex;gap:3px;margin:6px 0 10px;padding:3px;background:var(--card);border-radius:8px}
-#sides button{border-radius:6px;padding:5px 14px;font-weight:600}
+#sides{flex:none;display:inline-flex;gap:3px;padding:3px;background:var(--card);border-radius:8px}
+#sides button{margin:0;border-radius:6px;padding:5px 14px;font-weight:600}
+main>.head{align-items:center;margin-bottom:4px}
+main>.head h1{margin:0}
+main>.head #setupbtn{margin:0}
+/* Keeps room for the longer title, so the switch stays put when the title changes. */
+main>.head h1::after{content:attr(data-wide);display:block;height:0;overflow:hidden;visibility:hidden}
+@media(max-width:680px){main>.head{flex-wrap:wrap;gap:10px 16px}main>.head h1{flex:1 1 calc(100% - 110px)}main>.head #sides{order:3;margin:0 auto 4px}}
 #sides button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .head button{flex:none;margin-top:6px}
@@ -123,11 +133,11 @@ a:focus-visible{outline:3px solid var(--hi)}
 #watchmovies{background:var(--tag);color:#14213d;font-weight:600}
 #watchmovies:disabled{background:var(--card);color:var(--ink);opacity:.45;cursor:not-allowed}
 </style>
+<script>try{if(localStorage.getItem('shelfSide')=='tv')document.documentElement.dataset.side='tv'}catch(e){}</script>
 </head>
 <body>
 <main>
-<div class="head"><h1>My movie shelf</h1><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
-<div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div>
+<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
 <div id="picked" aria-live="polite"></div>
@@ -16981,10 +16991,10 @@ $('watching').onscroll=arrows;addEventListener('resize',arrows);
 $('more').onclick=()=>{limit+=24;draw()};
 // Switching sides: show the other list, and start with no filters or suggestions.
 Object.assign(MOVIE,{recent,h1:document.querySelector('h1').textContent,title:document.title});
-TV.h1=MOVIE.h1.replace('movie','TV');TV.title=MOVIE.title.replace('movie','TV');TV.recent=[];try{const v=JSON.parse(localStorage.getItem('shelfTvRecent'));if(Array.isArray(v))TV.recent=v}catch(e){}
+document.querySelector('h1').dataset.wide=MOVIE.h1;TV.h1=MOVIE.h1.replace('Movie','TV');TV.title=MOVIE.title.replace('movie','TV');TV.recent=[];try{const v=JSON.parse(localStorage.getItem('shelfTvRecent'));if(Array.isArray(v))TV.recent=v}catch(e){}
 function setSide(to){if(to==S)return;S.recent=recent;S=to;recent=S.recent;
  undo=null;armed=false;label();ask(false);picks.clear();langs.clear();showing='all';$('shows').querySelector('input').checked=true;$('search').value='';$('sort').value='';$('inc').checked=false;openFilter(false);$('picked').replaceChildren();lastKey='';$('watching').scrollLeft=0;
- document.querySelector('h1').textContent=S.h1;document.title=S.title;$('genrename').textContent=`Genres (tap to filter ${S.many} and picks)`;$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
+ document.documentElement.dataset.side=S.id;document.querySelector('h1').textContent=S.h1;document.title=S.title;$('genrename').textContent=`Genres (tap to filter ${S.many} and picks)`;$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
 $('sides').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSide(b.dataset.side=='tv'?TV:MOVIE);try{localStorage.setItem('shelfSide',S.id)}catch(e){}};
 draw();
 try{if(localStorage.getItem('shelfSide')=='tv')setSide(TV)}catch(e){}
