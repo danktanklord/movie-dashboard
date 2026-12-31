@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:18:28+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Update button in the top left checks for a new version, or says you are up to date"
+                },
+                {
                     "at":  "2026-12-31T19:12:50+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Friends can double-click \"Update Movie Dashboard\" to get the latest version without a Github account, and their page says when there is a new one"
@@ -503,30 +508,30 @@
 
                   ],
     "task":  {
-                 "title":  "Updater and \"new version\" notice for your friends",
-                 "started":  "2026-12-31T19:09:58+10:00",
-                 "finished":  "2026-12-31T19:12:50+10:00",
+                 "title":  "Update button in the top left",
+                 "started":  "2026-12-31T19:15:03+10:00",
+                 "finished":  "2026-12-31T19:18:28+10:00",
                  "part":  0,
-                 "note":  "Ready. Click Upload to Github to send it to your friends",
+                 "note":  "Saved. Click Upload to Github to send it to your friends",
                  "steps":  [
                                {
-                                   "t":  "Build the updater",
+                                   "t":  "Check how to ask Github",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Add the notice on copies",
+                                   "t":  "Add it on a copy",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test everything",
+                                   "t":  "Test and look at both sides",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Save to the page and Github folder",
+                                   "t":  "Save to the real file",
                                    "s":  "done"
                                }
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T19:12:50+10:00"
+    "updated":  "2026-12-31T19:18:28+10:00"
 }
