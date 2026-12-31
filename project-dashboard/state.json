@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T00:11:30+10:00",
+                    "area":  "Website",
+                    "text":  "The old Github link now shows We have moved. Checked live in Firefox and Chrome"
+                },
+                {
                     "at":  "2027-01-01T00:08:58+10:00",
                     "area":  "Website",
                     "text":  "We have moved page built on a copy. All movie, account and moved-page tests pass in Firefox and Chrome"
@@ -392,6 +397,41 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T00:32:55+10:00",
+                          "q":  "The new header is built and tested. Put it live?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2027-01-01T00:25:47+10:00",
+                          "q":  "When you’ve had a chance: does following work between two real accounts?",
+                          "a":  "Yes, it all worked"
+                      },
+                      {
+                          "at":  "2027-01-01T00:25:47+10:00",
+                          "q":  "5. What should someone see if their account isn’t finished?",
+                          "a":  "A Finish setup button"
+                      },
+                      {
+                          "at":  "2027-01-01T00:25:47+10:00",
+                          "q":  "4. Where should the two small marks go?",
+                          "a":  "Requests always, saving only if there is a problem"
+                      },
+                      {
+                          "at":  "2027-01-01T00:25:47+10:00",
+                          "q":  "3. Where should Login and View my profile sit?",
+                          "a":  "Top right"
+                      },
+                      {
+                          "at":  "2027-01-01T00:25:46+10:00",
+                          "q":  "2. What should Logout do when it’s clicked?",
+                          "a":  "Keep asking what to do with the shelf"
+                      },
+                      {
+                          "at":  "2027-01-01T00:25:46+10:00",
+                          "q":  "1. Where should the other Account options go?",
+                          "a":  "In the dropdown, between View friends and Logout"
+                      },
                       {
                           "at":  "2027-01-01T00:09:36+10:00",
                           "q":  "Can Claude switch the old Github link to the “We’ve moved” page?",
@@ -850,14 +890,14 @@
                            ]
               },
     "task":  {
-                 "title":  "We have moved page for the old Github link",
-                 "started":  "2027-01-01T00:03:46+10:00",
+                 "title":  "Tidy up the header buttons",
+                 "started":  "2027-01-01T00:21:39+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Switching the old Github link to the We have moved page",
+                 "note":  "Putting the new header live",
                  "steps":  [
                                {
-                                   "t":  "Record your answer",
+                                   "t":  "Show you the plan",
                                    "s":  "done"
                                },
                                {
@@ -866,11 +906,11 @@
                                },
                                {
                                    "t":  "Test in Firefox and Chrome",
-                                   "s":  "now"
+                                   "s":  "done"
                                },
                                {
-                                   "t":  "Show you before it goes live",
-                                   "s":  "todo"
+                                   "t":  "Put it live",
+                                   "s":  "now"
                                }
                            ]
              },
@@ -878,5 +918,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T00:09:36+10:00"
+    "updated":  "2027-01-01T00:32:55+10:00"
 }

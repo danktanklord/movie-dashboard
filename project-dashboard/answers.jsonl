@@ -62,3 +62,10 @@
 {"id":"act-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T00:00:45+10:00"}
 {"id":"moved-when","value":["As soon as it’s ready"],"note":"","at":"2027-01-01T00:01:58+10:00"}
 {"id":"moved-live","value":["Yes, switch it"],"note":"","at":"2027-01-01T00:09:06+10:00"}
+{"id":"head-options","value":["In the dropdown, in the middle"],"note":"","at":"2027-01-01T00:22:29+10:00"}
+{"id":"head-logout","value":["Keep asking"],"note":"","at":"2027-01-01T00:23:55+10:00"}
+{"id":"head-place","value":["Top right"],"note":"","at":"2027-01-01T00:24:10+10:00"}
+{"id":"head-marks","value":["Requests always, saving only if there’s a problem"],"note":"","at":"2027-01-01T00:24:30+10:00"}
+{"id":"head-unfinished","value":["A Finish setup button"],"note":"","at":"2027-01-01T00:24:48+10:00"}
+{"id":"two-accounts","value":["Yes, it all worked"],"note":"","at":"2027-01-01T00:24:53+10:00"}
+{"id":"header-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T00:32:31+10:00"}

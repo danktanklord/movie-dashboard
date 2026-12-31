@@ -119,16 +119,15 @@ a:focus-visible{outline:3px solid var(--hi)}
 #clearshort[hidden]{display:none}
 #sides{flex:none;display:inline-flex;gap:3px;padding:3px;background:var(--card);border-radius:8px}
 #sides button{margin:0;border-radius:6px;padding:5px 14px;font-weight:600}
-#update:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:8px 12px;margin-bottom:12px}
-#update p{margin:0;color:var(--ink)}
-#update a{color:inherit}
+#update:not([hidden]),#updatesaid:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:8px 12px;margin-bottom:12px}
+#update p,#setup #updatesaid p{margin:0;color:var(--ink)}#setup #updatesaid{margin:10px 0 0;background:var(--bg)}
+#update a,#updatesaid a{color:inherit}
 /* Title in the middle, Setup at the right, and the switch on its own line under the title. */
 main>.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 8px;margin-bottom:8px}
 main>.head h1{grid-column:2;margin:0;text-align:center}
-main>.head #setupbtn{grid-area:1/3;justify-self:end;margin:0}
-main>.head #updatebtn{grid-area:1/1;justify-self:start;margin:0}
+main>.head #setupbtn{grid-area:1/1;justify-self:start;margin:0}
 main>.head #sides{grid-area:2/1/3/4;justify-self:center}
-@media(max-width:420px){main>.head h1{font-size:22px}main>.head #updatebtn,main>.head #setupbtn{padding:6px 7px;font-size:14px}}
+@media(max-width:420px){main>.head h1{font-size:22px}main>.head #setupbtn{padding:6px 7px;font-size:14px}}
 #sides button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .head button{flex:none;margin-top:6px}
@@ -148,8 +147,8 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 #setup #stremioname{margin:8px 0;padding:6px 10px;color:var(--ink);border:2px solid var(--tag);border-radius:6px}#stremioname strong{font-weight:700}#addonlist{margin:8px 0}
 #stremiostate{margin-top:8px;color:var(--ink)}
 #setup .addon .note{font-size:13px;color:var(--ink)}
-#getapp,#backup{margin-top:10px;padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
-#approw,#backup>.row:not(#backuprow){justify-content:flex-end}#setup #appstate,#setup #backupstate{margin-top:8px}#appstate:empty,#backupstate:empty{display:none}
+#getapp,#backup,#updates{margin-top:10px;padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
+#approw,#backup>.row:not(#backuprow),#updates>.row{justify-content:flex-end}#setup #appstate,#setup #backupstate{margin-top:8px}#appstate:empty,#backupstate:empty{display:none}
 #watchrow{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;text-align:center}
 #watchhint:empty{display:none}
 #watchmovies{background:var(--tag);color:#14213d;font-weight:600}
@@ -167,7 +166,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 14:09:36',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2026-12-31 14:32:55',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -177,7 +176,7 @@ if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentEl
 <body>
 <main>
 <div id="update" role="status" hidden></div>
-<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="updatebtn" title="Check for a new version">Update</button><button id="setupbtn" aria-haspopup="dialog">Setup</button><button id="acctbtn" class="acct-open" hidden>Account</button><button id="friendsbtn" class="friends-open" hidden>Friends</button></div>
+<div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="setupbtn" aria-haspopup="dialog">Setup</button><div id="mebar" hidden><button id="acctbtn" class="acct-open">Login</button><button id="mearrow" aria-label="More options" aria-expanded="false" aria-controls="memenu" hidden>▾</button><div id="memenu" hidden><button id="friendsbtn" class="friends-open">View friends</button><button id="acctset">Account settings</button><button id="logout">Logout</button></div></div></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
 <div id="picked" aria-live="polite"></div>
@@ -200,6 +199,7 @@ if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentEl
 </ol>
 <section id="getapp" aria-labelledby="getappname"><h3 id="getappname">Add it to your taskbar or desktop</h3><p id="getapptext">Open your shelf with one click, like any other app.</p><div class="row" id="approw"></div><p id="appstate" role="status"></p></section>
 <section id="backup" aria-labelledby="backupname"><h3 id="backupname">Save or move your ratings</h3><p>Export saves your watched films and shows, ratings, favourites, shortlist and ignored titles to a file. Import brings them back, or moves them to another browser, computer or the website version.</p><div class="row"><button id="export">Export ratings</button><button id="import">Import ratings</button><input type="file" id="importfile" accept=".json,application/json" aria-label="Backup file" hidden></div><p id="backupstate" role="status"></p><div class="row" id="backuprow"></div></section>
+<section id="updates" aria-labelledby="updatesname"><h3 id="updatesname">Updates</h3><p>This page looks for a new version by itself when you open it. You can also check now.</p><div class="row"><button id="updatebtn" title="Check for a new version">Update</button></div><div id="updatesaid" role="status" hidden></div></section>
 <div id="watchrow"><p id="watchhint" style="margin:0;font-size:13px"></p><button id="watchmovies" disabled aria-describedby="watchhint">Watch Movies</button></div>
 </dialog>
 <div class="row" style="justify-content:center"><button id="more">Load more</button></div>
@@ -17047,7 +17047,7 @@ $('addonlist').replaceChildren(...ADDONS.map(([name,about,url,text,note])=>{cons
  c.onchange=()=>{have=have.filter(x=>x!=name);if(c.checked)have.push(name);a.hidden=c.checked;try{localStorage.setItem('shelfSetup',JSON.stringify(have))}catch(e){}addonState()};
  l.append(c,' I have this');row.append(a,l);d.append(info,row);return d}));
 stremioStep('start');addonState();
-$('setupbtn').onclick=()=>$('setup').showModal();
+$('setupbtn').onclick=()=>{$('updatesaid').hidden=true;$('setup').showModal()};
 $('setupclose').onclick=()=>$('setup').close();
 $('watchmovies').onclick=()=>{$('setup').close();scrollTo(0,0)};
 $('setup').onclick=e=>{if(e.target==$('setup')){const r=$('setup').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('setup').close()}};
@@ -17086,7 +17086,7 @@ $('export').onclick=()=>backupSay(saveBackup());
 // The "We've moved" notice. It only reads what is saved here, and changes nothing.
 $('movedlink').href=SITE;
 if('moved'in document.documentElement.dataset){const m=mine(),n=Object.values(m.shelf).filter(isDone).length,has=[[n,'watched or rated'],[m.shelfFavourites.length,m.shelfFavourites.length==1?'favourite':'favourites'],[m.shelfWatching.length,'on the shortlist'],[m.shelfIgnored.length,'ignored']].filter(x=>x[0]).map(x=>x.join(' '));
- if(has.length){$('movedsave').hidden=false;$('movedcount').textContent=`Saved in this browser: ${has.join(', ')}. They don’t move by themselves, so save them to a file first.`;$('movedopen').textContent='2. Open the new site';$('movedhow').textContent='There, open Setup at the top right, choose Import ratings and pick the file you saved.';$('movedexport').onclick=()=>{$('movedstate').textContent=saveBackup()}}}
+ if(has.length){$('movedsave').hidden=false;$('movedcount').textContent=`Saved in this browser: ${has.join(', ')}. They don’t move by themselves, so save them to a file first.`;$('movedopen').textContent='2. Open the new site';$('movedhow').textContent='There, open Setup at the top left, choose Import ratings and pick the file you saved.';$('movedexport').onclick=()=>{$('movedstate').textContent=saveBackup()}}}
 $('import').onclick=()=>$('importfile').click();
 $('importfile').onchange=async()=>{const file=$('importfile').files[0];$('importfile').value='';if(!file)return;let b;try{if(file.size>2e7)throw new Error('too big');b=readBackup(JSON.parse(await file.text()))}catch(e){backupSay('That file isn’t a backup from this page, so nothing was changed.');return}
  const n=Object.values(b.shelf).filter(isDone).length,before=mine(),finish=(d,text)=>{if(!useData(d))return backupSay('Your browser couldn’t save the import, so nothing was changed.');const u=plain('Undo import',()=>backupSay(useData(gone(d,before))?'Import undone.':'Your browser couldn’t undo the import.'));backupSay(text,u);u.focus()};
@@ -17112,14 +17112,15 @@ appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
  return fresh?get(`https://api.github.com/repos/${UPDATE.repo}/contents/version.txt`,{headers:{Accept:'application/vnd.github.raw+json'}}).catch(raw):raw()}
-function notice(...text){const p=document.createElement('p'),x=plain('✕',()=>{$('update').hidden=true;$('updatebtn').focus()});p.append(...text);x.setAttribute('aria-label','Close update notice');x.style.padding='2px 9px';$('update').hidden=false;$('update').replaceChildren(p,x)}
-async function checkUpdate(asked){if(!UPDATE.v){if(asked)notice('This is the original copy, so it’s always up to date.');return}
- let t;try{t=await newest(asked)}catch(e){if(asked)notice('Couldn’t check for updates. Check your internet connection and try again.');return}
- if(t<=UPDATE.v){if(asked)notice('You’re up to date.');return}
- if(location.protocol!='file:'){const b=plain('Refresh now',()=>location.reload());b.style.cssText='padding:2px 9px;border-color:var(--hi)';return notice('A new version is ready. ',b)}
- if(/Win/.test(navigator.platform))return notice('A new version is ready. Double-click “Update Movie Dashboard” in the folder this page is in, then refresh this page.');
- const a=document.createElement('a');a.href=`https://github.com/${UPDATE.repo}/archive/HEAD.zip`;a.textContent='Download it from Github';notice('A new version is ready. ',a,', then replace this file with the new one. Keep the same name and folder so your ratings stay.')}
-$('updatebtn').onclick=async()=>{const b=$('updatebtn');if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy',true);notice('Checking for updates…');await checkUpdate(true);b.removeAttribute('aria-busy')};
+// Asked for in Setup: the answer shows there. Otherwise it shows at the top of the page.
+function notice(asked,...text){const box=$(asked?'updatesaid':'update'),p=document.createElement('p'),x=plain('✕',()=>{box.hidden=true;$(asked?'updatebtn':'setupbtn').focus()});p.append(...text);x.setAttribute('aria-label','Close update notice');x.style.padding='2px 9px';box.hidden=false;box.replaceChildren(p,x)}
+async function checkUpdate(asked){if(!UPDATE.v){if(asked)notice(asked,'This is the original copy, so it’s always up to date.');return}
+ let t;try{t=await newest(asked)}catch(e){if(asked)notice(asked,'Couldn’t check for updates. Check your internet connection and try again.');return}
+ if(t<=UPDATE.v){if(asked)notice(asked,'You’re up to date.');return}
+ if(location.protocol!='file:'){const b=plain('Refresh now',()=>location.reload());b.style.cssText='padding:2px 9px;border-color:var(--hi)';return notice(asked,'A new version is ready. ',b)}
+ if(/Win/.test(navigator.platform))return notice(asked,'A new version is ready. Double-click “Update Movie Dashboard” in the folder this page is in, then refresh this page.');
+ const a=document.createElement('a');a.href=`https://github.com/${UPDATE.repo}/archive/HEAD.zip`;a.textContent='Download it from Github';notice(asked,'A new version is ready. ',a,', then replace this file with the new one. Keep the same name and folder so your ratings stay.')}
+$('updatebtn').onclick=async()=>{const b=$('updatebtn');if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy',true);notice(true,'Checking for updates…');await checkUpdate(true);b.removeAttribute('aria-busy')};
 checkUpdate();
 // Switching sides: show the other list, and start with no filters or suggestions.
 Object.assign(MOVIE,{recent,h1:document.querySelector('h1').textContent,title:document.title});
@@ -17132,12 +17133,13 @@ draw();
 try{if(localStorage.getItem('shelfSide')=='tv')setSide(TV)}catch(e){}
 </script>
 <script type="module">
-if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.all([import('./accounts.js'),import('./accounts-config.js'),import('./friends.js'),new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='accounts.css';l.onload=ok;l.onerror=no;document.head.append(l)})]).then(([{startAccounts},{config,options},{startFriends}])=>{
- const accounts=startAccounts({config,...options,button:$('acctbtn'),apply(d){if(!useData(d))return false;MOVIE.recent=d.shelfRecent;TV.recent=d.shelfTvRecent;recent=S.recent;undo=null;armed=false;label();return true}});
+if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.all([import('./accounts.js'),import('./accounts-config.js'),import('./friends.js'),new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='accounts.css';l.onload=ok;l.onerror=no;document.head.append(l)})]).then(([{startAccounts},{config,options},{startFriends,startHeader}])=>{
+ let header=()=>{};
+ const accounts=startAccounts({config,...options,back:$('acctbtn'),apply(d){if(!useData(d))return false;MOVIE.recent=d.shelfRecent;TV.recent=d.shelfTvRecent;recent=S.recent;undo=null;armed=false;label();return true}});
  const names=new Map(),find=(t,k)=>{const s=k=='tv'?TV:MOVIE;if(!names.has(s))names.set(s,new Map(s.F.map(f=>[f[0],f])));return names.get(s).get(t)};
- const friends=startFriends({accounts,button:$('friendsbtn'),main:document.querySelector('main'),page:{find,link,side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
+ const friends=startFriends({accounts,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),page:{find,link,side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
  window.accountShelf={...accounts,friends,changed(){accounts.changed();friends.redraw()}};
- $('acctbtn').hidden=$('friendsbtn').hidden=false;
+ header=startHeader({accounts,friends,bar:$('mebar'),main:$('acctbtn'),arrow:$('mearrow'),menu:$('memenu'),asks:$('friendsbtn'),settings:$('acctset'),out:$('logout')});
 }).catch(e=>console.warn('Accounts are not available',e));
 </script>
 </body>
