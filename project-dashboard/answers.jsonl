@@ -131,3 +131,11 @@
 {"id":"party-sound","value":["The Stremio app or another window"],"note":"","at":"2027-01-01T06:49:35+10:00"}
 {"id":"party-said","value":["I didn’t look"],"note":"","at":"2027-01-01T06:49:40+10:00"}
 {"id":"pic-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T06:57:16+10:00"}
+{"id":"sound-try","value":["Yes, from the window"],"note":"","at":"2027-01-01T07:01:25+10:00"}
+{"id":"pic-try","value":["Yes, it works"],"note":"","at":"2027-01-01T07:02:23+10:00"}
+{"id":"post-source","value":["Stremio’s posters"],"note":"","at":"2027-01-01T07:06:32+10:00"}
+{"id":"post-short","value":["A: posters in a row"],"note":"","at":"2027-01-01T07:06:42+10:00"}
+{"id":"post-library","value":["A: poster at the left"],"note":"","at":"2027-01-01T07:06:49+10:00"}
+{"id":"post-friends","value":["Yes, everywhere"],"note":"","at":"2027-01-01T07:06:52+10:00"}
+{"id":"post-go","value":["Yes, build it on a copy"],"note":"","at":"2027-01-01T07:06:56+10:00"}
+{"id":"poster-live","value":["Yes, put them live"],"note":"","at":"2027-01-01T07:22:05+10:00"}

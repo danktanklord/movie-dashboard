@@ -27,8 +27,16 @@ button:focus-visible{outline:3px solid var(--hi)}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .bar{display:grid;grid-template-columns:122px 1fr 40px;gap:8px;align-items:center;margin:4px 0}
 .bar i{display:block;height:12px;background:var(--hi);border-radius:2px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
-article{display:flex;flex-direction:column;background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin-top:12px}
+article{display:flex;gap:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px}
+.facts{flex:1;min-width:0;display:flex;flex-direction:column}
+.poster{position:relative;flex:none;display:block;box-sizing:border-box;width:120px;aspect-ratio:2/3;overflow:hidden;border-radius:4px;background:var(--bg)}
+.poster img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.poster.none{display:flex;align-items:center;justify-content:center;padding:6px;border:2px dashed var(--hi)}
+.poster.none::before{content:attr(data-name);max-height:100%;overflow:hidden;color:var(--mute);font-size:13px;font-weight:600;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+article .poster{align-self:flex-start}
+article h3{overflow-wrap:anywhere}
+@media(max-width:480px){article .poster{width:96px}}
 article .about{color:var(--ink);margin:6px 0 auto}
 article .stars{align-self:flex-start}
 article h3{margin:0;font-size:17px}
@@ -70,15 +78,18 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #langname{font-weight:600}
 #nolang{padding:3px 9px;font-size:13px}
 #sort,#filterbtn{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px}
-#picked ul{border:2px solid var(--hi);border-radius:6px;background:var(--card);padding:4px 14px 4px 34px;margin:4px 0}
-#picked li{padding:8px 0}
+#picked ul{list-style:none;border:2px solid var(--hi);border-radius:6px;background:var(--card);padding:4px 14px;margin:4px 0}
+#picked li{position:relative;box-sizing:border-box;min-height:151px;padding:8px 0 8px 102px}
+#picked li>.poster{position:absolute;left:0;top:8px;width:90px}
+#picked li>.poster.none{display:flex}
+@media(max-width:480px){#picked li:first-child>strong{max-width:calc(100% - 34px)}#picked li>.about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}}
 #picked li>*{display:block}
 #picked li>span{color:var(--mute)}
 #picked li>strong{display:inline-block;vertical-align:middle;margin-right:8px}
 #picked li>.stars{display:inline-block;vertical-align:middle;font-size:23px;margin-top:0}
 #picked{position:relative}
 #picked .close{position:absolute;top:8px;right:8px;padding:2px 9px}
-#picked ul{padding-right:48px!important}
+@media(min-width:481px){#picked ul{padding-right:48px!important}}
 #pickrow{position:relative;margin-top:12px;margin-bottom:8px}
 #pick{background:var(--tag);color:#14213d}
 .fav{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);vertical-align:middle}
@@ -90,20 +101,20 @@ article h3{display:flex;align-items:flex-start;gap:4px}
 article h3 .fav{margin-left:-4px}
 #strip{display:flex;align-items:center;gap:6px;margin-top:10px}
 #strip[hidden],#strip>button[hidden]{display:none}
-#strip>button{flex:none;width:30px;height:30px;padding:0;line-height:1}
+#strip>button{flex:none;width:30px;height:60px;padding:0;line-height:1}
 #strip>button:disabled{opacity:.4;cursor:default}
-#watching{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+#watching{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 #watching::-webkit-scrollbar{display:none}
-.tile{flex:none;display:flex;align-items:center;gap:2px;height:30px;padding:0 3px 0 8px;background:var(--card);border-left:4px solid var(--hi);border-radius:4px;font-size:13px;scroll-snap-align:start}
-.tile .title{max-width:200px;margin-right:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile .info{margin-right:4px;color:var(--mute);white-space:nowrap}
-.tile .stars{flex:none;font-size:19px;margin:0 4px 0 0}
-.tile>button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
+.tile{flex:none;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:2px 6px;box-sizing:border-box;width:136px;padding:8px;background:var(--card);border-radius:4px;font-size:13px;scroll-snap-align:start}
+.tile .poster{width:100%;margin-bottom:4px}
+.tile .title{flex:0 1 auto;max-width:100%;margin-right:auto;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .info{flex:0 0 100%;overflow:hidden;text-overflow:ellipsis;color:var(--mute);white-space:nowrap}
+.tile .stars{flex:none;font-size:22px;margin:0 20px 0 0}
+.tile>button{flex:1;height:30px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
 .tile>button:hover:not(:disabled){color:var(--hi)}
 .tile>button[aria-pressed=true]{background:var(--tag);color:#14213d}
 .tile>button:disabled{cursor:default}
-.tile>.fav{margin-left:-4px}
-.tile>.fav svg{width:16px;height:16px}
+.tile>.fav svg{width:18px;height:18px}
 .tile>.fav[aria-pressed=true]{background:none;color:#e8a800}
 .tile :focus-visible{outline-offset:-3px}
 .title{color:inherit;text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:3px}
@@ -166,7 +177,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 18:46:31',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2026-12-31 21:22:31',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -16402,10 +16413,643 @@ cd|Coco|Beauty and the Beast|Aladdin|The Lion King|How the Grinch Stole Christma
 d|Spider-Man: Into the Spider-Verse|Spirited Away|Paddington 2|Stardust|The Princess Bride|WALL-E|Up|Toy Story|The Incredibles|Shrek|How to Train Your Dragon|The Iron Giant|Klaus|Your Name|Home Alone|Harry Potter and the Philosopher’s Stone|Finding Nemo|Shrek 2|Toy Story 3|Inside Out|Zootopia|The Super Mario Bros. Movie|Inside Out 2|A Minecraft Movie|The Super Mario Galaxy Movie|Mrs. Doubtfire|Monsters, Inc.|Elf|Ratatouille|Despicable Me|The Lego Movie|The Wild Robot|Zootopia 2|Toy Story 5|Jumanji|Babe|Matilda|A Bug’s Life|Lilo & Stitch|Ice Age|Harry Potter and the Prisoner of Azkaban|Madagascar|Cars|Kung Fu Panda|Fantastic Mr. Fox|Coraline|Harry Potter and the Deathly Hallows Part 2|Big Hero 6|Paddington|Wonder|Incredibles 2|Toy Story 4|Soul|Onward|Turning Red|Elemental|Chicken Run|Cool Runnings|The Sandlot|Evan Almighty|Toy Story 2|Monsters University|Finding Dory|Cars 3|Despicable Me 2|Despicable Me 3|Despicable Me 4|Shrek the Third|Shrek Forever After|Puss in Boots|How to Train Your Dragon 2|How to Train Your Dragon: The Hidden World|Kung Fu Panda 2|Kung Fu Panda 3|Kung Fu Panda 4|Ice Age: The Meltdown|Ice Age: Dawn of the Dinosaurs|Madagascar: Escape 2 Africa|Madagascar 3|The Lego Batman Movie|Chicken Run: Dawn of the Nugget|Paddington in Peru|Wreck-It Ralph`.split('\n').forEach(s=>{const[g,...ts]=s.split('|');ts.forEach(t=>{F.find(f=>f[0]==t)[2]+=g})});
 // Stremio links. Matching these titles by exact title and year in Cinemeta finds none, several or the wrong film, so their IDs were looked up there and checked by director and cast.
 const IDS={'Talk to Me':'tt10638522','Coco':'tt2380307','Transformers':'tt0418279','Spotlight':'tt1895587','Apollo 13':'tt0112384','Cloverfield':'tt1060277','Tangled':'tt0398286','Split':'tt4972582','Smile':'tt15474916','Civil War':'tt17279496','2 Fast 2 Furious':'tt0322259','Good Luck, Have Fun, Don’t Die':'tt1341338','Anchorman':'tt0357413','Se7en':'tt0114369','Star Wars: The Phantom Menace':'tt0120915','Mission: Impossible 2':'tt0120755','Harry Potter and the Philosopher’s Stone':'tt0241527','Star Wars: Revenge of the Sith':'tt0121766','Star Wars: The Force Awakens':'tt2488496','Interview with the Vampire':'tt0110148','Austin Powers':'tt0118655','X2':'tt0290334','Master and Commander':'tt0311113','The Cabin in the Woods':'tt1259521','Birdman':'tt2562232','It Follows':'tt3235888','Rogue One':'tt3748528','The Gentlemen':'tt8367814','Sound of Metal':'tt5363618','Shang-Chi':'tt9376612','Furiosa':'tt12037194','Mission: Impossible – Dead Reckoning':'tt9603212','Anchorman 2':'tt1229340','Knives Out: Wake Up Dead Man':'tt14364480','F9':'tt5433138','Legally Blonde 2':'tt0333780','Miss Congeniality 2':'tt0385307','Sister Act 2':'tt0108147','Madagascar 3':'tt1277953'};
+// The rest of the first films. Each had one exact match on title and year in Cinemeta (looked up in January 2027), so nobody's browser has to look them up again.
+const KNOWN=`300|0416449
+1917|8579674
+Heat|0113277
+The Matrix|0133093
+Mad Max: Fury Road|1392190
+Knives Out|8946378
+The Nice Guys|3799694
+Arrival|2543164
+Galaxy Quest|0177789
+Hot Fuzz|0425112
+Shaun of the Dead|0365748
+Spider-Man: Into the Spider-Verse|4633694
+Men in Black|0119654
+Men in Black 3|1409024
+Men in Black: International|2283336
+Everything Everywhere All at Once|6710474
+The Mummy|0120616
+Total Recall|0100802
+Hellboy|0167190
+Dungeons & Dragons: Honor Among Thieves|2906216
+Free Guy|6264654
+Men in Black II|0120912
+Project Hail Mary|12042730
+Godzilla Minus One|23289160
+Bullet Train|12593682
+Palm Springs|9484998
+The Bourne Identity|0258463
+Rush Hour|0120812
+Kung Fu Hustle|0373074
+Whiplash|2582802
+Parasite|6751668
+No Country for Old Men|0477348
+Get Out|5052448
+A Quiet Place|6644200
+Jaws|0073195
+Spirited Away|0245429
+La La Land|3783958
+When Harry Met Sally...|0098635
+Paddington 2|4468740
+Die Hard|0095016
+Speed|0111257
+Terminator 2: Judgment Day|0103064
+Aliens|0090605
+The Fifth Element|0119116
+Inception|1375666
+John Wick|2911666
+Casino Royale|0381061
+Game Night|2704998
+Spider-Man: Across the Spider-Verse|9362722
+Edge of Tomorrow|1631867
+Point Break|0102685
+Baby Driver|3890160
+Face/Off|0119094
+The Fugitive|0106977
+Léon: The Professional|0110413
+Collateral|0369339
+Drive|0780504
+Sicario|3397884
+Top Gun: Maverick|1745960
+Back to the Future|0088763
+Novocaine|29603959
+The Shawshank Redemption|0111161
+The Big Lebowski|0118715
+Superbad|0829482
+Step Brothers|0838283
+Mean Girls|0377092
+Groundhog Day|0107048
+Kiss Kiss Bang Bang|0373469
+Tropic Thunder|0942385
+In Bruges|0780536
+Jojo Rabbit|2584384
+The Grand Budapest Hotel|2278388
+The Dark Knight|0468569
+Mission: Impossible – Fallout|4912910
+Zoolander|0196229
+Dredd|1343727
+Blade Runner 2049|1856101
+Interstellar|0816692
+Airplane!|0080339
+Dune|1160419
+District 9|1136608
+Ghostbusters|0087332
+Children of Men|0206634
+Moon|1182345
+What We Do in the Shadows|3416742
+Serenity|0379786
+Minority Report|0181689
+Hunt for the Wilderpeople|4698684
+The Lord of the Rings: The Fellowship of the Ring|0120737
+Pan’s Labyrinth|0457430
+Stardust|0486655
+The Princess Bride|0093779
+School of Rock|0332379
+Zodiac|0443706
+Prisoners|1392214
+Gone Girl|2267998
+Guardians of the Galaxy|2015381
+The Prestige|0482571
+L.A. Confidential|0119488
+Shutter Island|1130884
+Nightcrawler|2872718
+The Martian|3659388
+Glass Onion|11564570
+The Sixth Sense|0167404
+The Silence of the Lambs|0102926
+The Thing|0084787
+The Descent|0435625
+Ex Machina|0470752
+Train to Busan|5700672
+Tremors|0100814
+Forrest Gump|0109830
+The Truman Show|0120382
+Good Will Hunting|0119217
+Alien|0078748
+There Will Be Blood|0469494
+Gladiator|0172495
+Jurassic Park|0107290
+Memento|0209144
+Goodfellas|0099685
+Pulp Fiction|0110912
+Hereditary|7784604
+Ford v Ferrari|1950186
+The Social Network|1285016
+Saving Private Ryan|0120815
+Up|1049413
+Toy Story|0114709
+The Incredibles|0317705
+Shrek|0126029
+Braveheart|0112573
+The Iron Giant|0129167
+Klaus|4729430
+Your Name|5311514
+WALL-E|0910970
+The Green Mile|0120689
+How to Train Your Dragon|0892769
+Crazy, Stupid, Love|1570728
+Fight Club|0137523
+Ghost|0099653
+Home Alone|0099785
+Beauty and the Beast|0101414
+Aladdin|0103639
+Rush|1979320
+Independence Day|0116629
+Notting Hill|0125439
+Titanic|0120338
+About Time|2194499
+10 Things I Hate About You|0147800
+Eternal Sunshine of the Spotless Mind|0338013
+Finding Nemo|0266543
+Pirates of the Caribbean: The Curse of the Black Pearl|0325980
+Shrek 2|0298148
+Iron Man|0371746
+Avatar|0499549
+The Hangover|1119646
+Toy Story 3|0435761
+How the Grinch Stole Christmas|0170016
+Skyfall|1074638
+The Lion King|0110357
+Jurassic World|0369610
+Inside Out|2096673
+Armageddon|0120591
+Spider-Man|0145487
+Zootopia|2948356
+It|1396484
+Black Panther|1825683
+Avengers: Infinity War|4154756
+Avengers: Endgame|4154796
+Joker|7286456
+The Lord of the Rings: The Return of the King|0167260
+The Avengers|0848228
+The Batman|1877830
+Barbie|1517268
+Wonder Woman|0451279
+The Super Mario Bros. Movie|6718170
+Spider-Man: No Way Home|10872600
+Frozen|2294629
+Avatar: The Way of Water|1630029
+Deadpool & Wolverine|6263850
+Sinners|31193180
+F1: The Movie|16311594
+The Super Mario Galaxy Movie|28650488
+Pretty Woman|0100405
+Oppenheimer|15398776
+The Mask|0110475
+Deadpool|1431045
+Liar Liar|0119528
+There’s Something About Mary|0129387
+A Minecraft Movie|3566834
+Cast Away|0162222
+Ocean’s Eleven|0240772
+Monsters, Inc.|0198781
+Catch Me If You Can|0264464
+Love Actually|0314331
+Elf|0319343
+Mrs. Doubtfire|0107614
+Batman Begins|0372784
+The Departed|0407887
+The Devil Wears Prada|0458352
+Ratatouille|0382932
+Mamma Mia!|0795421
+Taken|0936501
+Star Trek|0796366
+Twister|0117998
+Despicable Me|1323594
+Bridesmaids|1478338
+Django Unchained|1853728
+The Hunger Games|1392170
+The Wolf of Wall Street|0993846
+Gravity|1454468
+The Lego Movie|1490017
+Moana|3521164
+Dunkirk|5013056
+A Star Is Born|1517451
+Inside Out 2|22022452
+Wicked|1262426
+The Notebook|0332280
+Tenet|6723592
+No Time to Die|2382320
+American Pie|0163651
+Elvis|3704428
+M3GAN|8760708
+Bohemian Rhapsody|1727824
+Twisters|12584954
+Us|6857112
+Beetlejuice Beetlejuice|2049403
+The Wild Robot|29623480
+Weapons|26581740
+Zootopia 2|26443597
+The Holdovers|14849194
+Logan|3315342
+Toy Story 5|29355505
+Dances with Wolves|0099348
+Misery|0100157
+The Addams Family|0101272
+Thelma & Louise|0103074
+Reservoir Dogs|0105236
+Sister Act|0105417
+Schindler’s List|0108052
+Superman|5950044
+Anyone but You|26047818
+True Lies|0111503
+Edward Scissorhands|0099487
+Dumb and Dumber|0109686
+Ace Ventura: Pet Detective|0109040
+Jumanji|0113497
+Bad Boys|0112442
+Avatar: Fire and Ash|1757678
+The Usual Suspects|0114814
+Philadelphia|0107818
+Fargo|0116282
+A Few Good Men|0104257
+Clueless|0112697
+Matilda|0117008
+GoldenEye|0113189
+Romeo + Juliet|0117509
+Con Air|0118880
+The Full Monty|0119164
+The Nightmare Before Christmas|0107688
+Starship Troopers|0120201
+The Wedding Singer|0120888
+Mulan|0120762
+A Bug’s Life|0120623
+American History X|0120586
+Lock, Stock and Two Smoking Barrels|0120735
+Babe|0112431
+The Blair Witch Project|0185937
+Scream|0117571
+American Beauty|0169547
+The Talented Mr. Ripley|0134119
+Tarzan|0120855
+X-Men|0120903
+Snatch|0208092
+Miss Congeniality|0212346
+Remember the Titans|0210945
+Crouching Tiger, Hidden Dragon|0190332
+Legally Blonde|0250494
+Jerry Maguire|0116695
+Contact|0118884
+Black Hawk Down|0265086
+Amélie|0211915
+Lilo & Stitch|0275847
+Ice Age|0268380
+Signs|0286106
+28 Days Later|0289043
+Bend It Like Beckham|0286499
+Trainspotting|0117951
+8 Mile|0298203
+Meet the Parents|0212338
+Training Day|0139654
+Kill Bill: Vol. 1|0266697
+Oldboy|0364569
+Lost in Translation|0335266
+Big Fish|0319061
+Spider-Man 2|0316654
+Harry Potter and the Prisoner of Azkaban|0304141
+Donnie Darko|0246578
+Office Space|0151804
+Million Dollar Baby|0405159
+Howl’s Moving Castle|0347149
+Saw|0387564
+The Pianist|0253474
+Sin City|0401792
+Bruce Almighty|0315327
+Wedding Crashers|0396269
+The 40-Year-Old Virgin|0405422
+Napoleon Dynamite|0374900
+Kingdom of Heaven|0320661
+Madagascar|0351283
+Little Miss Sunshine|0449059
+Borat|0443453
+Blood Diamond|0450259
+City of God|0317248
+The Pursuit of Happyness|0454921
+Man on Fire|0328107
+Cars|0317219
+Apocalypto|0472043
+The Holiday|0457939
+Juno|0467406
+I Am Legend|0480249
+Enchanted|0461770
+American Gangster|0765429
+Slumdog Millionaire|1010048
+Kung Fu Panda|0441773
+Twilight|1099212
+Gran Torino|1205489
+Burn After Reading|0887883
+Forgetting Sarah Marshall|0800039
+Iron Man 2|1228705
+Inglourious Basterds|0361748
+Zombieland|1156398
+Watchmen|0409459
+The Butterfly Effect|0289879
+Fantastic Mr. Fox|0432283
+500 Days of Summer|1022603
+Coraline|0327597
+The Town|0840361
+Black Swan|0947798
+The King’s Speech|1504320
+Kick-Ass|1250777
+True Grit|1403865
+Easy A|1282140
+Thor|0800369
+Pride & Prejudice|0414387
+The Intouchables|1675434
+Horrible Bosses|1499658
+Moneyball|1210166
+21 Jump Street|1232829
+The Dark Knight Rises|1345836
+Argo|1024648
+V for Vendetta|0434409
+Looper|1276104
+Pitch Perfect|1981677
+The Bourne Ultimatum|0440963
+Into the Wild|0758758
+Pacific Rim|1663662
+The Conjuring|1457767
+We’re the Millers|1723121
+12 Years a Slave|2024544
+Captain Phillips|1535109
+Life of Pi|0454876
+Her|1798709
+Harry Potter and the Deathly Hallows Part 2|1201607
+Captain America: The Winter Soldier|1843866
+Sherlock Holmes|0988045
+Kingsman: The Secret Service|2802144
+The Babadook|2321549
+American Sniper|2179136
+Silver Linings Playbook|1045658
+The Imitation Game|2084970
+Big Hero 6|2245084
+Paddington|1109624
+The Revenant|1663202
+Ant-Man|0478970
+Straight Outta Compton|1398426
+Creed|3076658
+World War Z|0816711
+Now You See Me|1670345
+This Is the End|1245492
+Doctor Strange|1211837
+Sing|3470600
+Room|3170832
+The Big Short|1596363
+Thor: Ragnarok|3501632
+Guardians of the Galaxy Vol. 2|3896198
+Wonder|2543472
+The Greatest Showman|1485796
+Captain America: Civil War|3498820
+Three Billboards Outside Ebbing, Missouri|5027774
+The Theory of Everything|2980516
+Call Me by Your Name|5726616
+Molly’s Game|4209788
+Aquaman|1477834
+Logan Lucky|5439796
+Crazy Rich Asians|3104988
+Venom|1270797
+Hacksaw Ridge|2119532
+Ready Player One|1677720
+BlacKkKlansman|7349662
+Green Book|6966692
+Isle of Dogs|5104604
+Hidden Figures|4846340
+Once Upon a Time in Hollywood|7131622
+The Shape of Water|5580390
+Incredibles 2|3606756
+Lady Bird|4925292
+Captain Marvel|4154664
+Midsommar|8772262
+Uncut Gems|5727208
+Upgrade|6499752
+Soul|2948372
+The Invisible Man|1051906
+Onward|7146812
+CODA|10366460
+The Suicide Squad|6334354
+Nobody|7888964
+The Menu|9764362
+The Irishman|1302006
+Nope|10954984
+Toy Story 4|1979376
+RRR|8178634
+Black Panther: Wakanda Forever|9114286
+Turning Red|8097030
+Little Women|3281548
+Booksmart|1489887
+John Wick: Chapter 4|10366206
+Past Lives|13238346
+Encanto|2953050
+The Boy and the Heron|6587046
+Anatomy of a Fall|17009710
+Dune: Part Two|15239678
+Challengers|16426418
+Puss in Boots: The Last Wish|3915174
+The Banshees of Inisherin|11813216
+Alien: Romulus|18412256
+Inside Man|0454848
+Phone Booth|0183649
+Unbreakable|0217869
+Guardians of the Galaxy Vol. 3|6791350
+The Others|0230600
+Gone in 60 Seconds|0187078
+The Italian Job|0317740
+The Fast and the Furious|0232500
+Fast Five|1596343
+Mission: Impossible|0117060
+Elemental|15789038
+Cliffhanger|0106582
+The Crow|0109506
+The Substance|17526714
+Enemy of the State|0120660
+Gattaca|0119177
+Dark City|0118929
+Poor Things|14230458
+Conclave|20215234
+Happy Gilmore|0116483
+Pleasantville|0120789
+My Cousin Vinny|0104952
+Moonlight|4975722
+Baywatch|1469304
+Hustlers|5503686
+The Rock|0117500
+Panic Room|0258000
+Warrior|1291584
+Chicken Run|0120630
+Drop Dead Fred|0101775
+The Sandlot|0108037
+Die Hard 2|0099423
+Die Hard with a Vengeance|0112864
+The Terminator|0088247
+Big Daddy|0142342
+Speed 2: Cruise Control|0120179
+Blade|0120611
+Cool Runnings|0106611
+Quantum of Solace|0830515
+Wayne’s World|0105793
+Mission: Impossible III|0317919
+Mission: Impossible – Ghost Protocol|1229238
+Mission: Impossible – Rogue Nation|2381249
+Mission: Impossible – The Final Reckoning|9603208
+John Wick: Chapter 2|4425200
+Top Gun|0092099
+Back to the Future Part II|0096874
+Back to the Future Part III|0099088
+Ghostbusters II|0097428
+Ghostbusters: Afterlife|4513678
+Ghostbusters: Frozen Empire|21235248
+Ted|1637725
+22 Jump Street|2294449
+Horrible Bosses 2|2170439
+The Hangover Part II|1411697
+The Hangover Part III|1951261
+Blade Runner|0083658
+Alien³|0103644
+The Lord of the Rings: The Two Towers|0167261
+The Hobbit: An Unexpected Journey|0903624
+The Hobbit: The Battle of the Five Armies|2310332
+The Lost World: Jurassic Park|0119567
+Jurassic Park III|0163025
+Jurassic World: Fallen Kingdom|4881806
+John Wick: Chapter 3 – Parabellum|6146586
+Jurassic World Rebirth|31036941
+The Mummy Returns|0209163
+The Mummy: Tomb of the Dragon Emperor|0859163
+Hellboy II: The Golden Army|0411477
+The Matrix Reloaded|0234215
+Spectre|2379713
+The Matrix Revolutions|0242653
+The Matrix Resurrections|10838180
+Kingsman: The Golden Circle|4649466
+Zombieland: Double Tap|1560220
+The King’s Man|6856242
+Kick-Ass 2|1650554
+Sherlock Holmes: A Game of Shadows|1515091
+Now You See Me 2|3110958
+Ocean’s Thirteen|0496806
+Ocean’s Twelve|0349903
+The Bourne Supremacy|0372183
+Ocean’s Eight|5164214
+Jason Bourne|4196776
+Rush Hour 2|0266915
+Bad Boys II|0172156
+Rush Hour 3|0293564
+Bad Boys: Ride or Die|4919268
+Bad Boys for Life|1502397
+Jurassic World Dominion|8041270
+The Fast and the Furious: Tokyo Drift|0463985
+Fast & Furious|1013752
+Fast & Furious 6|1905041
+The Fate of the Furious|4630562
+Sicario: Day of the Soldado|5052474
+Fast X|5433140
+Taken 3|2446042
+Austin Powers: The Spy Who Shagged Me|0145660
+Kill Bill: Vol. 2|0378194
+Austin Powers in Goldmember|0295178
+Wayne’s World 2|0108525
+Happy Gilmore 2|31868189
+Little Fockers|0970866
+Ted 2|2637276
+Addams Family Values|0106220
+The Hobbit: The Desolation of Smaug|1170358
+Ace Ventura: When Nature Calls|0112281
+Evan Almighty|0413099
+The Devil Wears Prada 2|33612209
+Mamma Mia! Here We Go Again|6911608
+Home Alone 2: Lost in New York|0104431
+Beetlejuice|0094721
+Dumb and Dumber To|2096672
+Monsters University|1453405
+Finding Dory|2277860
+Cars 2|1216475
+Cars 3|3606752
+Despicable Me 2|1690953
+Despicable Me 3|3469046
+The Bourne Legacy|1194173
+Shrek the Third|0413267
+Shrek Forever After|0892791
+Furious 7|2820852
+How to Train Your Dragon 2|1646971
+How to Train Your Dragon: The Hidden World|2386490
+Taken 2|1397280
+Toy Story 2|0120363
+Kung Fu Panda 3|2267968
+Kung Fu Panda 4|21692408
+Ice Age: The Meltdown|0438097
+Madagascar: Escape 2 Africa|0479952
+Ice Age: Dawn of the Dinosaurs|1080016
+Despicable Me 4|7510222
+Moana 2|13622970
+Meet the Fockers|0290002
+Chicken Run: Dawn of the Nugget|8337264
+Iron Man 3|1300854
+Puss in Boots|0448694
+Thor: Love and Thunder|10648342
+Captain America: The First Avenger|0458339
+Captain America: Brave New World|14513804
+Avengers: Age of Ultron|2395427
+Ant-Man and the Wasp|5095030
+Ant-Man and the Wasp: Quantumania|10954600
+Kung Fu Panda 2|1302011
+Spider-Man: Homecoming|2250912
+Frozen II|4520988
+Spider-Man 3|0413300
+The Marvels|10676048
+Black Widow|3480822
+The Lego Batman Movie|4116284
+Man of Steel|0770828
+Aquaman and the Lost Kingdom|9663764
+Wonder Woman 1984|7126948
+Batman Returns|0103776
+Joker: Folie à Deux|11315808
+Venom: Let There Be Carnage|7097896
+X-Men: The Last Stand|0376994
+X-Men: First Class|1270798
+X-Men: Days of Future Past|1877832
+Thor: The Dark World|1981115
+Deadpool 2|5463162
+Blade II|0187738
+Blade: Trinity|0359013
+Glass|6823368
+The Conjuring 2|3065204
+Saw II|0432348
+Paddington in Peru|5822536
+Scream 2|0120082
+The Conjuring: The Devil Made Me Do It|7069210
+28 Weeks Later|0463854
+28 Years Later|10548174
+A Quiet Place Part II|8332922
+A Quiet Place: Day One|13433802
+M3GAN 2.0|26342662
+Peninsula|8850222
+Zoolander 2|1608290
+Jumanji: Welcome to the Jungle|2283362
+Jumanji: The Next Level|7975244
+Doctor Strange in the Multiverse of Madness|9419884
+T2 Trainspotting|2763304
+Creed II|6343314
+Creed III|11145118
+Disenchanted|1596342
+Scott Pilgrim vs. the World|0446029
+Tron: Legacy|1104001
+The Other Guys|1386588
+Venom: The Last Dance|16366836
+Attack the Block|1478964
+Wreck-It Ralph|1772341
+Scream 3|0134084
+John Dies at the End|1783732
+Smile 2|29268110
+Gladiator II|9218128
+Spider-Man: Far From Home|6320628
+Source Code|0945513
+The World’s End|1213663
+Predestination|2397535`.split('\n').map(s=>{const i=s.lastIndexOf('|');return[s.slice(0,i),'tt'+s.slice(i+1)]});
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['‘’`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 // The two sides of the page. Both use everything below; S is the side on screen. Ratings, watched marks, the shortlist and favourites are one shared list for both. A TV show is saved with " (TV series)" after its name, so it can't change a film of the same name.
 // To add TV shows, for each one: TV.F.push([title,year,genres]); TV.D.push(''); TV.LIBID.set(title,'tt...'); TV.LANG.set(title,{main:[languages],also:[]}).
-const MOVIE={id:'movie',recentKey:'shelfRecent',type:'movie',one:'film',many:'films',list:'Films',go:'Watch Movies',F,D,LANG,LIBID,found:new Map([...Object.entries(IDS),...LIBID]),asking:new Map()};
+const MOVIE={id:'movie',recentKey:'shelfRecent',type:'movie',one:'film',many:'films',list:'Films',go:'Watch Movies',F,D,LANG,LIBID,found:new Map([...KNOWN,...Object.entries(IDS),...LIBID]),asking:new Map()};
 const TV={id:'tv',recentKey:'shelfTvRecent',type:'series',one:'TV show',many:'TV shows',list:'TV shows',go:'Watch TV Shows',F:[],D:[],LANG:new Map(),LIBID:new Map(),asking:new Map()};TV.found=TV.LIBID;
 // The 500 best-known TV shows first shown 1990 to 2027, gathered in December 2026, by number of Wikipedia languages (Wikidata, Wikipedia, Cinemeta).
 // title|year|genres|languages|IMDb number
@@ -16927,6 +17571,15 @@ function link(f,text,cls,eager){const s=S,a=document.createElement('a');a.classN
   e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;a.setAttribute('aria-busy','true');
   Promise.race([lookup(f,s),new Promise(r=>setTimeout(r,3000))]).then(()=>{delete a.dataset.busy;a.removeAttribute('aria-busy');location.href=stremio(f,s)})};
  return a}
+// Posters, from Stremio's picture server by IMDb number. One is only asked for when its tile is about to scroll into view, so hidden lists ask for nothing.
+// draw() makes the tiles anew each time, so a poster that has been shown is put straight back; the browser still has it and keeps it for 60 days.
+// Its place is reserved from the start, and without a poster (or a connection) the film's name stays there. A failed one is tried again after a minute.
+const posterUrl=id=>'https://images.metahub.space/poster/small/'+id+'/img',inHand=new Set(),noPoster=new Map();
+const posterEye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){posterEye.unobserve(e.target);showPoster(e.target)}}),{rootMargin:'200px'});
+function showPoster(p){const id=p.dataset.poster,i=new Image();i.alt='';i.draggable=false;i.referrerPolicy='no-referrer';i.decoding=inHand.has(id)?'sync':'async';
+ i.onload=()=>{inHand.add(id);noPoster.delete(id)};i.onerror=()=>{inHand.delete(id);noPoster.set(id,Date.now());i.remove();p.classList.add('none')};i.src=posterUrl(id);p.append(i)}
+function poster(f,s=S,name=f[0]){const p=document.createElement('span'),id=f&&s.found.get(f[0]);p.className='poster';p.setAttribute('aria-hidden',true);p.dataset.name=name;
+ if(!id||Date.now()-(noPoster.get(id)||0)<60000)p.classList.add('none');else{p.dataset.poster=id;inHand.has(id)?showPoster(p):posterEye.observe(p)}return p}
 function save(f,v){saved[K(f)]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
 function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document.createElement('span'),fill=document.createElement('span'),hit=document.createElement('div');w.className='stars';base.textContent=fill.textContent='★★★★★';fill.className='fill';fill.style.width=r*20+'%';hit.className='hit';
  for(let i=1;i<=10;i++){const n=i/2,b=document.createElement('button');b.setAttribute('aria-label',`Rate ${f[0]} ${n} out of 5`);b.title=n+' / 5';b.onclick=e=>{if(!e.detail)save(f,{w:true,r:n,d:rec(f).d||Date.now()})};hit.append(b)}
@@ -16951,9 +17604,9 @@ function favBtn(f){const on=isFav(f),i=S.F.indexOf(f),b=btn('',on,()=>{const box
 function tile(f){const d=document.createElement('div'),a=link(f,f[0],'title',true),{w,r}=rec(f),t=btn('✓',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})),x=plain('✕',()=>{setWatching(f,false);draw()});
  d.className='tile';a.title=f[0]+' ('+f[1]+'), open on Stremio';t.disabled=!!r;t.title=r?'Watched and rated':w?'Watched. Click to undo':'Mark as watched';t.setAttribute('aria-label','Watched: '+f[0]);x.title='Remove';x.setAttribute('aria-label',`Remove ${f[0]} from the shortlist`);
  const info=document.createElement('span');info.className='info';info.textContent=[f[1],gnames(f)].filter(Boolean).join(', ');
- d.append(favBtn(f),a,info,stars(f),t,x);return d}
+ d.append(poster(f),a,info,stars(f),favBtn(f),t,x);return d}
 // The scroll buttons show only when the tiles are wider than the page.
-function arrows(){const w=$('watching'),wide=[...w.children].reduce((n,k)=>n+k.offsetWidth+6,-6)>$('strip').clientWidth;$('stripback').hidden=$('stripon').hidden=!wide;$('stripback').disabled=w.scrollLeft<=1;$('stripon').disabled=w.scrollLeft>=w.scrollWidth-w.clientWidth-1}
+function arrows(){const w=$('watching'),wide=[...w.children].reduce((n,k)=>n+k.offsetWidth+10,-10)>$('strip').clientWidth;$('stripback').hidden=$('stripon').hidden=!wide;$('stripback').disabled=w.scrollLeft<=1;$('stripon').disabled=w.scrollLeft>=w.scrollWidth-w.clientWidth-1}
 // The bigger library has no descriptions of its own. They are fetched from Cinemeta, Stremio's film database, when a film scrolls into view, and kept until the page is closed.
 const told=new Map();
 function fetchAbout(id){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/'+S.type+'/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>String(j.meta?.description||'').trim()||'No description available.').catch(()=>{told.delete(id);return ''}));return told.get(id)}
@@ -16962,8 +17615,8 @@ function about(f,p){const d=S.D[S.F.indexOf(f)];if(d){p.textContent=d+'.';return
 function card(f){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(favBtn(f),link(f,f[0],'title'));p.textContent=[f[1],gnames(f)].filter(Boolean).join(', ');r.className='row';
  const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
  r.append(link(f,'Open on Stremio','open'),shortBtn(f),seenBtn(f));if(isIgnored(f))r.append(unignoreBtn(f));
- const sum=document.createElement('p');sum.className='about';about(f,sum);
- a.append(h,p,sum,stars(f),note,r);return a}
+ const sum=document.createElement('p'),facts=document.createElement('div');sum.className='about';about(f,sum);
+ facts.className='facts';facts.append(h,p,sum,stars(f),note,r);a.append(poster(f),facts);return a}
 // The filter list: one Show choice, plus any number of languages. A film's primary language is the first of its main languages, and that's the only one these lists use.
 const SHOW={all:'All',new:'Not watched',seen:'Watched',fav:'Favourites'},langs=new Set();let showing='all';
 const primary=(f,s=S)=>{const l=s.LANG.get(f[0])?.main[0]||'';return l=='Australian English'?'English':l};
@@ -17025,7 +17678,7 @@ $('refine').onkeydown=e=>{if(e.key=='Escape'&&!$('refinebox').hidden){openRefine
 drawRefine();
 $('pick').onclick=()=>{const c=S.F.filter(canPick);const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}window.accountShelf?.picked();const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),ignoreBtn(f,li));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years, genres or languages.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}window.accountShelf?.picked();const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),ignoreBtn(f,li));li.append(row);li.prepend(poster(f));return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years, genres or languages.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
 // Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
 // It can't see the installed addons either, so those are ticked by hand and kept under their own key.
 const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio','This should come pre-installed with Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
@@ -17137,7 +17790,7 @@ if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.
  let header=()=>{},invites=null;
  const names=new Map(),find=(t,k)=>{const s=k=='tv'?TV:MOVIE;if(!names.has(s))names.set(s,new Map(s.F.map(f=>[f[0],f])));return names.get(s).get(t)};
  const accounts=startAccounts({config,...options,back:$('acctbtn'),facts(t,k){const f=find(t,k);return f?{year:f[1],genres:[...f[2]],language:primary(f,k=='tv'?TV:MOVIE)}:null},apply(d){if(!useData(d))return false;MOVIE.recent=d.shelfRecent;TV.recent=d.shelfTvRecent;recent=S.recent;undo=null;armed=false;label();return true}});
- const friends=startFriends({accounts,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),party:()=>invites.start(),page:{find,link,side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
+ const friends=startFriends({accounts,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),party:()=>invites.start(),page:{find,link,poster:(f,k,name)=>poster(f,k=='tv'?TV:MOVIE,name),side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
  window.accountShelf={...accounts,friends,changed(){accounts.changed();friends.redraw()}};
  header=startHeader({accounts,friends,bar:$('mebar'),main:$('acctbtn'),arrow:$('mearrow'),menu:$('memenu'),asks:$('friendsbtn'),badges:$('badgesbtn'),settings:$('acctset'),out:$('logout'),invites:()=>invites?.count||0});
  invites=startInvites({accounts,spot:$('partyspot'),buttons:[$('partybtn')],marked:()=>header()});

@@ -1,6 +1,21 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T07:04:35+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Poster plan ready: 141 of 141 sampled titles have a poster"
+                },
+                {
+                    "at":  "2027-01-01T07:02:32+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Profile pictures work on a real account"
+                },
+                {
+                    "at":  "2027-01-01T07:01:35+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Watch party sound works from the Stremio window"
+                },
+                {
                     "at":  "2027-01-01T06:58:45+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Profile pictures are live. Animated ones are locked"
@@ -562,6 +577,46 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T07:22:31+10:00",
+                          "q":  "Put the movie posters live?",
+                          "a":  "Yes, put them live"
+                      },
+                      {
+                          "at":  "2027-01-01T07:07:25+10:00",
+                          "q":  "Is the poster plan OK to build on a copy?",
+                          "a":  "Yes, build it on a copy"
+                      },
+                      {
+                          "at":  "2027-01-01T07:07:25+10:00",
+                          "q":  "Add posters to profiles and What friends watched too?",
+                          "a":  "Yes, everywhere"
+                      },
+                      {
+                          "at":  "2027-01-01T07:07:25+10:00",
+                          "q":  "Which layout for the library?",
+                          "a":  "A: poster at the left"
+                      },
+                      {
+                          "at":  "2027-01-01T07:07:25+10:00",
+                          "q":  "Which shortlist layout?",
+                          "a":  "A: posters in a row"
+                      },
+                      {
+                          "at":  "2027-01-01T07:07:25+10:00",
+                          "q":  "Where should the posters come from?",
+                          "a":  "Stremio posters"
+                      },
+                      {
+                          "at":  "2027-01-01T07:02:32+10:00",
+                          "q":  "Did adding a profile picture work?",
+                          "a":  "Yes, it works"
+                      },
+                      {
+                          "at":  "2027-01-01T07:01:35+10:00",
+                          "q":  "Does the watch party have sound now?",
+                          "a":  "Yes, sound works from the Stremio window"
+                      },
                       {
                           "at":  "2027-01-01T06:57:40+10:00",
                           "q":  "Put profile pictures live?",
@@ -1239,11 +1294,41 @@
                                ]
                            ]
               },
+    "task":  {
+                 "title":  "Movie posters",
+                 "started":  "2027-01-01T07:02:53+10:00",
+                 "finished":  null,
+                 "part":  0,
+                 "note":  "Putting the posters live",
+                 "steps":  [
+                               {
+                                   "t":  "Plan",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Your answers",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Build on a copy",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Go live",
+                                   "s":  "now"
+                               }
+                           ]
+             },
+    "status":  "working",
     "questions":  [
                       {
                           "id":  "role-fix",
                           "text":  "Can you make someone a Moderator now?",
-                          "why":  "Your 6 permissions are right. In the role Movie Shelf Admin, add these two as well: datastore.entities.allocateIds (I think this one causes the message) and datastore.entities.delete (for removing pictures). Press Edit role, Add permissions, search each name, tick it, Add, then Update. Wait about 5 minutes and try again.",
+                          "why":  "In the role Movie Shelf Admin, add these two: datastore.entities.allocateIds (I think this one causes the message) and datastore.entities.delete (for removing pictures). Press Edit role, Add permissions, search each name, tick it, Add, then Update. Wait about 5 minutes and try again.",
                           "options":  [
                                           {
                                               "label":  "Yes, it works now"
@@ -1258,31 +1343,5 @@
                                       ]
                       }
                   ],
-    "task":  {
-                 "title":  "Profile pictures",
-                 "started":  "2027-01-01T06:58:45+10:00",
-                 "finished":  null,
-                 "part":  0,
-                 "note":  "Live. Try adding a picture",
-                 "steps":  [
-                               {
-                                   "t":  "Build on a copy",
-                                   "s":  "now"
-                               },
-                               {
-                                   "t":  "Test",
-                                   "s":  "todo"
-                               },
-                               {
-                                   "t":  "Go live",
-                                   "s":  "todo"
-                               },
-                               {
-                                   "t":  "You try it",
-                                   "s":  "todo"
-                               }
-                           ]
-             },
-    "status":  "waiting",
-    "updated":  "2027-01-01T06:58:45+10:00"
+    "updated":  "2027-01-01T07:22:31+10:00"
 }
