@@ -1,6 +1,31 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T15:38:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Added a Setup button that checks for Stremio and links to the addons."
+                },
+                {
+                    "at":  "2026-12-31T15:33:56+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Every film in the Films area now has a Shortlist button."
+                },
+                {
+                    "at":  "2026-12-31T15:31:15+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The Watched button on unwatched films now says Mark as watched."
+                },
+                {
+                    "at":  "2026-12-31T15:25:08+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Added a Shortlist button and Clear shortlist. Start watching now just opens Stremio, and tiles stay after you rate them."
+                },
+                {
+                    "at":  "2026-12-31T15:20:55+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Small tiles now show the year, genres and rating stars, and are still 30px tall."
+                },
+                {
                     "at":  "2026-12-31T15:10:16+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Added favourites with a star, a drop-down filter, and small tiles for films being watched. The old Watching section is gone."
@@ -103,6 +128,21 @@
             ],
     "decisions":  [
                       {
+                          "at":  "2026-12-31T15:37:59+10:00",
+                          "q":  "Which Stremio addons should Setup list as needed?",
+                          "a":  "All three everywhere, with a short note about the law"
+                      },
+                      {
+                          "at":  "2026-12-31T15:24:44+10:00",
+                          "q":  "When you rate a film on its small tile, what should happen to the tile?",
+                          "a":  "It stays until I remove it, and add a small option to clear the shortlist"
+                      },
+                      {
+                          "at":  "2026-12-31T15:24:44+10:00",
+                          "q":  "Shortlist will add a film to the small tiles. What should Start watching do then?",
+                          "a":  "Keep it off the tiles"
+                      },
+                      {
                           "at":  "2026-12-31T15:09:23+10:00",
                           "q":  "What should happen to films already in your Watching list?",
                           "a":  "Move to the small tiles"
@@ -201,14 +241,14 @@
                    }
                ],
     "task":  {
-                 "title":  "Favourites, drop-down filter and small watching tiles",
-                 "started":  "2026-12-31T15:06:21+10:00",
-                 "finished":  "2026-12-31T15:10:16+10:00",
+                 "title":  "Setup button for Stremio",
+                 "started":  "2026-12-31T15:35:35+10:00",
+                 "finished":  "2026-12-31T15:38:44+10:00",
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Read the current code",
+                                   "t":  "Check what can be detected",
                                    "s":  "done"
                                },
                                {
@@ -229,7 +269,7 @@
 
                   ],
     "tests":  {
-                  "at":  "2026-12-31T15:10:15+10:00",
+                  "at":  "2026-12-31T15:38:44+10:00",
                   "cols":  [
                                "Firefox",
                                "Chrome"
@@ -246,7 +286,7 @@
                                    "Pass"
                                ],
                                [
-                                   "Tiles are 30px tall, with name, tick and cross",
+                                   "Tiles are 30px tall, with name, year, genres, rating, tick and cross",
                                    "Pass",
                                    "Pass"
                                ],
@@ -256,7 +296,7 @@
                                    "Pass"
                                ],
                                [
-                                   "Start watching adds a tile",
+                                   "Shortlist adds and removes a tile, Start watching does not",
                                    "Pass",
                                    "Pass"
                                ],
@@ -266,7 +306,12 @@
                                    "Pass"
                                ],
                                [
-                                   "Rating a film takes it out of the tiles",
+                                   "Clear shortlist asks first, and keeps ratings and favourites",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Rating a film saves, and its tile stays",
                                    "Pass",
                                    "Pass"
                                ],
@@ -301,6 +346,16 @@
                                    "Pass"
                                ],
                                [
+                                   "Shortlist button on every film works",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Setup opens, checks for Stremio and remembers addon ticks",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
                                    "All 671 films find a Stremio movie page",
                                    "Pass",
                                    "Not tested"
@@ -318,5 +373,5 @@
                            ]
               },
     "status":  "done",
-    "updated":  "2026-12-31T15:10:16+10:00"
+    "updated":  "2026-12-31T15:38:44+10:00"
 }

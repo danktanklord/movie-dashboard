@@ -10,7 +10,7 @@ A single-page movie list. Mark films as watched, rate them, star your favourites
 
 Your ratings and lists are saved in your browser, not in the file. Moving or renaming the file, switching browser or clearing browser data can hide or remove them.
 
-The "Open on Stremio" links need [Stremio](https://www.stremio.com/) installed. The rest works without it. The page gets its font from Google Fonts and looks up films in Stremio's Cinemeta database.
+The "Open on Stremio" links need [Stremio](https://www.stremio.com/) installed. The rest works without it. Choose **Setup** at the top right of the page for the steps. The page gets its font from Google Fonts and looks up films in Stremio's Cinemeta database.
 
 It has been tested on Windows in Firefox and Chrome.
 

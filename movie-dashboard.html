@@ -28,7 +28,8 @@ article{display:flex;flex-direction:column;background:var(--card);border-left:10
 article .about{color:var(--ink);margin:6px 0 auto}
 article .stars{align-self:flex-start}
 article h3{margin:0;font-size:17px}
-article .row button{border-color:var(--bg);padding:4px 9px;font-size:13px}
+article .row button{border-color:var(--bg);padding:4px 7px;font-size:13px}
+article .row .open{padding:4px 7px}
 article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 .stars{position:relative;display:inline-block;font-size:30px;line-height:1.2;letter-spacing:0;margin-top:6px;color:var(--mute)}
 .stars span{display:block;white-space:nowrap}
@@ -62,10 +63,12 @@ article h3 .fav{margin-left:-4px}
 #watching::-webkit-scrollbar{display:none}
 .tile{flex:none;display:flex;align-items:center;gap:2px;height:30px;padding:0 3px 0 8px;background:var(--card);border-left:4px solid var(--hi);border-radius:4px;font-size:13px;scroll-snap-align:start}
 .tile .title{max-width:200px;margin-right:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
-.tile button:hover:not(:disabled){color:var(--hi)}
-.tile button[aria-pressed=true]{background:var(--tag);color:#14213d}
-.tile button:disabled{cursor:default}
+.tile .info{margin-right:4px;color:var(--mute);white-space:nowrap}
+.tile .stars{flex:none;font-size:19px;margin:0 4px 0 0}
+.tile>button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
+.tile>button:hover:not(:disabled){color:var(--hi)}
+.tile>button[aria-pressed=true]{background:var(--tag);color:#14213d}
+.tile>button:disabled{cursor:default}
 .tile :focus-visible{outline-offset:-3px}
 .title{color:inherit;text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:3px}
 .title:hover{color:var(--hi)}
@@ -74,16 +77,35 @@ article h3 .fav{margin-left:-4px}
 a:focus-visible{outline:3px solid var(--hi)}
 #picked li>.row{display:flex}
 #picked .row button{border-color:var(--bg);padding:4px 9px;font-size:13px}
-#picked .row button:disabled{background:var(--tag);color:#14213d;border-color:var(--tag);cursor:default}
+#picked .row button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
+#clearshort{display:block;margin:4px 0 0 auto;padding:2px 6px;background:none;color:var(--mute);font-size:12px}
+#clearshort:hover{color:var(--hi)}
+#clearshort[hidden]{display:none}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.head button{flex:none;margin-top:6px}
+#setup{width:min(600px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px 18px;color:var(--ink);background:var(--bg);border:2px solid var(--hi);border-radius:6px}
+#setup::backdrop{background:rgba(5,10,25,.65)}
+#setup h2{margin:0;font-size:22px}
+#setup h3{margin:0;font-size:17px}
+#setup ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+#setup ol>li{padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
+#setup .row button,#setup .row .open{padding:4px 9px;font-size:13px;border:2px solid var(--bg)}
+#setup .row .go{background:var(--tag);color:#14213d;border-color:var(--tag)}
+#setup .addon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:2px solid var(--bg)}
+#setup .addon>div{flex:1 1 200px;min-width:0}
+#setup .addon label{white-space:nowrap}
+#addonlist{margin:8px 0}
+#stremiostate{margin-top:8px;color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
-<h1>My movie shelf</h1>
+<div class="head"><h1>My movie shelf</h1><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
 <div id="picked" aria-live="polite"></div>
-<div id="strip" role="group" aria-label="Films you’re watching" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
+<div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
+<button id="clearshort" hidden>Clear shortlist</button>
 <h2>Genres (tap to filter films and picks)</h2>
 <div id="bars"></div>
 <h2 id="listname">Films</h2>
@@ -91,6 +113,15 @@ a:focus-visible{outline:3px solid var(--hi)}
 <input id="search" type="search" placeholder="Search titles" aria-label="Search titles" style="font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px;min-width:0;width:180px">
 <label style="margin-left:auto">Sort by <select id="sort"><option value="">Order suggested</option><option value="az">Title A to Z</option><option value="new">Year, newest first</option><option value="old">Year, oldest first</option><option value="date">Last watched</option><option value="rate">Highest rating</option></select></label></div>
 <div id="list"></div>
+<dialog id="setup" aria-labelledby="setupname">
+<div class="head"><h2 id="setupname">Set up Stremio</h2><button id="setupclose" aria-label="Close setup" style="margin:0;padding:2px 9px">✕</button></div>
+<p>The film links on this page open in Stremio, a free app. Do these steps once. Ratings, favourites and your shortlist work without it.</p>
+<ol>
+<li><h3>1. Get Stremio</h3><p>Open Stremio if you have it, then check. If your browser asks to reach apps or devices on your network, choose Allow.</p><p id="stremiostate" role="status"></p><div class="row" id="stremiorow"></div></li>
+<li><h3>2. Add the addons</h3><p>Addons are what find films inside Stremio. This page can’t see which ones you have, so look under Addons in Stremio and tick them here.</p><div id="addonlist"></div><p id="addonstate" role="status"></p><p style="margin-top:8px;font-size:13px">Torrentio and Peerflix find torrents. Downloading or sharing films without permission is illegal in many countries, so check the law where you live. WatchHub points to legal services.</p></li>
+<li><h3>3. Try it</h3><p>Close this and choose “Open on Stremio” on any film. The first time, your browser asks if it can open Stremio. Allow it.</p></li>
+</ol>
+</dialog>
 <div class="row" style="justify-content:center"><button id="more">Load more</button></div>
 </main>
 <script>
@@ -829,7 +860,7 @@ const picks=new Set();
 const inGenre=f=>!picks.size||[...picks].some(i=>f[2].includes(i));
 const rec=f=>{const v=saved[f[0]];if(v&&typeof v=='object')return v;return{w:v?v!='new':!!f[3],r:0}};
 const state=f=>rec(f).w?'seen':'new';
-// Films being watched (the small tiles): kept under its own key so the "shelf" data (watched and ratings) is never touched by it.
+// Shortlist (the small tiles): kept under its own key, still named "shelfWatching" so films saved before it was renamed aren't lost, so the "shelf" data (watched and ratings) is never touched by it.
 let watching=[];try{const v=JSON.parse(localStorage.getItem('shelfWatching'));if(Array.isArray(v))watching=v.filter(x=>x&&typeof x.t=='string')}catch(e){}
 const isWatching=f=>watching.some(x=>x.t==f[0]);
 function setWatching(f,on){watching=watching.filter(x=>x.t!=f[0]);if(on)watching.unshift({t:f[0],d:Date.now()});try{localStorage.setItem('shelfWatching',JSON.stringify(watching))}catch(e){}}
@@ -857,7 +888,7 @@ function link(f,text,cls,eager){const a=document.createElement('a');a.className=
   e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;a.setAttribute('aria-busy','true');
   Promise.race([lookup(f),new Promise(r=>setTimeout(r,3000))]).then(()=>{delete a.dataset.busy;a.removeAttribute('aria-busy');location.href=stremio(f)})};
  return a}
-function save(f,v){if(v.r)setWatching(f,false);saved[f[0]]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
+function save(f,v){saved[f[0]]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
 function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document.createElement('span'),fill=document.createElement('span'),hit=document.createElement('div');w.className='stars';base.textContent=fill.textContent='★★★★★';fill.className='fill';fill.style.width=r*20+'%';hit.className='hit';
  for(let i=1;i<=10;i++){const n=i/2,b=document.createElement('button');b.setAttribute('aria-label',`Rate ${f[0]} ${n} out of 5`);b.title=n+' / 5';b.onclick=e=>{if(!e.detail)save(f,{w:true,r:n,d:rec(f).d||Date.now()})};hit.append(b)}
  const val=e=>{const x=hit.getBoundingClientRect(),q=(e.clientX-x.left)/x.width;return q<.04?0:Math.min(10,Math.ceil(q*10))/2};let drag=false;
@@ -869,19 +900,20 @@ function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document
 const $=id=>document.getElementById(id);
 function btn(text,on,fn){const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
 function plain(text,fn){const b=btn(text,false,fn);b.removeAttribute('aria-pressed');return b}
-function startBtn(f){const on=isWatching(f),b=plain(on?'Started':'Start watching',()=>{setWatching(f,true);draw()});b.classList.add('start');b.disabled=on;return b}
+function shortBtn(f){const on=isWatching(f),i=F.indexOf(f),b=btn('Shortlist',on,()=>{const box=b.closest('#picked,#list').id;setWatching(f,!on);draw();const n=$(box).querySelector(`[data-short="${i}"]`);if(n)n.focus({preventScroll:true})});b.className='short';b.dataset.short=i;b.title=on?'Remove from shortlist':'Add to shortlist';return b}
 function favBtn(f){const on=isFav(f),i=F.indexOf(f),b=btn('',on,()=>{const box=b.closest('#picked,#list').id;setFav(f,!on);draw();const n=$(box).querySelector(`[data-fav="${i}"]`);if(n)n.focus({preventScroll:true})});
  b.className='fav';b.dataset.fav=i;b.title=on?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label','Favourite: '+f[0]);
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>';return b}
-// A small tile for a film being watched. Its tick is locked once the film has a rating, so a rating can't be lost by accident here.
+// A small tile for a shortlisted film. It stays until it is removed, also after rating. Its tick is locked once the film has a rating, so a rating can't be lost by accident here.
 function tile(f){const d=document.createElement('div'),a=link(f,f[0],'title',true),{w,r}=rec(f),t=btn('✓',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})),x=plain('✕',()=>{setWatching(f,false);draw()});
- d.className='tile';a.title=f[0]+' ('+f[1]+'), open on Stremio';t.disabled=!!r;t.title=r?'Watched and rated':w?'Watched. Click to undo':'Mark as watched';t.setAttribute('aria-label','Watched: '+f[0]);x.title='Remove';x.setAttribute('aria-label',`Remove ${f[0]} from the films you’re watching`);
- d.append(a,t,x);return d}
+ d.className='tile';a.title=f[0]+' ('+f[1]+'), open on Stremio';t.disabled=!!r;t.title=r?'Watched and rated':w?'Watched. Click to undo':'Mark as watched';t.setAttribute('aria-label','Watched: '+f[0]);x.title='Remove';x.setAttribute('aria-label',`Remove ${f[0]} from the shortlist`);
+ const info=document.createElement('span');info.className='info';info.textContent=f[1]+', '+[...f[2]].map(i=>G[i]).join(', ');
+ d.append(a,info,stars(f),t,x);return d}
 // The scroll buttons show only when the tiles are wider than the page.
 function arrows(){const w=$('watching'),wide=[...w.children].reduce((n,k)=>n+k.offsetWidth+6,-6)>$('strip').clientWidth;$('stripback').hidden=$('stripon').hidden=!wide;$('stripback').disabled=w.scrollLeft<=1;$('stripon').disabled=w.scrollLeft>=w.scrollWidth-w.clientWidth-1}
 function card(f){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(favBtn(f),link(f,f[0],'title'));p.textContent=f[1]+', '+[...f[2]].map(i=>G[i]).join(', ');r.className='row';
  const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
- r.append(link(f,'Open on Stremio','open'),btn('Watched',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})));
+ r.append(link(f,'Open on Stremio','open'),shortBtn(f),btn(w?'Watched':'Mark as watched',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})));
  const sum=document.createElement('p');sum.className='about';sum.textContent=D[F.indexOf(f)]+'.';
  a.append(h,p,sum,stars(f),note,r);return a}
 function shown(){const status=$('status').value;return F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&(status=='all'||(status=='fav'?isFav(f):state(f)==status)))}
@@ -895,16 +927,37 @@ function draw(){
  const list=shown();if(by)list.sort(by);
  const key=[status,...picks,$('sort').value,$('search').value].join();if(key!=lastKey){limit=24;lastKey=key}
  $('more').hidden=list.length<=limit;$('more').textContent=`Load more (${list.length-limit} left)`;
- document.querySelectorAll('#picked li').forEach(li=>{const f=F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.start').replaceWith(startBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});
+ document.querySelectorAll('#picked li').forEach(li=>{const f=F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.short').replaceWith(shortBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});
  const now=watching.map(x=>F.find(f=>f[0]==x.t)).filter(Boolean);
- const at=$('watching').scrollLeft;$('strip').hidden=!now.length;$('watching').replaceChildren(...now.map(tile));arrows();$('watching').scrollLeft=at;arrows();
+ const at=$('watching').scrollLeft;$('strip').hidden=$('clearshort').hidden=!now.length;$('watching').replaceChildren(...now.map(tile));arrows();$('watching').scrollLeft=at;arrows();
  $('list').replaceChildren(...list.slice(0,limit).map(card));
  if(!list.length)$('list').textContent=status=='fav'&&!favs.length?'No favourites yet. Click the star next to a film’s name to add it.':'Nothing here yet. Try another filter.';
 }
 let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
 $('pick').onclick=()=>{const c=F.filter(f=>!isWatching(f)&&($('inc').checked||state(f)=='new')&&inGenre(f));const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([` (${f[1]})`,[...f[2]].map(i=>G[i]).join(', '),D[F.indexOf(f)]+'.',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(startBtn(f),link(f,'Open on Stremio','open',true));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([` (${f[1]})`,[...f[2]].map(i=>G[i]).join(', '),D[F.indexOf(f)]+'.',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Start watching','open',true),shortBtn(f),link(f,'Open on Stremio','open',true));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
+// Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
+// It can't see the installed addons either, so those are ticked by hand and kept under their own key.
+const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
+let have=[];try{const v=JSON.parse(localStorage.getItem('shelfSetup'));if(Array.isArray(v))have=v}catch(e){}
+function away(text,url,cls){const a=document.createElement('a');a.textContent=text;a.href=url;a.className=cls;if(url.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}return a}
+function stremioStep(s){const go=(t,c)=>{const b=plain(t,checkStremio);b.className=c;return b},open=away('Open Stremio','stremio:///board','open'),get=c=>away('Download Stremio','https://www.stremio.com/downloads',c);
+ $('stremiostate').textContent={start:'',busy:'Checking…',yes:'✓ Stremio is installed and running.',no:'Stremio didn’t answer. If you have it, open it, wait a few seconds and check again. If you don’t, download it.',blocked:'Your browser is blocking the check. Allow access to local apps for this page in its site settings, or skip this check if Stremio opens.'}[s];
+ $('stremiorow').replaceChildren(...{start:[go('Check for Stremio','go')],busy:[],yes:[go('Check again','')],no:[open,go('Check again',''),get('open go')],blocked:[open,go('Check again',''),get('open')]}[s])}
+async function checkStremio(){stremioStep('busy');let s='yes';
+ try{await fetch('http://127.0.0.1:11470/settings',{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(60000)})}
+ catch(e){s='no';for(const name of['loopback-network','local-network-access'])try{if((await navigator.permissions.query({name})).state=='denied')s='blocked'}catch(e){}}
+ stremioStep(s);const b=$('stremiorow').querySelector('button');if(b&&$('setup').open)b.focus()}
+function addonState(){const n=ADDONS.filter(a=>have.includes(a[0])).length;$('addonstate').textContent=n==ADDONS.length?'✓ You have all '+n+' addons.':n+' of '+ADDONS.length+' ticked. Use the links to get the rest.'}
+$('addonlist').replaceChildren(...ADDONS.map(([name,about,url,text])=>{const d=document.createElement('div'),info=document.createElement('div'),b=document.createElement('strong'),p=document.createElement('p'),row=document.createElement('div'),l=document.createElement('label'),c=document.createElement('input'),a=away(text,url,'open');
+ d.className='addon';b.textContent=name;p.textContent=about;info.append(b,p);row.className='row';row.style.cssText='margin:0;align-items:center;gap:12px';a.setAttribute('aria-label',text+': '+name);c.type='checkbox';c.checked=have.includes(name);c.setAttribute('aria-label','I have '+name);a.hidden=c.checked;
+ c.onchange=()=>{have=have.filter(x=>x!=name);if(c.checked)have.push(name);a.hidden=c.checked;try{localStorage.setItem('shelfSetup',JSON.stringify(have))}catch(e){}addonState()};
+ l.append(c,' I have this');row.append(a,l);d.append(info,row);return d}));
+stremioStep('start');addonState();
+$('setupbtn').onclick=()=>$('setup').showModal();
+$('setupclose').onclick=()=>$('setup').close();
+$('setup').onclick=e=>{if(e.target==$('setup')){const r=$('setup').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('setup').close()}};
 let undo=null,armed=false;
 function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}}
 $('clear').onclick=()=>{const b=$('clear');
@@ -918,6 +971,10 @@ $('search').oninput=draw;
 $('sort').onchange=draw;
 $('status').onchange=draw;
 for(const[id,way]of[['stripback',-1],['stripon',1]])$(id).onclick=()=>$('watching').scrollBy({left:way*$('watching').clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+// Clear shortlist needs a second click, because it can't be undone. Clicking anywhere else cancels it.
+let sure=false;const ask=on=>{sure=on;$('clearshort').textContent=on?'Click again to clear':'Clear shortlist'};
+$('clearshort').onclick=()=>{if(!sure)return ask(true);ask(false);watching=[];try{localStorage.setItem('shelfWatching','[]')}catch(e){}draw()};
+document.addEventListener('click',e=>{if(e.target.id!='clearshort'&&sure)ask(false)},true);
 $('watching').onscroll=arrows;addEventListener('resize',arrows);
 $('more').onclick=()=>{limit+=24;draw()};
 draw();
