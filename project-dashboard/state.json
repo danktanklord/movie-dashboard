@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T20:43:31+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Refine Recommendations has a Set filter button that closes the menu and picks once"
+                },
+                {
                     "at":  "2026-12-31T20:38:19+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Setup step 1 explains the Freedom to Stream name"
@@ -578,9 +583,9 @@
 
                   ],
     "task":  {
-                 "title":  "Freedom to Stream note in Setup",
-                 "started":  "2026-12-31T20:37:36+10:00",
-                 "finished":  "2026-12-31T20:38:19+10:00",
+                 "title":  "Set filter button",
+                 "started":  "2026-12-31T20:42:52+10:00",
+                 "finished":  "2026-12-31T20:43:31+10:00",
                  "part":  0,
                  "note":  "Saved and uploaded",
                  "steps":  [
@@ -595,5 +600,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T20:38:19+10:00"
+    "updated":  "2026-12-31T20:43:31+10:00"
 }
