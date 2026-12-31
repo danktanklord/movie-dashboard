@@ -1,6 +1,26 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T00:08:58+10:00",
+                    "area":  "Website",
+                    "text":  "We have moved page built on a copy. All movie, account and moved-page tests pass in Firefox and Chrome"
+                },
+                {
+                    "at":  "2027-01-01T00:01:53+10:00",
+                    "area":  "Profiles",
+                    "text":  "What friends watched is live on your-movieshelf.web.app, checked in Firefox and Chrome"
+                },
+                {
+                    "at":  "2026-12-31T23:58:27+10:00",
+                    "area":  "Profiles",
+                    "text":  "What friends watched built on a copy: tiles on the library page and a full page in Friends. 112 account tests pass, and the older movie tests pass in both browsers"
+                },
+                {
+                    "at":  "2026-12-31T23:51:56+10:00",
+                    "area":  "Profiles",
+                    "text":  "Profiles, following and blocking are live on your-movieshelf.web.app"
+                },
+                {
                     "at":  "2026-12-31T23:48:41+10:00",
                     "area":  "Profiles",
                     "text":  "Profile pages, following, requests and blocking built on a copy. 108 account tests, 128 movie tests in each browser and 333 security tests pass"
@@ -372,6 +392,31 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T00:09:36+10:00",
+                          "q":  "Can Claude switch the old Github link to the “We’ve moved” page?",
+                          "a":  "Yes, switch it"
+                      },
+                      {
+                          "at":  "2027-01-01T00:03:46+10:00",
+                          "q":  "When should the old Github link start showing the “We’ve moved” page?",
+                          "a":  "As soon as it is ready"
+                      },
+                      {
+                          "at":  "2027-01-01T00:01:07+10:00",
+                          "q":  "Can Claude put What friends watched live on your-movieshelf.web.app?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2026-12-31T23:55:07+10:00",
+                          "q":  "2. Where should you see what your friends watched recently?",
+                          "a":  "Both: a few newest on the library page, and the full list in Friends"
+                      },
+                      {
+                          "at":  "2026-12-31T23:55:07+10:00",
+                          "q":  "1. Does following work between two real accounts?",
+                          "a":  "Not tested with two real accounts yet"
+                      },
                       {
                           "at":  "2026-12-31T23:50:22+10:00",
                           "q":  "Can Claude put profiles and the Friends button live on your-movieshelf.web.app?",
@@ -805,14 +850,14 @@
                            ]
               },
     "task":  {
-                 "title":  "Profile pages and the Friends screen",
-                 "started":  "2026-12-31T23:39:32+10:00",
+                 "title":  "We have moved page for the old Github link",
+                 "started":  "2027-01-01T00:03:46+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Putting profiles and the Friends button live",
+                 "note":  "Switching the old Github link to the We have moved page",
                  "steps":  [
                                {
-                                   "t":  "Record your choices",
+                                   "t":  "Record your answer",
                                    "s":  "done"
                                },
                                {
@@ -821,11 +866,11 @@
                                },
                                {
                                    "t":  "Test in Firefox and Chrome",
-                                   "s":  "done"
+                                   "s":  "now"
                                },
                                {
                                    "t":  "Show you before it goes live",
-                                   "s":  "now"
+                                   "s":  "todo"
                                }
                            ]
              },
@@ -833,5 +878,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2026-12-31T23:50:22+10:00"
+    "updated":  "2027-01-01T00:09:36+10:00"
 }

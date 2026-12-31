@@ -154,7 +154,23 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 #watchhint:empty{display:none}
 #watchmovies{background:var(--tag);color:#14213d;font-weight:600}
 #watchmovies:disabled{background:var(--card);color:var(--ink);opacity:.45;cursor:not-allowed}
+/* The old Github address shows only the "We've moved" notice. */
+#moved,:root[data-moved] main{display:none}
+:root[data-moved] #moved{display:block;max-width:560px;margin:auto;padding:48px 16px 40px}
+#moved h1{text-align:center}
+#moved>p{text-align:center;font-size:17px;text-wrap:balance}
+#moved section{margin-top:16px;padding:14px 16px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
+#moved h2{margin:0 0 4px}
+#moved .go{display:inline-block;margin-top:12px;padding:8px 16px;background:var(--tag);color:#14213d;border:2px solid var(--tag);border-radius:6px;font-weight:600;text-decoration:none}
+#moved .go:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#movedstate{margin-top:8px;color:var(--ink)}#movedstate:empty{display:none}
 </style>
+<script>
+// The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
+const UPDATE={v:'2026-12-31 14:09:36',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+// The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
+if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
+</script>
 <script>if(/\.github\.io$/.test(location.hostname)&&/\/movie-dashboard(\.html)?$/.test(location.pathname))location.replace('home')</script>
 <script>try{if(localStorage.getItem('shelfSide')=='tv')document.documentElement.dataset.side='tv'}catch(e){}</script>
 </head>
@@ -188,6 +204,9 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </dialog>
 <div class="row" style="justify-content:center"><button id="more">Load more</button></div>
 </main>
+<div id="moved"><h1>We’ve moved</h1><p>Movie shelf has a new home, now with accounts, profiles and friends.</p>
+<section id="movedsave" hidden><h2>1. Save your ratings</h2><p id="movedcount"></p><button id="movedexport" class="go">Save my ratings</button><p id="movedstate" role="status"></p></section>
+<section><h2 id="movedopen">Open the new site</h2><p id="movedhow">There are no ratings saved in this browser, so you can go straight there.</p><a id="movedlink" class="go">Go to the new site</a></section></div>
 <script>
 const G=['Action / thriller','Comedy','Sci-fi / fantasy','Mystery','Drama','Horror','Animation','Romance','Documentary','War','Western','Crime','Musical','Family'];
 // A film's genres are stored as one character each: 0 to 9, then a, b, c and d.
@@ -17062,7 +17081,12 @@ function useData(d){const keys=Object.keys(d);let old;try{old=keys.map(k=>localS
  saved=d.shelf;favs=d.shelfFavourites;watching=d.shelfWatching;ignored=d.shelfIgnored;draw();return true}
 function gone(from,to){const shelf={...to.shelf};for(const t of Object.keys(from.shelf))if(!shelf[t])shelf[t]={w:false,r:0,d:0};return{...to,shelf}}
 function backupSay(text,...buttons){$('backupstate').textContent=text;$('backuprow').replaceChildren(...buttons)}
-$('export').onclick=()=>{const day=new Date(),pad=n=>String(n).padStart(2,'0'),name=`movie-shelf-backup-${day.getFullYear()}-${pad(day.getMonth()+1)}-${pad(day.getDate())}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'movie-shelf',version:1,saved:day.toISOString(),data:mine()})],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);backupSay(`Your browser is saving ${name}. Look in your downloads.`)};
+function saveBackup(){const day=new Date(),pad=n=>String(n).padStart(2,'0'),name=`movie-shelf-backup-${day.getFullYear()}-${pad(day.getMonth()+1)}-${pad(day.getDate())}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'movie-shelf',version:1,saved:day.toISOString(),data:mine()})],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return `Your browser is saving ${name}. Look in your downloads.`}
+$('export').onclick=()=>backupSay(saveBackup());
+// The "We've moved" notice. It only reads what is saved here, and changes nothing.
+$('movedlink').href=SITE;
+if('moved'in document.documentElement.dataset){const m=mine(),n=Object.values(m.shelf).filter(isDone).length,has=[[n,'watched or rated'],[m.shelfFavourites.length,m.shelfFavourites.length==1?'favourite':'favourites'],[m.shelfWatching.length,'on the shortlist'],[m.shelfIgnored.length,'ignored']].filter(x=>x[0]).map(x=>x.join(' '));
+ if(has.length){$('movedsave').hidden=false;$('movedcount').textContent=`Saved in this browser: ${has.join(', ')}. They don’t move by themselves, so save them to a file first.`;$('movedopen').textContent='2. Open the new site';$('movedhow').textContent='There, open Setup at the top right, choose Import ratings and pick the file you saved.';$('movedexport').onclick=()=>{$('movedstate').textContent=saveBackup()}}}
 $('import').onclick=()=>$('importfile').click();
 $('importfile').onchange=async()=>{const file=$('importfile').files[0];$('importfile').value='';if(!file)return;let b;try{if(file.size>2e7)throw new Error('too big');b=readBackup(JSON.parse(await file.text()))}catch(e){backupSay('That file isn’t a backup from this page, so nothing was changed.');return}
  const n=Object.values(b.shelf).filter(isDone).length,before=mine(),finish=(d,text)=>{if(!useData(d))return backupSay('Your browser couldn’t save the import, so nothing was changed.');const u=plain('Undo import',()=>backupSay(useData(gone(d,before))?'Import undone.':'Your browser couldn’t undo the import.'));backupSay(text,u);u.focus()};
@@ -17078,14 +17102,12 @@ async function addToTaskbar(){const ua=navigator.userAgent;
 function appRow(){const local=location.protocol=='file:',desk=plain('Desktop shortcut',()=>appSay(local?'Find this file in its folder, right-click it, choose Send to, then Desktop. On Windows 11, choose Show more options first. Your ratings stay as they are.':'Make this window smaller so you can see your desktop, then drag the icon at the left of the address bar onto it.'));
  if(!local&&matchMedia('(display-mode:standalone)').matches){$('getapptext').textContent='You’re using the app. '+pinHelp;return $('approw').replaceChildren()}
  if(!local){const add=plain('Add to taskbar',addToTaskbar);add.className='go';return $('approw').replaceChildren(add,desk)}
- const[owner,name]=UPDATE.repo.split('/');$('getapptext').textContent='This copy is a file on your computer. The website version can go on your taskbar, but it keeps its own ratings. To bring yours along, export them below, then import them there.';
- $('approw').replaceChildren(away('Open the website',`https://${owner}.github.io/${name}/home`,'open go'),desk)}
+ $('getapptext').textContent='This copy is a file on your computer. The website version can go on your taskbar, but it keeps its own ratings. To bring yours along, export them below, then import them there.';
+ $('approw').replaceChildren(away('Open the website',SITE,'open go'),desk)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installBox=e});
 addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHelp)});
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
-// The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 13:50:22',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});

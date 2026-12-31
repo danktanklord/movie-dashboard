@@ -4,7 +4,7 @@ A single-page movie list. Mark films as watched, rate them, star your favourites
 
 ## Use it online
 
-Open https://danktanklord.github.io/movie-dashboard/home. It updates by itself, and Chrome and Edge can install it as an app. Your ratings are saved in your own browser.
+Open https://your-movieshelf.web.app/home. It updates by itself, and Chrome and Edge can install it as an app. Your ratings are saved in your own browser.
 
 ## Download it
 
