@@ -1,0 +1,4 @@
+# Changes with every command
+project-dashboard/activity.json
+# Personal Claude settings
+.claude/settings.local.json

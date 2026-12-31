@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My movie dashboard</title>
+<meta name="claude:search" content="A movie watchlist dashboard. Filter suggested films by genre and watched status, rate them, see counts by genre, and pick a random unwatched film. Styled like video rental shelves.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eef5;--card:#fff;--ink:#14213d;--mute:#52607a;--hi:#1f4fd1;--tag:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:20px 16px 40px}
+h1{font-size:clamp(28px,6vw,44px);font-weight:800;margin:0 0 4px}
+h2{font-size:18px;margin:24px 0 8px}
+p{margin:0;color:var(--mute)}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:6px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--hi);color:var(--hi)}
+button:focus-visible{outline:3px solid var(--hi)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;margin:4px 0}
+.bar i{display:block;height:12px;background:var(--hi);border-radius:2px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+article{display:flex;flex-direction:column;background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px}
+article .about{color:var(--ink);margin:6px 0 auto}
+article .stars{align-self:flex-start}
+article h3{margin:0;font-size:17px}
+article .row button{border-color:var(--bg);padding:4px 9px;font-size:13px}
+article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
+.stars{position:relative;display:inline-block;font-size:30px;line-height:1.2;letter-spacing:0;margin-top:6px;color:var(--mute)}
+.stars span{display:block;white-space:nowrap}
+.stars .fill{position:absolute;left:0;top:0;overflow:hidden;color:#e8a800}
+.stars .hit{position:absolute;inset:0;display:flex;touch-action:pan-y;cursor:pointer}
+.stars .hit button{flex:1;padding:0;border:0;background:none;border-radius:2px}
+#sort{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px}
+#picked ul{border:2px solid var(--hi);border-radius:6px;background:var(--card);padding:4px 14px 4px 34px;margin:4px 0}
+#picked li{padding:8px 0}
+#picked li>*{display:block}
+#picked li>span{color:var(--mute)}
+#picked li>strong{display:inline-block;vertical-align:middle;margin-right:8px}
+#picked li>.stars{display:inline-block;vertical-align:middle;font-size:23px;margin-top:0}
+#picked{position:relative}
+#picked .close{position:absolute;top:8px;right:8px;padding:2px 9px}
+#picked ul{padding-right:48px!important}
+#pickrow{margin-top:12px;margin-bottom:8px}
+#pick{background:var(--tag);color:#14213d}
+#watching{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.title{color:inherit;text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:3px}
+.title:hover{color:var(--hi)}
+.open{color:var(--ink);background:var(--card);border:2px solid var(--bg);border-radius:6px;padding:4px 9px;font-size:13px;text-decoration:none}
+.open:hover{border-color:var(--hi)}
+a:focus-visible{outline:3px solid var(--hi)}
+#picked li>.row{display:flex}
+#picked .row button{border-color:var(--bg);padding:4px 9px;font-size:13px}
+#picked .row button:disabled{background:var(--tag);color:#14213d;border-color:var(--tag);cursor:default}
+</style>
+</head>
+<body>
+<main>
+<h1>My movie shelf</h1>
+<p id="sum"></p>
+<div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
+<div id="picked" aria-live="polite"></div>
+<h2>Watching</h2>
+<div id="watching"></div>
+<h2>Genres (tap to filter films and picks)</h2>
+<div id="bars"></div>
+<h2>Films</h2>
+<div class="row" style="align-items:center;gap:12px"><div id="status" style="display:contents"></div>
+<input id="search" type="search" placeholder="Search titles" aria-label="Search titles" style="font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px;min-width:0;width:180px">
+<label style="margin-left:auto">Sort by <select id="sort"><option value="">Order suggested</option><option value="az">Title A to Z</option><option value="new">Year, newest first</option><option value="old">Year, oldest first</option><option value="date">Last watched</option><option value="rate">Highest rating</option></select></label></div>
+<div id="list"></div>
+<div class="row" style="justify-content:center"><button id="more">Load more</button></div>
+</main>
+<script>
+const G=['Action / thriller','Comedy','Sci-fi / fantasy','Mystery','Drama','Horror','Animation','Romance'];
+const F=[['Mad Max: Fury Road',2015,'0'],['Knives Out',2019,'13'],['Arrival',2016,'2'],['The Nice Guys',2016,'01'],['The Matrix',1999,'02'],['Heat',1995,'0'],['Galaxy Quest',1999,'12'],['Hot Fuzz',2007,'01'],['Everything Everywhere All at Once',2022,'012'],['Shaun of the Dead',2004,'1'],['Kung Fu Hustle',2004,'01'],['Spider-Man: Into the Spider-Verse',2018,'02'],['The Fifth Element',1997,'02'],['Men in Black',1997,'12'],['Men in Black II',2002,'12'],['Men in Black 3',2012,'12'],['Men in Black: International',2019,'12'],['Game Night',2018,'13'],['Free Guy',2021,'12'],['The Mummy',1999,'02'],['Total Recall',1990,'02'],['Hellboy',2004,'02'],['Dungeons & Dragons: Honor Among Thieves',2023,'12'],['Project Hail Mary',2026,'2'],['Good Luck, Have Fun, Don’t Die',2026,'012'],['Novocaine',2025,'01'],['Spider-Man: Across the Spider-Verse',2023,'02'],['Godzilla Minus One',2023,'02'],['Bullet Train',2022,'01'],['Palm Springs',2020,'12'],['The Bourne Identity',2002,'0'],['Rush Hour',1998,'01'],['The Shawshank Redemption',1994,'4'],['Whiplash',2014,'4'],['Parasite',2019,'034'],['No Country for Old Men',2007,'04'],['Get Out',2017,'35'],['A Quiet Place',2018,'25'],['Jaws',1975,'05'],['Spirited Away',2001,'26'],['Coco',2017,'26'],['La La Land',2016,'47'],['When Harry Met Sally...',1989,'17'],['Paddington 2',2017,'1']];
+F.push(...`Die Hard|1988|0;Speed|1994|0;Terminator 2: Judgment Day|1991|02;Aliens|1986|025;The Dark Knight|2008|0;Inception|2010|02;John Wick|2014|0;Casino Royale|2006|0;Mission: Impossible – Fallout|2018|0;Edge of Tomorrow|2014|02;
+Baby Driver|2017|0;Point Break|1991|0;Face/Off|1997|02;The Fugitive|1993|03;Léon: The Professional|1994|04;Collateral|2004|0;Sicario|2015|04;Drive|2011|04;Dredd|2012|02;Top Gun: Maverick|2022|04;
+Back to the Future|1985|12;Groundhog Day|1993|127;Ghostbusters|1984|12;The Big Lebowski|1998|13;Superbad|2007|1;Step Brothers|2008|1;Anchorman|2004|1;Mean Girls|2004|1;Tropic Thunder|2008|01;Kiss Kiss Bang Bang|2005|013;
+In Bruges|2008|14;Jojo Rabbit|2019|14;The Grand Budapest Hotel|2014|13;What We Do in the Shadows|2014|15;Hunt for the Wilderpeople|2016|1;School of Rock|2003|1;Zoolander|2001|1;Airplane!|1980|1;Blade Runner 2049|2017|23;Interstellar|2014|24;
+The Martian|2015|214;Dune|2021|02;District 9|2009|02;Ex Machina|2014|24;Children of Men|2006|024;Moon|2009|23;Guardians of the Galaxy|2014|012;Serenity|2005|02;Minority Report|2002|023;The Truman Show|1998|124;
+The Lord of the Rings: The Fellowship of the Ring|2001|2;Pan’s Labyrinth|2006|24;Stardust|2007|27;The Princess Bride|1987|127;Jurassic Park|1993|02;Se7en|1995|034;Zodiac|2007|34;Prisoners|2013|034;Gone Girl|2014|34;Memento|2000|03;
+The Prestige|2006|34;L.A. Confidential|1997|034;Shutter Island|2010|03;Nightcrawler|2014|04;Glass Onion|2022|13;The Sixth Sense|1999|35;The Silence of the Lambs|1991|035;Alien|1979|25;The Thing|1982|25;The Descent|2005|05;
+Hereditary|2018|45;Train to Busan|2016|05;Tremors|1990|125;Forrest Gump|1994|47;The Green Mile|1999|24;Good Will Hunting|1997|4;The Social Network|2010|4;There Will Be Blood|2007|4;Gladiator|2000|04;Saving Private Ryan|1998|04;
+Braveheart|1995|04;Goodfellas|1990|4;Pulp Fiction|1994|04;Fight Club|1999|4;Ford v Ferrari|2019|04;Rush|2013|04;WALL-E|2008|267;Up|2009|16;Toy Story|1995|126;The Incredibles|2004|06;
+Shrek|2001|126;How to Train Your Dragon|2010|26;The Iron Giant|1999|26;Klaus|2019|16;Your Name|2016|267;10 Things I Hate About You|1999|17;Notting Hill|1999|17;About Time|2013|127;Crazy, Stupid, Love|2011|17;Eternal Sunshine of the Spotless Mind|2004|247`
+.split(';').map(s=>s.trim().split('|')).map(a=>[a[0],+a[1],a[2]]));
+const D=`A desert chase to escape a tyrant;A detective probes a wealthy family’s death;A linguist tries to talk with aliens;Two mismatched detectives hunt a missing woman;A hacker learns reality is a simulation;A detective hunts a master thief;TV actors are recruited by real aliens;A top cop uncovers village secrets;A laundromat owner battles across the multiverse;Slackers face a zombie outbreak;A small-time crook takes on a ruthless gang;A teen becomes Spider-Man and meets other Spider-heroes;A cabbie helps save the future;Secret agents police alien life;The agents face a shape-shifting alien foe;An agent time-travels to save his partner;Agents hunt a mole in their ranks;A game night becomes a real crime;A game character becomes a hero;Explorers wake a cursed mummy;A man’s memories of Mars unravel;A demon fights for humanity;Thieves quest for a magical relic;A lone astronaut must save Earth;A time traveller recruits diners to stop an AI;A man who feels no pain rescues a colleague;Miles clashes with a league of Spider-heroes;Post-war Japan faces a giant monster;Assassins collide on a speeding train;Wedding guests get stuck in a time loop;An amnesiac discovers he is an assassin;Mismatched cops chase a kidnapper
+;A banker endures decades in prison;A young drummer faces a brutal teacher;A poor family infiltrates a rich household;A hunter is stalked over found drug money;A visit to his girlfriend’s family turns sinister;A family survives creatures that hunt by sound;A shark terrorises a beach town;A girl works in a bathhouse for spirits;A boy visits the Land of the Dead;A musician and an actress fall in love;Two friends slowly become more;A kind bear tries to clear his name
+;A cop fights thieves in a skyscraper;A bus will explode if it slows down;A cyborg protects a boy from a deadlier one;Marines battle an alien infestation;Batman faces the Joker;A thief plants an idea through dreams;A retired hitman seeks revenge;Bond plays high-stakes poker against a terror financier;An agent races to recover stolen plutonium;A soldier relives the same battle
+;A getaway driver wants out;An FBI agent infiltrates surfing bank robbers;An agent and a criminal swap faces;A wrongly convicted doctor goes on the run;A hitman shelters an orphaned girl;A cabbie is forced to drive a hitman;An agent joins a murky drug war;A stunt driver gets tangled in a heist;A future cop fights through a gang tower;A veteran pilot trains a new generation
+;A teen travels to 1955;A weatherman relives one day;Scientists catch ghosts in New York;A slacker is mistaken for a millionaire;Two friends chase one wild night;Grown stepbrothers feud;A 1970s newsman meets his rival;A new girl infiltrates a school clique;Actors stumble into a real conflict;A thief and a detective solve a murder
+;Two hitmen hide out in Belgium;A boy’s imaginary friend is Hitler, until he meets a hidden girl;A concierge is framed for murder;Vampire flatmates film their daily lives;A boy and his foster uncle flee into the bush;A fake teacher forms a kids’ band;A dim model is used in an assassination plot;A disaster-spoof flight loses its pilots;A replicant hunter uncovers a secret;Explorers cross space to save humanity
+;An astronaut is stranded on Mars;A noble heir is drawn into a desert war;Aliens live segregated in Johannesburg;A programmer tests a humanlike AI;A man protects the first pregnancy in years;A lone miner makes a strange discovery;Outlaws team up to protect the galaxy;A ship’s crew shelters a hunted girl;A cop is accused of a future murder;A man discovers his life is a TV show
+;A hobbit sets out to destroy a ring;A girl escapes into a dark fairy world;A young man seeks a fallen star;A farm boy rescues his true love;Cloned dinosaurs escape a theme park;Detectives hunt a killer themed on deadly sins;A cartoonist obsesses over a serial killer;A father takes action when his daughter vanishes;A man is suspected after his wife disappears;A man with memory loss hunts a killer
+;Rival magicians become obsessed;Three cops uncover corruption;A marshal investigates an asylum disappearance;A freelance cameraman crosses lines;A detective solves a billionaire’s island mystery;A boy says he sees the dead;A trainee seeks a killer’s help;A crew is hunted aboard their ship;A shapeshifting creature infiltrates an Antarctic base;Cavers meet something underground
+;A family unravels after a death;Zombies overrun a moving train;Giant worms attack a desert town;A simple man drifts through history;A prison guard meets a gifted inmate;A gifted janitor confronts his past;The founding of Facebook sparks lawsuits;An oilman’s greed consumes him;A betrayed general becomes a gladiator;Soldiers search for one paratrooper
+;A Scot leads a revolt;A young man rises in the mob;Crime stories intertwine in Los Angeles;An office worker starts a secret club;Ford takes on Ferrari at Le Mans;Two Formula One rivals battle;A lonely robot finds love;A widower flies his house away;Toys compete for a boy’s affection;A superhero family returns to action
+;An ogre rescues a princess;A boy befriends a dragon;A boy befriends a giant robot;A postman and a toymaker start a tradition;Two teens mysteriously swap bodies;A teen is paid to woo a prickly girl;A bookseller falls for a film star;A man uses time travel to find love;A divorcing man gets dating lessons;A couple erase memories of each other`.split(';').map(s=>s.trim());
+`Ghost|1990|27|A murdered man protects his partner;Home Alone|1990|1|A left-behind boy fends off burglars;Beauty and the Beast|1991|267|A young woman befriends a cursed prince;Aladdin|1992|126|A street thief finds a genie;The Lion King|1994|64|A young lion reclaims his kingdom;Independence Day|1996|02|Humanity fights an alien invasion;Titanic|1997|74|Romance aboard a doomed liner;Armageddon|1998|02|Drillers try to stop an asteroid;Star Wars: The Phantom Menace|1999|2|Jedi uncover a threat to a queen’s planet;Mission: Impossible 2|2000|0|An agent hunts a stolen virus;
+How the Grinch Stole Christmas|2000|12|A grouch plots to ruin Christmas;Harry Potter and the Philosopher’s Stone|2001|2|A boy starts at a school for wizards;Spider-Man|2002|02|A teen gains spider powers;The Lord of the Rings: The Return of the King|2003|2|The final battle for Middle-earth;Finding Nemo|2003|16|A father searches the ocean for his son;Pirates of the Caribbean: The Curse of the Black Pearl|2003|021|A pirate helps rescue a governor’s daughter;Shrek 2|2004|126|Shrek meets the in-laws;Star Wars: Revenge of the Sith|2005|2|A Jedi falls to the dark side;Transformers|2007|02|A teen is caught in a robot war;Iron Man|2008|02|An inventor builds an armoured suit;
+Avatar|2009|02|A marine joins an alien people;The Hangover|2009|1|Friends retrace a forgotten night;Toy Story 3|2010|126|The toys face a daycare prison;The Avengers|2012|02|Heroes unite against an invasion;Skyfall|2012|0|Bond confronts a threat from M’s past;Frozen|2013|267|A princess seeks her ice-powered sister;Jurassic World|2015|02|A new dinosaur breaks loose;Star Wars: The Force Awakens|2015|2|New heroes search for Luke Skywalker;Inside Out|2015|16|A girl’s emotions get lost;Deadpool|2016|01|A wisecracking mercenary seeks revenge;
+Zootopia|2016|136|A rabbit cop and a fox crack a case;Wonder Woman|2017|02|An Amazon enters the First World War;It|2017|5|Kids face a shapeshifting clown;Black Panther|2018|02|A new king defends Wakanda;Avengers: Infinity War|2018|02|Heroes try to stop Thanos;Avengers: Endgame|2019|02|The survivors attempt to undo the snap;Joker|2019|4|A struggling comedian turns to violence;Spider-Man: No Way Home|2021|02|A spell opens the multiverse;Avatar: The Way of Water|2022|02|Jake’s family flees to the sea;The Batman|2022|03|Batman hunts a riddle-leaving killer;
+Barbie|2023|1|Barbie ventures into the real world;Oppenheimer|2023|4|The making of the atomic bomb;The Super Mario Bros. Movie|2023|126|Plumbers land in the Mushroom Kingdom;Inside Out 2|2024|16|Anxiety arrives in Riley’s teenage mind;Deadpool & Wolverine|2024|012|Two mismatched mutants team up;Wicked|2024|27|Two witches form an unlikely friendship;Sinners|2025|50|Twin brothers face vampires;F1: The Movie|2025|04|A veteran driver returns to racing;A Minecraft Movie|2025|12|Misfits are pulled into a block world;The Super Mario Galaxy Movie|2026|126|Mario heads into space`.split(';').forEach(s=>{const[t,y,g,d]=s.trim().split('|');F.push([t,+y,g]);D.push(d)});
+`Pretty Woman|1990|17|A businessman falls for an escort he hires;Mrs. Doubtfire|1993|1|A dad poses as a nanny to see his kids;The Mask|1994|12|A shy banker finds a magical mask;Twister|1996|0|Storm chasers pursue tornadoes;Liar Liar|1997|12|A lawyer is forced to tell the truth;There’s Something About Mary|1998|17|A man tracks down his school crush;American Pie|1999|1|Friends make a pact before graduation;Cast Away|2000|4|A man is stranded on an island;Ocean’s Eleven|2001|01|A crew plans a casino heist;Monsters, Inc.|2001|126|Monsters meet a human child;
+Catch Me If You Can|2002|04|An agent chases a young con artist;Love Actually|2003|17|Linked love stories at Christmas;Elf|2003|12|A man raised by elves visits New York;The Notebook|2004|74|A romance that endures for decades;Batman Begins|2005|0|Bruce Wayne becomes Batman;The Departed|2006|04|A mole and an undercover cop hunt each other;The Devil Wears Prada|2006|14|A new assistant faces a fearsome editor;Ratatouille|2007|16|A rat dreams of being a chef;Mamma Mia!|2008|17|A bride searches for her father;Taken|2008|0|A father hunts his daughter’s kidnappers;
+Star Trek|2009|02|A young Kirk and Spock join forces;Despicable Me|2010|126|A villain adopts three girls;Bridesmaids|2011|1|A maid of honour’s life unravels;Django Unchained|2012|04|A freed man sets out to rescue his wife;The Hunger Games|2012|02|A teen fights in a televised contest;The Wolf of Wall Street|2013|14|A stockbroker’s wild rise and fall;Gravity|2013|02|Astronauts are stranded in orbit;The Lego Movie|2014|126|An ordinary minifigure must save his world;Spotlight|2015|4|Reporters expose a church cover-up;Moana|2016|26|A girl sails to save her island;
+Dunkirk|2017|04|Soldiers await evacuation under fire;Logan|2017|02|An ageing Wolverine protects a girl;A Star Is Born|2018|47|A musician helps a singer rise;Bohemian Rhapsody|2018|4|The rise of Freddie Mercury and Queen;Us|2019|53|A family is stalked by their doubles;1917|2019|04|Two soldiers carry an urgent message;Tenet|2020|02|An agent works with reversed time;No Time to Die|2021|0|Bond returns from retirement;Elvis|2022|4|The life of Elvis Presley;M3GAN|2022|25|A robot doll turns deadly;
+The Holdovers|2023|14|A teacher and a student spend Christmas at school;Anyone but You|2023|17|Rivals pretend to be a couple;Twisters|2024|0|A new team chases tornadoes;The Wild Robot|2024|26|A robot raises a gosling;Beetlejuice Beetlejuice|2024|125|The ghostly troublemaker returns;Weapons|2025|53|A class of children vanishes;Superman|2025|02|Superman defends his ideals;Zootopia 2|2025|16|The rabbit and fox take a new case;Avatar: Fire and Ash|2025|02|Jake’s family faces a new clan;Toy Story 5|2026|126|The toys face the rise of tech`.split(';').forEach(s=>{const[t,y,g,d]=s.trim().split('|');F.push([t,+y,g]);D.push(d)});
+`Dances with Wolves|1990|4|A soldier joins the Lakota;Edward Scissorhands|1990|27|A gentle man with blades;Misery|1990|5|A fan imprisons an author;The Addams Family|1991|1|A spooky family defends home;Thelma & Louise|1991|04|Two friends go on the run;Reservoir Dogs|1992|0|A heist goes wrong;A Few Good Men|1992|4|A military murder trial;Sister Act|1992|1|A singer hides in a convent;Schindler’s List|1993|4|A businessman saves Jewish workers;The Nightmare Before Christmas|1993|62|A skeleton discovers Christmas;Philadelphia|1993|4|A lawyer fights discrimination;True Lies|1994|01|A spy hides his job;Dumb and Dumber|1994|1|Two dimwits take a road trip;Ace Ventura: Pet Detective|1994|13|A goofy detective finds animals;Interview with the Vampire|1994|5|A vampire tells his story;Clueless|1995|17|A popular teen plays matchmaker;Apollo 13|1995|4|A moon mission goes wrong;Jumanji|1995|2|A board game unleashes chaos;Bad Boys|1995|01|Two Miami cops chase heroin;GoldenEye|1995|0|Bond hunts a satellite weapon;The Usual Suspects|1995|3|A survivor recounts a heist;Babe|1995|1|A pig learns to herd;Fargo|1996|034|A kidnapping plot unravels;Scream|1996|53|A masked killer hunts teens;Trainspotting|1996|4|Friends struggle in Edinburgh;Matilda|1996|12|A gifted girl fights back;Jerry Maguire|1996|47|A sports agent starts over;Romeo + Juliet|1996|7|A modern take on Shakespeare;Con Air|1997|0|Convicts hijack a plane;Austin Powers|1997|1|A sixties spy is thawed;The Full Monty|1997|1|Jobless men try stripping;Contact|1997|24|A scientist receives alien signals;Starship Troopers|1997|02|Soldiers battle giant bugs;The Wedding Singer|1998|17|A singer finds new love;Mulan|1998|60|A woman fights in disguise;A Bug’s Life|1998|16|An ant recruits circus bugs;American History X|1998|4|A man rejects extremism;Lock, Stock and Two Smoking Barrels|1998|01|A card debt sparks chaos;The Blair Witch Project|1999|5|Filmmakers vanish in woods;American Beauty|1999|4|A man’s midlife rebellion;The Talented Mr. Ripley|1999|3|A charmer steals an identity;Tarzan|1999|6|A man raised by apes;Office Space|1999|1|Workers rebel against their company;X-Men|2000|02|Mutants face a divided world;Meet the Parents|2000|1|A boyfriend meets a tough dad;Snatch|2000|01|Crooks chase a diamond;Miss Congeniality|2000|01|An agent enters a pageant;Remember the Titans|2000|4|A football team unites;Crouching Tiger, Hidden Dragon|2000|07|Warriors seek a stolen sword;Legally Blonde|2001|1|A sorority girl studies law;Training Day|2001|04|A rookie meets a corrupt cop;Donnie Darko|2001|23|A teen sees eerie visions;Black Hawk Down|2001|04|A raid goes badly wrong;Amélie|2001|17|A shy woman spreads joy;Lilo & Stitch|2002|62|A girl adopts an alien;Ice Age|2002|16|Animals return a lost baby;Signs|2002|25|Crop circles unsettle a family;28 Days Later|2002|5|A virus empties Britain;Bend It Like Beckham|2002|14|A girl chases football dreams;City of God|2002|4|Youths grow up amid crime;8 Mile|2002|4|A rapper seeks his break;The Pianist|2002|4|A musician survives occupation;Kill Bill: Vol. 1|2003|0|A bride seeks revenge;Oldboy|2003|034|A captive seeks answers;X2|2003|02|Mutants unite against a threat;Lost in Translation|2003|4|Two strangers connect in Tokyo;Big Fish|2003|24|A son untangles tall tales;Bruce Almighty|2003|12|A man gets God’s powers;Master and Commander|2003|04|A captain pursues an enemy;Spider-Man 2|2004|02|Peter faces Doctor Octopus;Harry Potter and the Prisoner of Azkaban|2004|2|A fugitive wizard approaches;Napoleon Dynamite|2004|1|An awkward teen backs a friend;Man on Fire|2004|0|A bodyguard seeks a kidnapped girl;Million Dollar Baby|2004|4|A boxer finds a mentor;Howl’s Moving Castle|2004|267|A cursed girl joins a wizard;Saw|2004|53|Captives face a deadly game;The Butterfly Effect|2004|24|A man rewrites his past;Sin City|2005|0|Crime stories in a dark city;V for Vendetta|2005|02|A masked rebel fights tyranny;Wedding Crashers|2005|17|Two friends crash weddings;The 40-Year-Old Virgin|2005|17|A shy man seeks love;Pride & Prejudice|2005|7|Elizabeth clashes with Mr Darcy;Kingdom of Heaven|2005|04|A blacksmith defends Jerusalem;Madagascar|2005|16|Zoo animals get stranded;Little Miss Sunshine|2006|14|A family road trip;Borat|2006|1|A reporter tours America;Blood Diamond|2006|04|A hunt for a rare gem;The Pursuit of Happyness|2006|4|A struggling father chases work;Cars|2006|16|A racer learns to slow down;300|2006|0|Spartans make a stand;The Holiday|2006|17|Two women swap homes;Apocalypto|2006|0|A man flees captors;Juno|2007|14|A teen faces pregnancy;I Am Legend|2007|025|A survivor in empty New York;The Bourne Ultimatum|2007|0|Bourne uncovers his origins;Enchanted|2007|27|A princess lands in New York;American Gangster|2007|04|A detective pursues a drug boss;Into the Wild|2007|4|A graduate heads for Alaska;Slumdog Millionaire|2008|47|A quiz contestant recalls his life;Kung Fu Panda|2008|16|A panda becomes a warrior;Twilight|2008|27|A girl loves a vampire;Cloverfield|2008|25|A monster attacks New York;Gran Torino|2008|4|A gruff veteran protects neighbours;Burn After Reading|2008|1|Gym workers find secret files;Forgetting Sarah Marshall|2008|17|A man flees heartbreak;Iron Man 2|2010|02|Stark faces a new rival;Inglourious Basterds|2009|04|Soldiers target Nazi leaders;Zombieland|2009|15|Survivors cross a zombie America;Watchmen|2009|023|Heroes probe a murder;Fantastic Mr. Fox|2009|16|A fox outwits farmers;500 Days of Summer|2009|17|A romance told out of order;Coraline|2009|26|A girl finds another world;Sherlock Holmes|2009|03|Holmes tackles an occult plot;The Town|2010|0|A robber falls for a witness;Black Swan|2010|45|A dancer unravels;The King’s Speech|2010|4|A king overcomes a stammer;Tangled|2010|267|Rapunzel leaves her tower;Kick-Ass|2010|01|A teen becomes a vigilante;True Grit|2010|04|A girl hunts a killer;Easy A|2010|1|A rumour changes a student;Thor|2011|02|A god is banished to Earth;Harry Potter and the Deathly Hallows Part 2|2011|2|The final battle at Hogwarts;The Intouchables|2011|14|A carer and employer bond;Horrible Bosses|2011|1|Workers plot against bosses;Moneyball|2011|4|A manager uses statistics;21 Jump Street|2012|01|Cops go undercover at school;The Dark Knight Rises|2012|0|Batman returns to face Bane;Argo|2012|04|A fake film frees diplomats;Life of Pi|2012|24|A boy shares a lifeboat with a tiger;Looper|2012|02|A hitman meets his future self;Pitch Perfect|2012|1|A singing group competes;Silver Linings Playbook|2012|17|Two troubled people dance;The Cabin in the Woods|2012|15|A holiday hides a sinister setup;Pacific Rim|2013|02|Giant robots fight monsters;The Conjuring|2013|5|Investigators face a haunting;World War Z|2013|05|A man seeks a zombie cure;We’re the Millers|2013|1|A fake family smuggles drugs;12 Years a Slave|2013|4|A free man is enslaved;Captain Phillips|2013|04|Pirates seize a cargo ship;Now You See Me|2013|03|Magicians pull off heists;Her|2013|27|A man loves an AI;This Is the End|2013|12|Actors face the apocalypse;Captain America: The Winter Soldier|2014|02|A hero uncovers a conspiracy;Big Hero 6|2014|06|A boy and robot form a team;Kingsman: The Secret Service|2014|01|A youth trains as a spy;Birdman|2014|14|A fading actor stages a comeback;The Babadook|2014|5|A mother faces a sinister presence;American Sniper|2014|04|A marksman’s war and home;The Imitation Game|2014|4|Turing cracks a wartime code;The Theory of Everything|2014|47|Stephen Hawking’s marriage and work;Paddington|2014|1|A bear arrives in London;The Revenant|2015|04|A trapper survives to seek revenge;Ant-Man|2015|012|A thief learns to shrink;The Big Short|2015|14|Investors bet against housing;It Follows|2015|5|A curse stalks its victims;Straight Outta Compton|2015|4|The rise of N.W.A;Creed|2015|4|A young boxer finds a mentor;Room|2015|4|A mother and son escape captivity;Rogue One|2016|02|Rebels steal the Death Star plans;Captain America: Civil War|2016|02|Heroes split into two sides;Hacksaw Ridge|2016|04|A medic refuses to carry arms;Doctor Strange|2016|02|A surgeon learns sorcery;Sing|2016|16|Animals enter a singing contest;Split|2016|53|Girls are held by a troubled man;Hidden Figures|2016|4|Women mathematicians aid NASA;Thor: Ragnarok|2017|012|Thor fights in a gladiator arena;Guardians of the Galaxy Vol. 2|2017|012|The team meets Star-Lord’s father;Wonder|2017|4|A boy starts at school;The Greatest Showman|2017|47|Barnum builds a circus;Call Me by Your Name|2017|7|A summer romance in Italy;Three Billboards Outside Ebbing, Missouri|2017|14|A mother confronts police;Lady Bird|2017|14|A teen clashes with her mother;Logan Lucky|2017|01|Brothers rob a speedway;The Shape of Water|2017|27|A cleaner loves a creature;Molly’s Game|2017|4|A poker organiser faces charges;Aquaman|2018|02|An heir claims Atlantis;Crazy Rich Asians|2018|17|A woman meets his wealthy family;Incredibles 2|2018|06|Elastigirl takes the lead;Venom|2018|02|A reporter hosts an alien;Ready Player One|2018|02|A teen hunts a virtual prize;BlacKkKlansman|2018|14|A detective infiltrates the Klan;Green Book|2018|4|A pianist tours with his driver;Isle of Dogs|2018|16|A boy searches for his dog;Upgrade|2018|02|An implant gives deadly skills;Midsommar|2019|5|A festival turns sinister;Once Upon a Time in Hollywood|2019|14|An actor faces a changing industry;Toy Story 4|2019|16|Woody meets a new toy;The Irishman|2019|4|A hitman looks back;Little Women|2019|47|Sisters come of age;Captain Marvel|2019|02|A pilot discovers her powers;Booksmart|2019|1|Two students finally party;Uncut Gems|2019|04|A jeweller gambles everything;Soul|2020|16|A musician seeks his spark;The Invisible Man|2020|52|A woman is stalked unseen;Onward|2020|26|Elf brothers go on a quest;The Gentlemen|2020|01|A drug empire is up for sale;Sound of Metal|2020|4|A drummer loses his hearing;Encanto|2021|6|A girl tries to save family magic;CODA|2021|14|A hearing child of deaf parents;Shang-Chi|2021|02|A son confronts his father;The Suicide Squad|2021|01|Criminals take a deadly mission;Nobody|2021|01|A quiet dad fights back;The Menu|2022|15|A dinner takes a dark turn;Nope|2022|52|Siblings seek proof of something above;The Banshees of Inisherin|2022|14|A friendship abruptly ends;Puss in Boots: The Last Wish|2022|16|A cat seeks a magic wish;RRR|2022|04|Two revolutionaries become friends;Black Panther: Wakanda Forever|2022|02|Wakanda mourns and defends itself;Smile|2022|5|A therapist is haunted;Turning Red|2022|16|A girl turns into a panda;Guardians of the Galaxy Vol. 3|2023|012|The team saves Rocket;John Wick: Chapter 4|2023|0|Wick fights for freedom;Poor Things|2023|24|A woman discovers the world;Past Lives|2023|7|Childhood friends reunite;Talk to Me|2023|5|Teens contact spirits;Elemental|2023|67|Fire and water fall in love;The Boy and the Heron|2023|26|A boy enters a strange world;Anatomy of a Fall|2023|34|A widow stands trial;Furiosa|2024|0|A warrior’s origin story;Dune: Part Two|2024|02|Paul joins the Fremen;Challengers|2024|47|A tennis love triangle;Civil War|2024|04|Journalists cross a divided America;Conclave|2024|34|Cardinals elect a pope;The Substance|2024|5|A drug creates a younger self;Alien: Romulus|2024|25|Scavengers meet deadly creatures;Inside Man|2006|03|A bank siege hides a plan;Phone Booth|2002|0|A sniper traps a caller;Unbreakable|2000|23|A survivor discovers his strength;The Others|2001|53|A mother senses intruders;Panic Room|2002|0|Intruders trap a mother;Gone in 60 Seconds|2000|0|A thief steals fifty cars;The Italian Job|2003|0|Thieves seek payback;The Fast and the Furious|2001|0|A cop infiltrates street racers;Fast Five|2011|0|A crew robs a drug lord;Mission: Impossible|1996|03|A framed agent finds a mole;The Rock|1996|0|An ex-convict raids Alcatraz;Cliffhanger|1993|0|A climber battles thieves;The Crow|1994|02|A murdered man returns;Blade|1998|05|A hunter fights vampires;Enemy of the State|1998|0|A lawyer is under surveillance;Gattaca|1997|24|A man defies genetic ranking;Dark City|1998|23|A man questions his city;Pleasantville|1998|12|Teens enter a sitcom;Big Daddy|1999|1|A slacker takes in a child;Happy Gilmore|1996|1|A hockey player tries golf;Wayne’s World|1992|1|Two friends host a TV show;My Cousin Vinny|1992|1|A novice lawyer defends family`.split(';').slice(0,500-F.length).forEach(s=>{const[t,y,g,d]=s.trim().split('|');F.push([t,+y,g]);D.push(d)});
+`Moonlight|2016|4|A boy grows up in Miami;Baywatch|2017|01|Lifeguards uncover a crime;Hustlers|2019|04|Dancers con wealthy clients;Ted|2012|12|A man’s teddy bear talks;Warrior|2011|4|Brothers meet in a fight tournament;Chicken Run|2000|16|Hens plot an escape;Cool Runnings|1993|14|Jamaicans form a bobsled team;Drop Dead Fred|1991|12|An imaginary friend returns;The Sandlot|1993|1|Boys bond over baseball`.split(';').forEach(s=>{const[t,y,g,d]=s.split('|');F.push([t,+y,g]);D.push(d)});
+`Furiosa and Max flee a warlord across the wasteland in one long, roaring convoy battle
+When a crime novelist dies after his birthday, his squabbling relatives all have something to hide
+Twelve alien ships arrive, and a grieving linguist must decode their circular writing before nations panic
+A hired enforcer and a hapless private eye bicker their way into a 1970s Los Angeles conspiracy
+Neo learns his everyday world is software, then joins rebels fighting the machines that run it
+A driven detective and a meticulous robber circle each other, each seeing himself in the other
+The washed-up cast of a space show must crew a real starship built from their reruns
+London’s best officer is exiled to a sleepy village where the “accidents” keep piling up
+A frazzled mother juggling taxes must borrow skills from her parallel selves to save her daughter
+A directionless man tries to win back his ex while the dead overrun his neighbourhood
+A hopeless footballer poses as a gangster and sparks a war only martial arts masters can settle
+Brooklyn teenager Miles Morales learns the mask from a scruffy, reluctant Peter Parker
+A future taxi driver catches a mysterious woman who holds the key to stopping an ancient evil
+A rookie partners with a deadpan veteran to police Earth’s hidden alien population
+Agent J must restore K’s erased memory when a vengeful plant-like alien returns
+J jumps back to 1969 and meets a younger K to undo a murder that rewrote history
+New London agents track a deadly threat while suspecting a traitor inside headquarters
+Competitive couples think a kidnapping is part of the fun until the bullets turn out real
+A cheerful bank teller discovers he is a background character and decides to rewrite his role
+A swaggering adventurer and a librarian accidentally revive a cursed priest beneath the Egyptian sands
+A construction worker’s holiday implant unlocks a secret agent past, or possibly just a dream
+Summoned by Nazis and raised by a professor, a gruff red demon now protects humanity
+A charming bard and a blunt barbarian assemble a crew to rob a former partner
+A schoolteacher wakes alone on a spaceship and slowly remembers he is Earth’s last hope
+A ragged stranger storms a diner, insisting these exact customers can stop a rogue AI
+A shy bank worker who cannot feel pain goes after the robbers who took his crush
+Miles discovers an elite Spider society and refuses to accept the tragedy it says he must suffer
+A disgraced kamikaze pilot gets a second chance at courage when a monster flattens a ruined Japan
+An unlucky operative boards a train to grab one briefcase and finds it full of rival killers
+Stuck reliving a desert wedding day, two cynical guests decide whether to escape or settle in
+Pulled from the sea with no memory, a man finds he has the reflexes of a trained killer
+A fast-talking cop and a by-the-book Hong Kong inspector clash while rescuing a diplomat’s daughter
+Wrongly jailed, Andy Dufresne spends two decades building friendship, hope and a very patient plan
+An ambitious jazz student is pushed to breaking point by a ferocious conductor
+The cash-strapped Kims talk their way into a wealthy home, until the basement changes everything
+A welder takes a satchel of cartel money and is pursued by a chillingly calm assassin
+A young photographer’s weekend with his girlfriend’s parents reveals smiles hiding something monstrous
+On a silent farm, parents protect their children from creatures that attack any noise
+A police chief, a scientist and a grizzled fisherman hunt a great white off a holiday island
+Ten-year-old Chihiro must work in a spirit bathhouse to free her parents from a spell
+Music-loving Miguel crosses into the Land of the Dead and uncovers a family secret
+Two dreamers chase jazz and acting in Los Angeles, and discover ambition has a price
+Over twelve years, two sharp-tongued friends argue about whether men and women can stay just that
+Saving for a pop-up book lands Paddington in prison, where marmalade wins hearts
+An off-duty cop, barefoot and outgunned, takes on thieves who seize a Christmas party
+A city bus is rigged to explode below fifty miles an hour, with a young officer aboard
+A reprogrammed Terminator guards young John Connor from a liquid-metal assassin
+Ripley returns to the alien moon with soldiers who badly underestimate what is waiting
+The Joker’s campaign of chaos forces Batman to question how far he will go
+A team dives through layered dreams to plant one idea in an heir’s mind
+A grieving ex-hitman returns to the underworld after thugs destroy his last gift from his wife
+A newly licensed Bond must bankrupt a terrorist banker at the card table
+Ethan Hunt races across Paris and Kashmir after stolen plutonium, haunted by earlier choices
+An untrained officer dies on an alien battlefield again and again, getting sharper each loop
+A music-obsessed getaway driver times every job to his playlist while plotting a way out
+A rookie agent goes undercover among surfers and grows too close to their charismatic leader
+A lawman borrows a terrorist’s face, then the terrorist wakes and borrows his
+A surgeon accused of killing his wife hunts the real culprit while a marshal hunts him
+A solitary hitman reluctantly teaches his trade to a girl whose family was murdered
+A mild cab driver spends one long night chauffeuring a killer between targets
+An idealistic agent is drawn into a border operation where the rules quietly vanish
+A quiet stuntman risks everything to protect his neighbour after a robbery goes bad
+In a locked-down tower, Judge Dredd and a psychic trainee fight floor by floor
+Maverick trains young pilots for a near-impossible strike, including the son of his late friend
+Marty McFly lands in 1955 and must get his own parents to fall in love
+A sour weatherman is trapped repeating one February day until he learns to live it well
+Three sacked academics start a ghost-catching business just as New York’s spirits surge
+The Dude only wanted his rug replaced, but lands in a ludicrous kidnapping scheme
+Two anxious best friends chase party supplies and one last chance before college splits them up
+Two middle-aged mummy’s boys become warring, then inseparable, when their parents marry
+San Diego’s vainest newsreader meets his match in an ambitious female colleague
+A home-schooled newcomer infiltrates the ruling clique and starts turning into them
+Pampered actors keep performing after their war movie strands them among real criminals
+A petty thief mistaken for an actor teams with a private eye on a tangled murder case
+Two Irish hitmen lie low in a medieval town, wrestling with guilt and waiting for orders
+A keen Hitler Youth boy discovers his mother is hiding a Jewish girl in their home
+A fastidious hotel concierge and his lobby boy flee a murder charge over a priceless painting
+Centuries-old flatmates squabble over chores, nightclubs and a newly turned friend
+A rebellious foster kid and his gruff uncle become the target of a national manhunt
+A broke rocker poses as a substitute teacher and turns a strict class into a band
+A vacant male model is brainwashed to assassinate a prime minister
+A nervous ex-pilot must land a passenger jet after the crew gets food poisoning
+A replicant officer unearths a secret that could upend society and leads him to Deckard
+With Earth failing, a father leaves his daughter to search for a new home through a wormhole
+Left for dead on Mars, a botanist grows potatoes and engineers his way towards rescue
+Young Paul Atreides inherits control of a desert planet that holds the universe’s most precious spice
+A smug bureaucrat starts turning into one of the aliens he is paid to evict
+A coder is invited to test whether a beautiful android truly thinks, and who is testing whom
+In a childless world, a weary man escorts the first pregnant woman in eighteen years
+Nearing the end of a solo lunar contract, a worker meets someone impossible
+A thief, an assassin, a raccoon and a tree reluctantly become the galaxy’s defenders
+A smuggler captain’s crew protects a psychic stowaway from a ruthless government operative
+A chief of predictive policing goes on the run when the system names him as a killer
+Truman slowly notices that his town, wife and sky may all be a television set
+Frodo leaves the Shire with eight companions to carry a corrupting ring towards Mordor
+In post-war Spain, a lonely girl faces three dark tasks while her cruel stepfather hunts rebels
+A lovestruck youth crosses into a magical kingdom to fetch a fallen star who has her own opinions
+Swordfights, giants and revenge surround a farm boy’s quest to reclaim his beloved Buttercup
+A theme park preview turns into a fight for survival when the fences lose power
+A retiring detective and his hot-headed replacement follow a killer’s gruesome sermon
+A newspaper cartoonist loses years of his life to ciphers left by an elusive murderer
+When police release his only suspect, a desperate father takes justice into his own hands
+A missing wife, a suspicious husband and a media frenzy hide a far nastier game
+Unable to form new memories, Leonard hunts his wife’s killer using tattoos and Polaroids
+Two Victorian magicians sabotage each other in pursuit of the ultimate vanishing trick
+Three very different detectives peel back the glamour of 1950s Los Angeles
+A marshal searching an island asylum begins to doubt the staff, and then himself
+An ambitious loner films bloody crime scenes and starts staging the story
+Detective Benoit Blanc crashes a tech billionaire’s Greek island murder game
+A child psychologist tries to help a frightened boy who is visited by the dead
+An FBI trainee trades personal secrets with Hannibal Lecter to catch another killer
+A distress signal leads a mining crew to bring something lethal aboard
+Antarctic researchers cannot tell which of their colleagues has been copied by a creature
+Six women exploring an uncharted cave find they are not alone in the dark
+After a grandmother’s death, grief and inherited secrets tear a family apart
+A workaholic dad protects his daughter on an express train swarming with infected
+Two handymen lead a tiny desert town against huge burrowing predators
+A kind-hearted man stumbles through decades of American history while loving one woman
+A death row guard comes to believe a gentle giant has a miraculous gift
+A maths prodigy working as a janitor is coaxed by a therapist to face his past
+A Harvard student builds Facebook and loses friends amid rival claims to it
+A ruthless prospector builds an oil empire and sacrifices every human tie
+Enslaved and stripped of his family, a Roman general fights his way back to face the emperor
+After D-Day, a squad risks everything to bring one soldier home to his mother
+William Wallace turns private grief into a rebellion against English rule
+Henry Hill revels in mob life until paranoia and betrayal close in
+Hitmen, a boxer and a gangster’s wife collide in wittily shuffled chapters
+A sleepless office drone and a soap salesman start a brawling club that spirals
+A car designer and a fiery driver defy corporate meddling to win Le Mans
+James Hunt’s swagger meets Niki Lauda’s precision in a dangerous 1976 season
+A rubbish-collecting robot follows a sleek probe into space and wakes up humanity
+A grieving widower floats his house to South America with an accidental young stowaway
+Cowboy Woody’s jealousy of space ranger Buzz sends both toys far from home
+A retired superhero sneaks back into action, and his family must rescue him
+A grumpy ogre and a chatty donkey escort a princess with a secret
+A Viking misfit secretly befriends the dragon his village taught him to kill
+A lonely boy hides a gentle metal giant from a paranoid government agent
+A spoiled postman and a reclusive woodcarver accidentally create the Santa legend
+A country girl and a Tokyo boy wake in each other’s bodies and race to meet
+A surly student is courted for cash so her sister is allowed to date
+A shy London bookshop owner’s life flips when a movie star walks in
+An awkward young man rewinds moments to win love, then learns what cannot be redone
+A blindsided husband takes style lessons from a smooth womaniser
+After a painful split, Joel has Clementine erased, then fights to keep the memories`.split('\n').forEach((t,i)=>D[i]=t);
+`Murdered on a city street, Sam uses a reluctant psychic to warn Molly she is in danger
+Accidentally left behind at Christmas, Kevin booby-traps the house against two hapless burglars
+Bookish Belle trades her freedom for her father’s and finds a prince inside the Beast
+A street rat with a lamp and a fast-talking genie tries to win a princess without lying
+Blaming himself for his father’s death, Simba must grow up and face his uncle Scar
+Giant saucers flatten cities, and a pilot and a computer whiz lead the counterattack
+A poor artist and a society girl fall in love as their unsinkable ship heads for ice
+Oil drillers become rushed astronauts to plant a bomb inside an Earth-bound asteroid
+Two Jedi protect a young queen and find a boy with extraordinary potential
+Ethan Hunt recruits a master thief to stop a rogue agent selling a deadly virus
+The green grouch of Mount Crumpit plots to steal Whoville’s festivities and meets a kind girl
+An orphan learns he is a wizard and uncovers a secret hidden beneath Hogwarts
+Bitten Peter Parker learns responsibility while the Green Goblin terrorises New York
+Armies clash at Minas Tirith as Frodo crawls towards Mount Doom with the Ring
+An anxious clownfish crosses the ocean with forgetful Dory to bring his son home
+A jailed blacksmith teams with eccentric Captain Jack to rescue Elizabeth from cursed pirates
+Meeting Fiona’s royal parents goes badly, and a scheming Fairy Godmother makes it worse
+Fear of losing Padmé drives Anakin towards the choice that creates Darth Vader
+Sam’s first car turns out to be an alien robot caught in an ancient war
+Captured arms dealer Tony Stark builds a suit to escape, then rethinks his life’s work
+A paralysed marine explores Pandora in a borrowed body and must choose a side
+Three groomsmen wake with no groom, a tiger in the bathroom and no memory
+Andy leaves for college, and the toys plot a breakout from a tyrannical daycare
+Squabbling heroes must learn to act as a team when Loki brings an army to New York
+Bond returns battered from presumed death to protect M from a vengeful former agent
+Fearless Anna sets out to find her sister Elsa, whose secret power froze the kingdom
+A genetically engineered predator escapes just as the park is packed with visitors
+A scavenger and a runaway stormtrooper carry a droid holding the path to Luke
+Joy and Sadness get stranded deep in Riley’s mind as she struggles with a big move
+A disfigured mercenary with a healing factor hunts his tormentor while mocking the movie
+An eager rabbit officer strikes an uneasy deal with a sly fox to find missing animals
+Diana leaves her hidden island, convinced that ending a war means defeating one god
+Seven outcast children confront the clown that feeds on their town’s deepest fears
+T’Challa takes the throne and faces a challenger with a claim and a grievance
+Thanos gathers the Infinity Stones while scattered heroes fight on several fronts
+Grieving survivors plan a time heist to reverse the loss of half of all life
+A lonely, ridiculed man in a crumbling city slides into violence and notoriety
+With his identity exposed, Peter asks Strange for help and the spell goes badly wrong
+Jake and Neytiri take their children to a reef clan as old enemies return
+A young Batman follows a killer’s ciphers into the corruption of Gotham’s elite
+When her perfect life starts glitching, Barbie heads to reality with Ken in tow
+A brilliant physicist leads the race to build the bomb and lives with what follows
+Brooklyn plumber Mario must rescue his brother from Bowser with help from Princess Peach
+As puberty hits, Anxiety takes over headquarters and shoves the old emotions aside
+The fourth-wall-breaking merc drags a reluctant Wolverine on a mission to save his world
+Before Oz’s witches had their reputations, Elphaba and Glinda were unlikely roommates
+Twins open a juke joint in 1930s Mississippi, and something hungry wants to come in
+A retired-from-the-top driver returns to mentor a cocky rookie on a struggling team
+Four misfits and a teenager must craft their way home through a cube-shaped world
+Mario and friends take their adventure among the stars to protect the galaxy
+A ruthless tycoon hires Vivian for a week and both find their lives changing
+Losing custody, a devoted father disguises himself as a Scottish housekeeper
+A meek clerk puts on an ancient mask and becomes a manic cartoon whirlwind
+Separating scientists reunite to chase tornadoes across Oklahoma with a new sensor
+A son’s birthday wish leaves his slick lawyer father unable to lie for a day
+Years after school, Ted hires a shady investigator to find Mary and gets rivals
+Four high school friends blunder through parties and awkwardness before graduation
+A time-obsessed courier survives a plane crash and learns to live alone on an island
+Danny Ocean assembles eleven specialists to rob three Las Vegas casinos at once
+Top scarer Sulley finds a little girl loose in his world and changes everything
+A teenage fraudster poses as a pilot and doctor while a dogged agent closes in
+Romances bloom and wobble across London in the weeks before Christmas
+A cheerful human raised at the North Pole heads to Manhattan to find his father
+A mill worker and an heiress hold on to a summer love through war and class divides
+Haunted by his parents’ murder, Bruce trains abroad and returns as Gotham’s protector
+Boston police and the mob each plant a spy, and both race to unmask the other
+An aspiring journalist survives a brutal fashion editor and risks becoming her
+Gifted rat Remy secretly guides a hopeless kitchen worker to culinary glory
+On a Greek island, Sophie invites three men who might be her father to her wedding
+A former operative has days to track down the traffickers who seized his daughter
+Rebellious Kirk and logical Spock clash aboard the Enterprise against a vengeful Romulan
+Supervillain Gru adopts three orphans for a moon heist and becomes a real dad
+Broke and jealous, Annie tries to be maid of honour and spectacularly unravels
+A bounty hunter frees Django and helps him confront a vicious plantation owner
+Katniss volunteers to save her sister and becomes a symbol inside a deadly arena
+Jordan Belfort builds a fortune on fraud and excess until investigators close in
+Debris destroys her shuttle, leaving a novice astronaut fighting to reach home
+An utterly average builder is mistaken for the chosen one who can stop Lord Business
+Journalists patiently uncover how abuse was hidden across Boston for decades
+A chief’s daughter and a boastful demigod voyage to restore a stolen heart
+Land, sea and air stories interlock as stranded troops wait for rescue
+A weary Logan protects a young mutant on a desperate road trip north
+A fading rock star discovers a gifted singer as their fortunes head opposite ways
+A shy outsider becomes Queen’s flamboyant frontman, on the way to Live Aid
+A family holiday turns to terror when identical doubles appear on the driveway
+Two young soldiers cross enemy ground to stop an attack that would doom hundreds
+An operative learns that some objects, and people, move backwards through time
+Bond leaves retirement to rescue a scientist and faces a villain with a deadly weapon
+A dazzling tour through Presley’s rise and his fraught bond with his manager
+A toy engineer’s lifelike doll takes protecting her orphaned niece far too far
+A grumpy teacher, a grieving cook and a troubled student share a lonely holiday
+Two people who cannot stand each other fake romance at a destination wedding
+A former storm chaser returns to Oklahoma as outbreaks grow more violent
+A shipwrecked robot learns to mother an orphaned gosling on a wild island
+Three generations of Deetzes summon the pinstriped pest back into their lives
+Every child but one from a class disappears, and a town turns on their teacher
+Clark Kent balances farm-boy kindness against a billionaire set on destroying him
+Judy and Nick go undercover to track a mysterious snake and test their partnership
+Grieving Jake and Neytiri face a hostile fire-wielding clan allied with old enemies
+Woody, Buzz and Jessie compete with a tablet for their child’s attention
+A Civil War officer on the frontier befriends the Lakota and questions his loyalties
+An artificial young man with scissor hands is adopted by a pastel suburb
+An injured novelist is rescued by his biggest fan, who hates his new ending
+A conman tries to infiltrate a gloriously macabre family to find their fortune
+A weekend getaway turns into a flight from the law across the American Southwest
+After a botched diamond heist, criminals in suits try to find the informer
+A cocky Navy lawyer takes on a powerful colonel over a marine’s death
+A lounge singer in witness protection transforms a convent’s struggling choir
+A profiteer slowly becomes a rescuer, saving more than a thousand Jewish lives
+The Pumpkin King tries to run Christmas, with delightfully alarming results
+A fired lawyer with AIDS hires a reluctant attorney to fight for him
+A secret agent’s bored wife stumbles into his mission against nuclear terrorists
+Two sweet-natured fools drive cross-country to return a briefcase full of trouble
+A rubber-faced investigator hunts a football team’s kidnapped dolphin mascot
+A centuries-old vampire recounts his turning and his uneasy bond with Lestat
+Beverly Hills matchmaker Cher gives makeovers and discovers her own blind spots
+After an explosion, astronauts and ground crew improvise a way back to Earth
+Two children roll dice that release stampedes, hunters and a long-lost player
+Two detectives swap identities to protect a witness and recover stolen drugs
+Bond confronts a former colleague who plans to use a satellite against London
+A small-time con man spins a tale about the legendary crime boss Keyser Söze
+An orphaned pig is raised by sheepdogs and finds a gentle way to herd
+A pregnant police chief calmly unpicks a car salesman’s disastrous kidnap scheme
+A horror-savvy teen is stalked by a killer who knows all the genre rules
+Renton tries to leave heroin and his chaotic Edinburgh friends behind
+A brilliant girl uses her mind powers against cruel parents and a fearsome headmistress
+A slick sports agent loses everything and rebuilds with one loud client
+Shakespeare’s lovers meet amid gang feuds, guns and neon in a beach city
+A paroled ranger is trapped aboard a prison transport seized by its passengers
+A swinging British spy wakes in the nineties to battle Dr. Evil
+Laid-off Sheffield steelworkers put on a strip show to earn some cash
+An astronomer detects a message from Vega and fights to make the journey
+Gung-ho recruits face swarming insects in a sharp satire of militarism
+A jilted wedding singer falls for a waitress who is engaged to the wrong man
+A daughter disguises herself as a man to take her ailing father’s place in war
+An inventive ant hires circus performers he mistakes for warriors
+A former neo-Nazi tries to stop his younger brother repeating his mistakes
+Four friends owe a crime boss a fortune and tumble into a tangle of heists
+Three students’ recovered footage records their search for a local legend
+A suburban father quits caring about appearances, with unsettling consequences
+A young man envies a rich heir’s life enough to take it over
+Raised by gorillas, Tarzan meets Jane and must decide where he belongs
+Fed-up programmers plot to skim their employer and rebel against cubicle life
+Professor X and Magneto clash over mutant rights as Wolverine finds a home
+A nurse’s nice boyfriend endures a disastrous weekend with her suspicious father
+Boxing promoters, gypsies and gangsters scramble after one enormous diamond
+A clumsy FBI agent goes undercover as a beauty contestant to stop a bomber
+A newly integrated high school team and its coaches learn to trust one another
+A stolen sword draws two seasoned warriors and a rebellious noblewoman together
+Dumped Elle Woods heads to Harvard Law and proves everyone wrong`.split('\n').forEach((t,i)=>D[144+i]=t);
+`A rookie narcotics officer spends one brutal day under a charismatic, crooked mentor
+A troubled teen dodges a freak accident and is told the world will soon end
+A quick mission in Mogadishu becomes a desperate overnight fight to get out
+A dreamy Paris waitress secretly improves strangers’ lives while avoiding her own
+A lonely Hawaiian girl adopts a destructive alien and teaches him about family
+A mammoth, a sloth and a sabre-tooth escort a lost baby home
+A former minister’s family finds crop circles and signs of visitors on their farm
+A man wakes from a coma to a deserted London and a raging infection
+Jess hides her football ambitions from her traditional parents until scouts notice
+Across two decades in a Rio housing project, a young photographer watches gangs rise
+A Detroit factory worker finds his voice through underground rap battles
+A Polish-Jewish pianist survives the destruction of Warsaw by the slimmest chances
+Waking from a coma, The Bride works through a list of former colleagues
+Freed after fifteen unexplained years of captivity, a man hunts for the reason
+After an attack on the President, mutants must ally with Magneto to survive
+An ageing actor and a young wife form a quiet bond in a Tokyo hotel
+A son tries to separate fact from legend in his dying father’s stories
+A frustrated reporter is handed God’s powers and soon finds the job overwhelming
+Captain Aubrey chases a superior French ship around South America
+Peter nearly quits being Spider-Man as Doctor Octopus threatens the city
+Harry learns the truth about an escaped prisoner tied to his parents
+A gloriously awkward Idaho teenager helps his friend run for class president
+A burnt-out bodyguard unleashes fury when the girl he protects is taken
+A determined waitress persuades a gruff trainer to take her into the ring
+Cursed with old age, a young hatmaker takes refuge in a wizard’s walking castle
+Two men wake chained in a grimy bathroom with a horrifying choice
+A man revisits childhood memories to fix the past, with worsening results
+Hard-boiled tales of revenge and corruption in stark black, white and red
+A masked anarchist and a young woman challenge a totalitarian British regime
+Two womanising gatecrashers come unstuck when one falls for a bridesmaid
+An electronics store worker’s friends try very hard to fix his love life
+Sharp-witted Elizabeth Bennet misjudges proud Mr Darcy, and he misjudges her
+A young blacksmith travels to Jerusalem and must defend it against Saladin
+Pampered New York zoo animals wash ashore and face life in the wild
+A dysfunctional family crams into a failing van to reach a children’s pageant
+A clueless Kazakh reporter’s American road trip exposes awkward truths
+A fisherman and a smuggler hunt a buried diamond amid Sierra Leone’s war
+A homeless salesman and his young son fight for one shot at stability
+Stranded in a forgotten town, a cocky race car finds friends and humility
+King Leonidas leads a tiny Spartan force against a vast Persian army
+Two heartbroken women swap houses across the Atlantic and find new romance
+Captured for sacrifice, a young father races through the jungle to save his family
+A sharp-tongued teenager chooses adoptive parents for her unplanned baby
+A virologist and his dog search for a cure in an empty Manhattan
+Bourne closes in on those who made him while they race to silence him
+A fairytale princess is banished to real New York, where ever after is complicated
+A Harlem drug lord’s rise is tracked by an honest, stubborn detective
+A graduate gives away his savings and heads into the Alaskan wild
+Each quiz answer reveals a chapter from a Mumbai orphan’s search for his love
+A noodle-loving panda is named the Dragon Warrior, to everyone’s dismay
+A new girl in rainy Forks falls for a classmate with a dangerous secret
+Handheld footage follows friends crossing Manhattan as something enormous attacks
+A bitter widower confronts a local gang to protect the family next door
+Two gym employees try blackmail with a disc that is far less valuable than hoped
+Dumped by his TV star girlfriend, Peter flees to Hawaii and finds her there
+Tony Stark faces his failing health, government pressure and a vengeful inventor
+A cinema owner and a squad of soldiers plot separately against Nazi leaders
+A timid survivor learns the rules of staying alive beside a Twinkie-hunting cowboy
+A vigilante’s murder draws retired heroes into a conspiracy during the Cold War
+A retired chicken thief’s last job brings three farmers down on his neighbours
+A greeting card writer replays a relationship that meant more to him than her
+Coraline finds a button-eyed Other Mother whose perfect world has a price
+Holmes and Watson unpick an apparently supernatural plot gripping Victorian London
+A bank robber romances a witness while the FBI closes in on his crew
+A ballerina chasing the perfect Swan Lake loses her grip on reality
+With war looming, a reluctant king works with an unorthodox speech therapist
+Rapunzel strikes a deal with a thief to see the floating lights
+An ordinary teenager puts on a wetsuit and learns heroism really hurts
+A stubborn fourteen-year-old hires a one-eyed marshal to track her father’s killer
+A false rumour turns a quiet student into the talk of her school
+An arrogant prince is stripped of power and must earn back his hammer
+Harry, Ron and Hermione seek the last Horcruxes as Hogwarts goes to war
+A wealthy quadriplegic hires a blunt young carer and both lives open up
+Three miserable employees hatch a clumsy plan to dispose of their bosses
+A cash-poor baseball manager bets on overlooked players and data
+Two mismatched officers pose as students to trace a new drug
+Broken and retired, Bruce Wayne returns when Bane takes Gotham hostage
+The CIA invents a sci-fi film to smuggle diplomats out of Iran
+Shipwrecked Pi shares a lifeboat with a tiger named Richard Parker
+An assassin paid to kill targets from the future is sent his older self
+A reluctant freshman joins an a cappella group and shakes up its stale set
+Fresh from a psychiatric facility, Pat trains for a dance contest with Tiffany
+Five friends at a remote cabin are pawns in something far stranger
+Humanity pilots towering mechs against monsters rising from the ocean
+Paranormal investigators help a family terrorised in their new farmhouse
+A former investigator crosses the globe seeking the source of a zombie pandemic
+A small-time dealer hires a fake family to get a huge shipment over the border
+Kidnapped into slavery, Solomon Northup endures twelve years to regain freedom
+A cargo ship captain faces Somali pirates in a tense stand-off
+Four illusionists rob the corrupt on stage while the FBI scrambles
+A lonely letter writer falls in love with an evolving operating system
+Seth Rogen and friends play themselves, trapped in a mansion at world’s end
+Steve Rogers uncovers rot inside SHIELD and faces a masked assassin
+A young inventor and a huggable healthcare robot chase a masked villain
+A street kid joins a secret spy service run by impeccably dressed gentlemen
+A former superhero actor stakes everything on a Broadway comeback
+A widowed mother and her son are haunted by a figure from a picture book
+A Navy sniper’s deadly skill weighs on him and his family back home
+Alan Turing builds a machine to break Enigma while guarding a personal secret
+Stephen Hawking’s science and marriage unfold as illness transforms his life
+A polite bear from Peru searches London for a home and upsets a taxidermist
+Mauled and abandoned, a frontiersman crawls through winter for revenge
+A small-time burglar gets a shrinking suit and a heist with huge stakes
+A few outsiders spot the housing bubble and bet that it will burst
+After one encounter, a young woman is followed by something that never stops
+Friends from Compton form N.W.A and shake the music world
+Apollo Creed’s son asks Rocky to train him and earns his own name
+A mother raises her son in a single locked shed until they risk escape
+A band of rebels takes on a near-impossible mission to steal the plans
+Government oversight splits the Avengers, pitting Iron Man against Captain America
+An unarmed medic saves dozens of wounded men on Okinawa
+An arrogant surgeon with ruined hands finds a new calling in the mystic arts
+A koala’s singing contest gives a city of animals a shot at stardom
+Three girls must deal with a captor who has many distinct personalities
+Three Black mathematicians break barriers to help put Americans into orbit
+Stranded on a junk planet, Thor forms a ragtag team to save Asgard
+Star-Lord meets his charming father, who is not all he seems
+A boy with facial differences starts school and changes those around him
+P. T. Barnum turns a bold idea into a musical spectacle
+A teenager and a visiting scholar share a heady Italian summer
+A grieving mother rents three billboards to shame the local police
+A strong-willed senior longs to leave Sacramento and clashes with her mum
+Two hard-luck brothers plot a heist beneath a NASCAR track
+A mute cleaner bonds with an amphibian creature held in a government lab
+An ex-skier’s high-stakes poker nights draw the attention of the FBI
+A reluctant half-Atlantean seeks a legendary trident to stop a war
+A professor learns her boyfriend’s family is staggeringly rich and unwelcoming
+Bob minds the kids while Elastigirl fronts a campaign to legalise heroes
+A journalist bonds with an alien symbiote that has a big appetite
+A gamer hunts hidden keys in a virtual world to win control of it
+A Black detective infiltrates the Klan with help from a white colleague
+A rough bouncer drives a refined pianist through the segregated South
+A boy flies to an island of exiled dogs to find his lost pet
+A paralysed man accepts an implant that moves his body and hunts attackers
+A grieving student joins a Swedish festival where the daylight never ends
+A fading TV star and his stuntman drift through 1969 Hollywood
+Woody helps a homemade toy named Forky and reunites with Bo Peep
+An ageing hitman recalls his ties to the mob and Jimmy Hoffa
+The March sisters chase art, love and independence in their own ways
+A warrior with missing memories rediscovers who she was on Earth
+Two bookish best friends cram four years of fun into one night
+A New York jeweller juggles debts and escalating bets on a rare opal
+A jazz teacher’s soul strays before birth and reconsiders what makes life matter
+A woman is sure her abusive ex has found a way to be unseen
+Two elf brothers have one day to conjure the rest of their late dad
+An American cannabis baron’s sale attracts schemers, spies and tabloid sleaze
+A metal drummer’s sudden hearing loss forces him to rethink his life
+The only Madrigal without a magical gift tries to save her family’s miracle
+The one hearing member of a deaf family discovers a talent for singing
+A valet’s past catches up when his father’s organisation comes calling
+Expendable villains are sent to destroy a secret project on a hostile island
+A meek family man’s buried violent past erupts after a break-in
+Diners at an exclusive island restaurant learn the chef has plans for them
+Siblings on a horse ranch try to film something lurking in the clouds
+On a small Irish island, one man abruptly ends a lifelong friendship
+Down to his last life, Puss races rivals to a fallen wishing star
+Two legendary revolutionaries forge a friendship amid colonial India
+Wakanda grieves T’Challa while a submerged nation threatens war
+A psychiatrist is pursued by a curse that wears a grinning face
+A thirteen-year-old turns into a giant red panda whenever she gets excited
+The Guardians fight to save Rocket and uncover his painful origin
+John Wick takes on the High Table through Osaka, Berlin and Paris
+Revived by an eccentric scientist, Bella sets out to discover the world herself
+Childhood sweethearts from Seoul reconnect decades later in New York
+Teenagers treat a spirit-channelling hand as a party game until it turns
+A fiery young woman and a gentle water man test the city’s rules
+A grieving boy follows a talking heron into a strange other world
+A writer is tried over her husband’s fatal fall, with her son as witness
+Young Furiosa is stolen from home and plots revenge against a warlord
+Paul joins the Fremen and struggles against the prophecy they see in him
+A tennis star, her husband and her ex play out years of rivalry
+War photographers drive through a fractured America towards Washington
+A cardinal managing a papal election uncovers secrets behind the doors
+A faded star takes a drug that spawns a younger self, with grisly costs
+Young scavengers board a derelict station and wake its worst residents
+A detective negotiates with a robber whose plan is far cleverer than it looks
+A slick publicist is pinned in a phone booth by an unseen sniper
+The sole survivor of a train crash meets a fragile man with a theory
+A mother keeps her light-sensitive children in darkness as strange things happen
+A mother and daughter hide in a safe room while burglars want what is inside
+A retired car thief must steal fifty cars in one night to save his brother
+A betrayed crew uses Mini Coopers to take back their stolen gold
+An undercover officer is drawn into the street racing world of Dom Toretto
+Dom’s crew plans to steal a fortune in Rio while a federal agent hunts them
+Framed for his team’s deaths, Ethan Hunt breaks into CIA headquarters
+A chemical weapons expert and an old escapee storm Alcatraz
+A mountain rescuer battles thieves hunting lost cash in the peaks
+A musician returns from the grave to avenge himself and his fiancée
+A half-vampire hunter battles a plot to unleash a blood god
+A lawyer unknowingly carries evidence of a political murder and is hounded
+In a genetically ranked society, a man borrows another identity to reach space
+A man accused of murder finds his city is rearranged while everyone sleeps
+Two teenagers are pulled into a black-and-white sitcom and add colour
+An immature slacker suddenly finds himself looking after a young boy
+A short-tempered hockey player turns to golf to save his grandmother’s house
+Two metalhead friends fight to keep their cable show from a slick producer
+A brash new lawyer defends his cousin in an Alabama murder trial
+Three chapters follow Chiron from a hard childhood to guarded adulthood
+Beach lifeguards and a cocky recruit take on a drug ring
+Strip club workers hatch a scheme to fleece their Wall Street customers
+A grown man’s foul-mouthed childhood teddy bear complicates his romance
+Estranged brothers head for the same mixed martial arts tournament
+Hens led by Ginger plan to flee the farm before the pie machine starts
+Jamaican sprinters chase an unlikely Olympic dream on ice
+A downtrodden woman’s mischievous childhood imaginary friend returns
+A new kid finds friendship over one summer of baseball and a fearsome dog`.split('\n').forEach((t,i)=>D[294+i]=t);
+`Die Hard 2|1990|0|McClane battles mercenaries who seize control of a snowbound airport
+Die Hard with a Vengeance|1995|0|A bomber sends McClane and a shopkeeper racing through deadly riddles
+The Terminator|1984|02|A cyborg hunts Sarah Connor to stop her son being born
+Alien³|1992|25|Ripley crash-lands on a prison planet with an unwelcome stowaway
+Speed 2: Cruise Control|1997|0|A hacker hijacks a luxury liner and steers it towards disaster
+John Wick: Chapter 2|2017|0|A blood oath drags Wick to Rome and earns him a bounty
+John Wick: Chapter 3 – Parabellum|2019|0|Excommunicated, Wick fights assassins across New York and Casablanca
+Quantum of Solace|2008|0|A grieving Bond chases the shadowy group behind Vesper’s betrayal
+Spectre|2015|03|A message from the past leads Bond to a hidden organisation
+Mission: Impossible III|2006|0|Ethan’s new engagement collides with a ruthless arms dealer
+Mission: Impossible – Ghost Protocol|2011|0|Disavowed after the Kremlin blast, Ethan’s team scales Dubai’s tallest tower
+Mission: Impossible – Rogue Nation|2015|0|Ethan hunts a shadow network of renegade spies
+Mission: Impossible – Dead Reckoning|2023|0|A rogue AI sends Ethan after a two-part key
+Mission: Impossible – The Final Reckoning|2025|0|Ethan dives into the deep to stop the AI once and for all
+Sicario: Day of the Soldado|2018|04|The covert war escalates with a staged cartel kidnapping
+Top Gun|1986|07|A cocky naval aviator competes, romances and grieves at flight school
+Back to the Future Part II|1989|12|Marty visits 2015 and returns to a badly altered 1985
+Back to the Future Part III|1990|12|Marty follows Doc to the Wild West before a fatal duel
+Ghostbusters II|1989|12|A river of slime feeds an ancient tyrant in a painting
+Ghostbusters: Afterlife|2021|12|Egon’s grandchildren uncover his legacy in a small farm town
+Ghostbusters: Frozen Empire|2024|12|An icy ancient menace brings old and new busters together
+Anchorman 2|2013|1|Ron Burgundy tackles the birth of round-the-clock cable news
+Zombieland: Double Tap|2019|15|The makeshift family faces smarter zombies on a new road trip
+22 Jump Street|2014|01|The mismatched officers go undercover again, this time at college
+Horrible Bosses 2|2014|1|The hapless trio try a kidnapping and predictably bungle it
+The Hangover Part II|2011|1|A Bangkok wedding leads to another forgotten, chaotic night
+The Hangover Part III|2013|1|The friends must recover stolen gold to rescue Doug
+Blade Runner|1982|23|A weary detective hunts escaped replicants in rainy Los Angeles
+Guardians of the Galaxy Vol. 2|2017|012|The team meets Star-Lord’s father
+The Lord of the Rings: The Two Towers|2002|2|The broken fellowship fights on as Gollum leads Frodo east
+The Hobbit: An Unexpected Journey|2012|2|Bilbo is swept into a dwarf quest to reclaim a mountain
+The Hobbit: The Desolation of Smaug|2013|2|The company braves elves and lake folk before facing a dragon
+The Hobbit: The Battle of the Five Armies|2014|2|The dragon’s hoard draws rival armies into war
+The Lost World: Jurassic Park|1997|02|A second island’s dinosaurs attract scientists and greedy hunters
+Jurassic Park III|2001|02|Dr Grant is tricked into a rescue on dinosaur territory
+Jurassic World: Fallen Kingdom|2018|02|A volcano threatens the island, and a rescue hides a sale
+Jurassic World Dominion|2022|02|Dinosaurs roam among people as old and new heroes unite
+Jurassic World Rebirth|2025|02|A covert team collects dinosaur samples for a medical breakthrough
+The Mummy Returns|2001|02|The O’Connells’ son is snatched as the cursed priest rises again
+The Mummy: Tomb of the Dragon Emperor|2008|02|An ancient Chinese ruler wakes with a terracotta army
+Hellboy II: The Golden Army|2008|02|An elven prince plans to rouse an unstoppable mechanical army
+The Matrix Reloaded|2003|02|Neo seeks the source while machines tunnel towards Zion
+The Matrix Revolutions|2003|02|Humanity’s last city makes its stand as Neo bargains with machines
+The Matrix Resurrections|2021|02|A game designer senses his famous story was once real
+Kingsman: The Golden Circle|2017|01|The spies join American cousins against a cheerful drug baron
+The King’s Man|2021|0|A duke forms a secret agency amid the First World War
+Kick-Ass 2|2013|01|A new league of amateurs faces a vengeful rival
+Sherlock Holmes: A Game of Shadows|2011|03|Holmes matches wits with Moriarty across a continent on edge
+Knives Out: Wake Up Dead Man|2025|3|Blanc probes an impossible killing inside a small parish
+Now You See Me 2|2016|03|The Horsemen are forced into stealing a powerful data chip
+Ocean’s Twelve|2004|01|The crew must repay their victim with heists across Europe
+Ocean’s Thirteen|2007|01|The gang sabotages a casino owner who betrayed their friend
+Ocean’s Eight|2018|01|Debbie Ocean assembles women to lift a necklace at the Met Gala
+The Bourne Supremacy|2004|0|Framed and grieving, Bourne comes out of hiding to hit back
+The Bourne Legacy|2012|0|Another enhanced agent runs when his programme is shut down
+Jason Bourne|2016|0|New clues about his father pull Bourne back into the fight
+Rush Hour 2|2001|01|The reluctant partners untangle a counterfeit ring in Hong Kong
+Rush Hour 3|2007|01|An assassination attempt takes the duo to Paris
+Bad Boys II|2003|01|Mike and Marcus chase an ecstasy kingpin from Miami to Cuba
+Bad Boys for Life|2020|01|A vendetta forces the ageing partners back together
+Bad Boys: Ride or Die|2024|01|The detectives go on the run to clear their late captain
+2 Fast 2 Furious|2003|0|Brian infiltrates a Miami smuggler’s operation to clear his record
+The Fast and the Furious: Tokyo Drift|2006|0|A troubled teen learns to drift in Japan’s underground scene
+Fast & Furious|2009|0|Dom and Brian reunite to avenge a loss
+Fast & Furious 6|2013|0|A pardon is offered for catching a skilled rival crew
+Furious 7|2015|0|The crew is hunted by a soldier seeking revenge for his brother
+The Fate of the Furious|2017|0|Dom turns against his family for reasons they cannot guess
+F9|2021|0|Dom’s estranged brother arrives with a world-threatening scheme
+Fast X|2023|0|A flamboyant villain targets everyone Dom loves
+Taken 2|2012|0|Relatives of the dead kidnappers come for revenge in Istanbul
+Taken 3|2014|03|Framed for murder, Bryan must evade police while finding the truth
+Kill Bill: Vol. 2|2004|0|The Bride closes in on Bill and confronts their shared past
+Austin Powers: The Spy Who Shagged Me|1999|1|Austin travels back to 1969 to recover his stolen mojo
+Austin Powers in Goldmember|2002|1|A disco-era villain kidnaps Austin’s famous spy father
+Wayne’s World 2|1993|1|Wayne tries to stage a huge festival after a dream visitor
+Happy Gilmore 2|2025|1|An older Happy returns to the fairway to fund his daughter’s dream
+Meet the Fockers|2004|1|The strait-laced in-laws meet Greg’s free-spirited parents
+Little Fockers|2010|1|Family tensions flare around the twins’ birthday party
+Ted 2|2015|1|Ted goes to court to be recognised as a person
+Legally Blonde 2|2003|1|Elle takes her fight against animal testing to Washington
+Miss Congeniality 2|2005|01|Now famous, Gracie investigates a pageant friend’s kidnapping
+Sister Act 2|1993|1|Deloris returns to rescue a struggling school’s choir
+Addams Family Values|1993|1|A new nanny sets her sights on Uncle Fester’s fortune
+Dumb and Dumber To|2014|1|The fools hit the road to find a long-lost daughter
+Ace Ventura: When Nature Calls|1995|1|Ace heads to Africa to find a sacred missing bat
+Evan Almighty|2007|12|A new congressman is told by God to build an ark
+The Devil Wears Prada 2|2026|14|Andy returns to Runway as Miranda confronts a changing media world
+Mamma Mia! Here We Go Again|2018|17|Young Donna’s island summer unfolds as Sophie reopens the hotel
+Home Alone 2: Lost in New York|1992|1|Kevin boards the wrong plane and meets old foes in Manhattan
+Beetlejuice|1988|12|A ghost couple hire a crude pest to scare off new owners
+Toy Story 2|1999|126|Woody is stolen by a collector and tempted by museum fame
+Monsters University|2013|16|Mike and Sulley begin as rivals in scaring school
+Finding Dory|2016|16|Dory’s scattered memories lead her in search of her parents
+Cars 2|2011|16|Mater is mistaken for a spy during a world racing tour
+Cars 3|2017|16|A veteran Lightning fights back against faster newcomers
+Despicable Me 2|2013|16|Gru is recruited to catch a thief of a dangerous serum
+Despicable Me 3|2017|16|Gru meets his long-lost twin and a villain stuck in the eighties
+Despicable Me 4|2024|16|The family goes into hiding when an old classmate seeks revenge
+Shrek the Third|2007|126|Reluctant to be king, Shrek seeks another heir
+Shrek Forever After|2010|126|A shady deal drops Shrek into a world where he never existed
+Puss in Boots|2011|16|Before meeting Shrek, Puss hunts magic beans with old friends
+How to Train Your Dragon 2|2014|26|Hiccup discovers a dragon sanctuary and a family secret
+How to Train Your Dragon: The Hidden World|2019|26|Hiccup seeks a haven where dragons can live safely
+Kung Fu Panda 2|2011|16|Po faces a peacock warlord tied to his forgotten past
+Kung Fu Panda 3|2016|16|Po reunites with his father and must learn to teach
+Kung Fu Panda 4|2024|16|Po searches for a successor while a shapeshifter schemes
+Ice Age: The Meltdown|2006|16|The herd flees as their icy valley begins to flood
+Ice Age: Dawn of the Dinosaurs|2009|16|A rescue leads the herd to a lost underground jungle
+Madagascar: Escape 2 Africa|2008|16|The zoo friends crash in Africa and Alex finds his family
+Madagascar 3|2012|16|The gang hides in a travelling circus across Europe
+The Lego Batman Movie|2017|16|A lonely Batman learns he might need a family
+Frozen II|2019|267|A mysterious voice draws Elsa north to learn her powers’ origin
+Moana 2|2024|26|Moana leads a new crew across distant waters to reconnect her people
+Chicken Run: Dawn of the Nugget|2023|16|The hens break into a factory farm to save Ginger’s daughter
+Paddington in Peru|2024|1|Paddington journeys to the jungle to find Aunt Lucy
+Iron Man 3|2013|02|A shaken Stark confronts a terrorist called the Mandarin
+Thor: The Dark World|2013|02|Thor allies with Loki against an ancient dark elf
+Thor: Love and Thunder|2022|012|Thor faces a god killer beside a newly mighty Jane
+Captain America: The First Avenger|2011|02|A frail recruit becomes a super-soldier in the Second World War
+Captain America: Brave New World|2025|02|Sam Wilson untangles a plot around a new president
+Avengers: Age of Ultron|2015|02|Stark’s peacekeeping AI decides humanity is the problem
+Ant-Man and the Wasp|2018|012|A quantum rescue mission collides with a ghostly foe
+Ant-Man and the Wasp: Quantumania|2023|02|The family is pulled into a subatomic realm and its tyrant
+Doctor Strange in the Multiverse of Madness|2022|025|Strange shields a girl who can cross universes
+Spider-Man: Homecoming|2017|012|Peter juggles high school and an arms dealer with wings
+Spider-Man: Far From Home|2019|012|A school trip to Europe turns into a battle with illusions
+Spider-Man 3|2007|02|A black symbiote feeds Peter’s worst instincts
+The Marvels|2023|02|Three heroes keep swapping places whenever they use their powers
+Black Widow|2021|0|Natasha confronts the programme that made her a killer
+Man of Steel|2013|02|Clark’s alien heritage brings a general to Earth’s door
+Aquaman and the Lost Kingdom|2023|02|Arthur frees his brother to stop a vengeful enemy
+Wonder Woman 1984|2020|02|A wishing stone brings back a lost love at a price
+Batman Returns|1992|0|The Penguin and Catwoman bring Christmas chaos to Gotham
+Joker: Folie à Deux|2024|47|Awaiting trial, Arthur finds a musical romance inside the asylum
+Venom: Let There Be Carnage|2021|02|A serial killer gains a symbiote of his own
+Venom: The Last Dance|2024|02|Eddie and Venom flee hunters from two worlds
+X-Men: The Last Stand|2006|02|A proposed cure splits mutants as Jean returns changed
+X-Men: First Class|2011|02|Young Charles and Erik meet as a nuclear crisis looms
+X-Men: Days of Future Past|2014|02|Wolverine is sent to the past to avert extinction
+Deadpool 2|2018|01|Wade forms a ragtag team to protect a troubled boy
+Blade II|2002|05|Blade allies with vampires against a deadlier breed
+Blade: Trinity|2004|05|Young hunters help Blade face the first vampire
+Glass|2019|34|Three extraordinary men are confined together by a doubting doctor
+Saw II|2005|5|A detective watches his son trapped in a booby-trapped house
+The Conjuring 2|2016|5|The Warrens investigate a haunting in a London council house
+The Conjuring: The Devil Made Me Do It|2021|53|A murder trial raises a claim of demonic possession
+Scream 2|1997|53|A film about the murders inspires a campus copycat
+Scream 3|2000|53|The killing moves to Hollywood and a sequel’s set
+28 Weeks Later|2007|5|Repopulating London goes horribly wrong
+28 Years Later|2025|5|A boy leaves an island refuge for an infected mainland
+A Quiet Place Part II|2020|52|The family ventures beyond the farm and finds new dangers
+A Quiet Place: Day One|2024|52|A dying woman crosses New York as the creatures arrive
+M3GAN 2.0|2025|02|The doll is rebuilt to fight a deadlier military creation
+Smile 2|2024|5|A pop star inherits the grinning curse before a tour
+Peninsula|2020|05|A salvage team returns to the infected ruins of Korea
+Zoolander 2|2016|1|Two washed-up models are lured to Rome
+Jumanji: Welcome to the Jungle|2017|12|Teens are sucked into a video game as mismatched avatars
+Jumanji: The Next Level|2019|12|The game swaps bodies again, grandfathers included
+T2 Trainspotting|2017|4|Renton returns to Edinburgh to face old friends and debts
+Creed II|2018|4|Adonis faces the son of the man who killed his father
+Creed III|2023|4|A childhood friend returns from prison seeking his shot
+Gladiator II|2024|04|Lucius is forced into the arena and against Rome’s rulers
+Disenchanted|2022|27|Giselle’s wish for a fairytale suburb backfires`.split('\n').forEach(s=>{const[t,y,g,d]=s.split('|');if(!F.some(f=>f[0].toLowerCase()==t.toLowerCase())){F.push([t,+y,g]);D.push(d)}});
+`Kick-Ass|2010|01|A teenager with no powers tries to be a superhero
+Scott Pilgrim vs. the World|2010|017|A slacker must defeat his new girlfriend’s seven exes
+Tron: Legacy|2010|02|A son enters the digital world to find his father
+The Other Guys|2010|01|Two desk-bound detectives get their shot at a big case
+Easy A|2010|17|A student’s made-up reputation spirals out of control
+Despicable Me|2010|16|A supervillain’s plans are upended by three orphans
+Toy Story 3|2010|126|The toys end up at a daycare as Andy leaves for college
+Source Code|2011|023|A soldier relives a train bombing to find the culprit
+Attack the Block|2011|012|A London street gang fights off an alien invasion
+Mission: Impossible – Ghost Protocol|2011|0|A disavowed team works to stop a nuclear plot
+Bridesmaids|2011|17|A maid of honour’s life unravels before the wedding
+21 Jump Street|2012|01|Two cops go undercover as high school students
+The Avengers|2012|02|Heroes assemble to stop an invasion of New York
+Looper|2012|02|A hitman’s next target is his older self
+Skyfall|2012|0|Bond protects M from a figure out of her past
+The Cabin in the Woods|2012|51|A weekend getaway is not what it seems
+Wreck-It Ralph|2012|16|An arcade villain wants to be a hero
+Pacific Rim|2013|02|Giant robots battle sea monsters
+The World’s End|2013|12|A pub crawl reunion meets an alien takeover
+Gravity|2013|024|Two astronauts are stranded in orbit
+This Is the End|2013|12|Actors ride out the apocalypse in a mansion
+The Conjuring|2013|53|Paranormal investigators help a family on a haunted farm
+Frozen|2013|67|A princess sets out to find her runaway sister
+John Dies at the End|2012|125|A street drug opens the door to other dimensions
+Captain America: The Winter Soldier|2014|02|A soldier uncovers a conspiracy inside SHIELD
+Kingsman: The Secret Service|2014|01|A street kid is recruited by a secret spy agency
+The Lego Movie|2014|162|An ordinary figure is mistaken for a hero
+Predestination|2014|23|A time agent chases an elusive bomber
+Paddington|2014|1|A young bear looks for a home in London
+Big Hero 6|2014|602|A boy and a care robot form a hero team`.split('\n').forEach(s=>{const[t,y,g,d]=s.split('|');if(!F.some(f=>f[0].toLowerCase()==t.toLowerCase())){F.push([t,+y,g]);D.push(d)}});
+const S={new:'Not watched',seen:'Watched'};
+let saved={};try{saved=JSON.parse(localStorage.getItem('shelf'))||{}}catch(e){}
+const picks=new Set();let status='all';
+const inGenre=f=>!picks.size||[...picks].some(i=>f[2].includes(i));
+const rec=f=>{const v=saved[f[0]];if(v&&typeof v=='object')return v;return{w:v?v!='new':!!f[3],r:0}};
+const state=f=>rec(f).w?'seen':'new';
+// Watching list: kept under its own key so the "shelf" data (watched and ratings) is never touched by it.
+let watching=[];try{const v=JSON.parse(localStorage.getItem('shelfWatching'));if(Array.isArray(v))watching=v.filter(x=>x&&typeof x.t=='string')}catch(e){}
+const isWatching=f=>watching.some(x=>x.t==f[0]);
+function setWatching(f,on){watching=watching.filter(x=>x.t!=f[0]);if(on)watching.unshift({t:f[0],d:Date.now()});try{localStorage.setItem('shelfWatching',JSON.stringify(watching))}catch(e){}}
+// Stremio links. Matching these titles by exact title and year in Cinemeta finds none, several or the wrong film, so their IDs were looked up there and checked by director and cast.
+const IDS={'Talk to Me':'tt10638522','Coco':'tt2380307','Transformers':'tt0418279','Spotlight':'tt1895587','Apollo 13':'tt0112384','Cloverfield':'tt1060277','Tangled':'tt0398286','Split':'tt4972582','Smile':'tt15474916','Civil War':'tt17279496','2 Fast 2 Furious':'tt0322259','Good Luck, Have Fun, Don’t Die':'tt1341338','Anchorman':'tt0357413','Se7en':'tt0114369','Star Wars: The Phantom Menace':'tt0120915','Mission: Impossible 2':'tt0120755','Harry Potter and the Philosopher’s Stone':'tt0241527','Star Wars: Revenge of the Sith':'tt0121766','Star Wars: The Force Awakens':'tt2488496','Interview with the Vampire':'tt0110148','Austin Powers':'tt0118655','X2':'tt0290334','Master and Commander':'tt0311113','The Cabin in the Woods':'tt1259521','Birdman':'tt2562232','It Follows':'tt3235888','Rogue One':'tt3748528','The Gentlemen':'tt8367814','Sound of Metal':'tt5363618','Shang-Chi':'tt9376612','Furiosa':'tt12037194','Mission: Impossible – Dead Reckoning':'tt9603212','Anchorman 2':'tt1229340','Knives Out: Wake Up Dead Man':'tt14364480','F9':'tt5433138','Legally Blonde 2':'tt0333780','Miss Congeniality 2':'tt0385307','Sister Act 2':'tt0108147','Madagascar 3':'tt1277953'};
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['‘’`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const found=new Map(Object.entries(IDS)),asking=new Map();
+// Resolves to an IMDb ID, or null when there is no single exact match or the lookup fails.
+function lookup(f){const t=f[0];if(found.has(t))return Promise.resolve(found.get(t));
+ if(!asking.has(t)){const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);
+  asking.set(t,fetch('https://v3-cinemeta.strem.io/catalog/movie/top/search='+encodeURIComponent(t)+'.json',{signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+   const m=(j.metas||[]).filter(x=>/^tt\d+$/.test(x.id)&&norm(x.name||'')==norm(t)&&parseInt(x.releaseInfo)==f[1]),id=m.length==1?m[0].id:null;found.set(t,id);return id}).catch(()=>null).finally(()=>{clearTimeout(timer);asking.delete(t)}))}
+ return asking.get(t)}
+const stremio=f=>{const id=found.get(f[0]);return id?`stremio:///detail/movie/${id}/${id}`:'stremio:///search?search='+encodeURIComponent(f[0])};
+// A link that opens the film in Stremio. eager: look the film up now; otherwise only when it is pointed at, focused or clicked.
+function link(f,text,cls,eager){const a=document.createElement('a');a.className=cls;a.textContent=text;a.href=stremio(f);
+ const ready=()=>lookup(f).then(()=>{a.href=stremio(f)});
+ if(eager)ready();else a.onpointerenter=a.onfocus=ready;
+ a.onclick=e=>{if(found.has(f[0])){a.href=stremio(f);return}
+  // Still looking it up: wait at most 3 seconds, because browsers only let a click open an app for about 5.
+  e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;a.setAttribute('aria-busy','true');
+  Promise.race([lookup(f),new Promise(r=>setTimeout(r,3000))]).then(()=>{delete a.dataset.busy;a.removeAttribute('aria-busy');location.href=stremio(f)})};
+ return a}
+function save(f,v){if(v.r)setWatching(f,false);saved[f[0]]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
+function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document.createElement('span'),fill=document.createElement('span'),hit=document.createElement('div');w.className='stars';base.textContent=fill.textContent='★★★★★';fill.className='fill';fill.style.width=r*20+'%';hit.className='hit';
+ for(let i=1;i<=10;i++){const n=i/2,b=document.createElement('button');b.setAttribute('aria-label',`Rate ${f[0]} ${n} out of 5`);b.title=n+' / 5';b.onclick=e=>{if(!e.detail)save(f,{w:true,r:n,d:rec(f).d||Date.now()})};hit.append(b)}
+ const val=e=>{const x=hit.getBoundingClientRect(),q=(e.clientX-x.left)/x.width;return q<.04?0:Math.min(10,Math.ceil(q*10))/2};let drag=false;
+ hit.onpointerdown=e=>{if(e.button)return;drag=true;hit.setPointerCapture(e.pointerId);fill.style.width=val(e)*20+'%'};
+ hit.onpointermove=e=>{if(drag)fill.style.width=val(e)*20+'%'};
+ hit.onpointerup=e=>{if(!drag)return;drag=false;const n=val(e);save(f,n?{w:true,r:n,d:rec(f).d||Date.now()}:{w:false,r:0,d:0})};
+ hit.onpointercancel=()=>{drag=false;fill.style.width=r*20+'%'};
+ w.append(base,fill,hit);return w}
+const $=id=>document.getElementById(id);
+function btn(text,on,fn){const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
+function plain(text,fn){const b=btn(text,false,fn);b.removeAttribute('aria-pressed');return b}
+function startBtn(f){const on=isWatching(f),b=plain(on?'In Watching':'Start watching',()=>{setWatching(f,true);draw()});b.classList.add('start');b.disabled=on;return b}
+function card(f,inWatching){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(link(f,f[0],'title',inWatching));p.textContent=f[1]+', '+[...f[2]].map(i=>G[i]).join(', ');r.className='row';
+ const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
+ r.append(link(f,'Open on Stremio','open',inWatching),btn('Watched',w,()=>save(f,{w:!w,r:0,d:w?0:Date.now()})));
+ if(inWatching){const b=plain('Remove',()=>{setWatching(f,false);draw()});b.setAttribute('aria-label',`Remove ${f[0]} from Watching`);r.append(b)}
+ const sum=document.createElement('p');sum.className='about';sum.textContent=D[F.indexOf(f)]+'.';
+ a.append(h,p,sum,stars(f),note,r);return a}
+function shown(){return F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&(status=='all'||state(f)==status))}
+let limit=24,lastKey='';
+function draw(){
+ const seen=F.filter(f=>state(f)!='new').length;
+ $('sum').textContent=`${F.length} films on the shelf, ${seen} watched. You like action, comedy and sci-fi from 1990 onwards.`;
+ $('bars').replaceChildren(...G.map((g,i)=>{const n=F.filter(f=>f[2].includes(i)).length,d=document.createElement('div');d.className='bar';d.append(btn(g,picks.has(i),()=>{picks.has(i)?picks.delete(i):picks.add(i);draw()}),document.createElement('i'),String(n));d.children[1].style.width=n/F.length*100+'%';return d}));
+ $('status').replaceChildren(...[['all','All'],...Object.entries(S)].map(([k,v])=>btn(v,status==k,()=>{status=k;draw()})));
+ const by={az:(a,b)=>a[0].localeCompare(b[0]),new:(a,b)=>b[1]-a[1],old:(a,b)=>a[1]-b[1],date:(a,b)=>(rec(b).d||0)-(rec(a).d||0),rate:(a,b)=>rec(b).r-rec(a).r}[$('sort').value];
+ const list=shown();if(by)list.sort(by);
+ const key=[status,...picks,$('sort').value,$('search').value].join();if(key!=lastKey){limit=24;lastKey=key}
+ $('more').hidden=list.length<=limit;$('more').textContent=`Load more (${list.length-limit} left)`;
+ document.querySelectorAll('#picked li').forEach(li=>{const f=F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.start').replaceWith(startBtn(f))});
+ const now=watching.map(x=>F.find(f=>f[0]==x.t)).filter(Boolean);
+ $('watching').replaceChildren(...now.map(f=>card(f,true)));
+ if(!now.length)$('watching').textContent='Nothing in progress. Pick a film, then tap “Start watching”. It stays here until you rate it.';
+ $('list').replaceChildren(...list.slice(0,limit).map(f=>card(f,false)));
+ if(!shown().length)$('list').textContent='Nothing here yet. Try another filter.';
+}
+let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
+$('pick').onclick=()=>{const c=F.filter(f=>!isWatching(f)&&($('inc').checked||state(f)=='new')&&inGenre(f));const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
+ const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([` (${f[1]})`,[...f[2]].map(i=>G[i]).join(', '),D[F.indexOf(f)]+'.',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.firstChild.prepend(link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(startBtn(f),link(f,'Open on Stremio','open',true));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
+let undo=null,armed=false;
+function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}}
+$('clear').onclick=()=>{const b=$('clear');
+ if(undo!==null){saved=undo;undo=null;store();draw()}
+ else if(!armed){armed=true}
+ else{armed=false;undo={...saved};F.filter(f=>rec(f).w).forEach(f=>saved[f[0]]={w:false,r:rec(f).r,d:0});store();draw()}
+ label()};
+function label(){$('clear').textContent=undo!==null?'Undo clear':armed?'Tap again to clear all':'Clear all watched'}
+document.addEventListener('click',e=>{if(e.target.id!='clear'){armed=false;undo=null;label()}},true);
+$('search').oninput=draw;
+$('sort').onchange=draw;
+$('more').onclick=()=>{limit+=24;draw()};
+draw();
+</script>
+</body>
+</html>

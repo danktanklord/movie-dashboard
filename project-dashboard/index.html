@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie project dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Same colours, font and card style as movie-dashboard-1.html */
+:root{color-scheme:light;--bg:#e9eef5;--card:#fff;--ink:#14213d;--mute:#52607a;--hi:#1f4fd1;--tag:#ffd23f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1830;--card:#1a2746;--ink:#edf1fa;--mute:#a7b3cc;--hi:#7ea2ff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:920px;margin:auto;padding:0 16px}
+header{padding-top:20px}
+h1{font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1.15;margin:0 0 4px}
+h2{font-size:18px;margin:24px 0 8px}
+h3{font-size:17px;margin:0}
+p{margin:0;color:var(--mute)}
+#live{color:var(--mute)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin:18px 0 8px}
+.now h2{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 2px}
+#doing{color:var(--ink)}
+.pct{font-size:44px;font-weight:800;line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
+#meter{height:12px;background:var(--card);border-radius:2px;overflow:hidden}
+#fill{display:block;height:100%;width:0;background:var(--hi);transition:width .5s}
+#steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#steps li{background:var(--card);border-left:10px solid var(--mute);border-radius:4px;padding:8px 12px;line-height:1.3}
+#steps b{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px}
+#steps .done{border-color:var(--hi)}
+#steps .now2{border-color:var(--tag);background:var(--tag);color:#14213d}
+#steps .now2 b{color:#14213d}
+main.wrap{padding-bottom:40px}
+.ask,.row{background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px;margin-bottom:10px}
+.ask{border:2px solid var(--hi);border-left-width:10px}
+.ask p{margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;margin-top:12px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--bg);border-radius:6px;padding:6px 12px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--hi)}
+button b,button small{display:block}
+button b{font-weight:800}
+button small{font-size:14px;color:var(--mute);margin-top:2px}
+button[aria-pressed=true],button.send{background:var(--tag);color:#14213d;border-color:var(--tag)}
+button[aria-pressed=true] small{color:#14213d}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--hi)}
+.own{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+input{flex:1 1 200px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px}
+input::placeholder{color:var(--mute);opacity:1}
+.sent,.err{color:var(--hi)!important}
+.row p{color:var(--ink);margin-top:4px}
+.row p.mute,.mute{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 16px}
+#tests{background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:4px 12px;margin-top:8px}
+summary{cursor:pointer}
+summary h2{display:inline-block;margin:24px 0 8px}
+summary .sent{display:block}
+details.row p,details.row .btns{margin-top:8px}
+table{border-collapse:collapse;width:100%}
+th,td{border-top:2px solid var(--bg);padding:8px 8px 8px 0;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;border:0}
+td:not(:first-child),th:not(:first-child){width:88px}
+.fail{color:var(--hi);font-weight:800}
+@media(max-width:480px){td:not(:first-child),th:not(:first-child){width:68px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>Movie project dashboard</h1><p id="live" role="status">Connecting…</p>
+ <div class="now"><div><h2 id="task">Loading…</h2><p id="note"></p><p id="doing"></p></div><div class="pct" id="pct" role="progressbar" aria-label="Progress of the current task" aria-valuemin="0" aria-valuemax="100"></div></div>
+ <div id="meter"><i id="fill"></i></div>
+ <ol id="steps"></ol>
+</div></header>
+<main class="wrap">
+ <section><h2>Questions for you</h2><div id="questions"></div></section>
+ <section><h2>Needs your testing</h2><div id="checks"></div></section>
+ <div class="two"><section><h2>Change log</h2><div id="log"></div></section><section><h2>Decision history</h2><div id="decisions"></div></section></div>
+ <section><h2>Test results</h2><p class="mute" id="testinfo"></p><div id="tests"></div></section>
+ <section id="answered" hidden><details id="answeredbox"><summary><h2>Checks you’ve answered (<span id="answeredn"></span>)</h2></summary><div id="answeredlist"></div></details></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const when=s=>{if(!s)return'';const only=/^\d{4}-\d\d-\d\d$/.test(s),d=only?new Date(...s.split('-').map((n,i)=>i==1?n-1:+n)):new Date(s);return only?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
+const ago=s=>{const n=Math.max(0,Math.round((Date.now()-new Date(s))/1000));return n<60?n+' s ago':n<3600?Math.floor(n/60)+' min ago':'on '+when(s)};
+let data=null,online=false;const last={},picked={},editing=new Set();
+// Redraw a part only when its data changed, so typing and focus are never interrupted.
+const part=(name,value,draw)=>{const k=JSON.stringify(value);if(last[name]===k)return;last[name]=k;
+ const typed=[...document.querySelectorAll('input')].map(i=>[i.id,i.value]),focus=document.activeElement.id;draw();
+ for(const[i,v]of typed)if($(i)&&v)$(i).value=v;if(focus&&$(focus)&&document.activeElement!==$(focus))$(focus).focus()};
+const answerTo=id=>data.answers.filter(a=>a.id==id).pop();
+async function send(id,value,note,box){box.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{const r=await fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json','X-Dash':'1'},body:JSON.stringify({id,value,note})});if(!r.ok)throw r.status;editing.delete(id);await load()}
+ catch(e){box.querySelectorAll('button').forEach(b=>b.disabled=false);let m=box.querySelector('.err');if(!m){m=el('p','','err');m.setAttribute('role','alert');box.append(m)}m.textContent='That didn’t save. Claude’s app may be closed. Try again.'}}
+function question(q){const box=el('div',null,'ask'),a=answerTo(q.id);box.append(el('h3',q.text));if(q.why)box.append(el('p',q.why));
+ if(a&&!editing.has(q.id)){const p=el('p','You answered: '+[...a.value,a.note].filter(Boolean).join(', ')+'. Claude will pick this up.','sent');p.setAttribute('role','status');const b=el('button','Change answer');b.onclick=()=>{editing.add(q.id);drawQ()};const r=el('div',null,'btns');r.append(b);box.append(p,r);return box}
+ if(!picked[q.id])picked[q.id]=new Set();const chosen=picked[q.id],opts=el('div',null,'opts');
+ for(const o of q.options){const b=el('button');b.append(el('b',o.label));if(o.desc)b.append(el('small',o.desc));
+  if(q.multi){b.setAttribute('aria-pressed',chosen.has(o.label));b.onclick=()=>{chosen.has(o.label)?chosen.delete(o.label):chosen.add(o.label);b.setAttribute('aria-pressed',chosen.has(o.label))}}else b.onclick=()=>send(q.id,[o.label],'',box);opts.append(b)}
+ const own=el('form',null,'own'),i=el('input'),s=el('button',q.multi?'Send choices':'Send my own answer','send');i.id='own-'+q.id;i.maxLength=1000;i.placeholder=q.multi?'Anything to add (optional)':'Or type your own answer';i.setAttribute('aria-label',i.placeholder);
+ own.onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(q.multi||t)send(q.id,[...chosen],t||(chosen.size?'':'None of these'),box);else i.focus()};own.append(i,s);box.append(opts,own);return box}
+const drawQ=()=>{const qs=data.state.questions||[];$('questions').replaceChildren(...(qs.length?qs.map(question):[el('p','No questions right now. New ones appear here with buttons.','mute')]))};
+// Unanswered checks sit in "Needs your testing". Answered ones move to the collapsible list near the bottom and stay there while being changed.
+const unfolded=new Set();
+function checkForm(c,box){const i=el('input'),r=el('div',null,'btns');i.id='check-'+c.id;i.maxLength=1000;i.placeholder='What happened? (optional)';i.setAttribute('aria-label','What happened with: '+c.text);
+ for(const v of['Works','Doesn’t work']){const b=el('button',v);b.onclick=()=>send(c.id,[v],i.value.trim(),box);r.append(b)}r.append(i);box.append(r)}
+function check(c){const box=el('div',null,'row');box.append(el('strong',c.text));if(c.how)box.append(el('p',c.how,'mute'));checkForm(c,box);return box}
+function answered(c){const a=answerTo(c.id),box=el('details',null,'row'),s=el('summary');box.open=unfolded.has(c.id);box.ontoggle=()=>box.open?unfolded.add(c.id):unfolded.delete(c.id);
+ s.append(el('strong',c.text),el('span',[...a.value].join(', ')||'Answered','sent'));box.append(s);if(c.how)box.append(el('p',c.how,'mute'));box.append(el('p','You said: '+[...a.value,a.note].filter(Boolean).join('. ')+' ('+when(a.at)+')'));
+ if(editing.has(c.id))checkForm(c,box);else{const r=el('div',null,'btns'),b=el('button','Change');b.onclick=()=>{editing.add(c.id);drawC();$('check-'+c.id).focus()};r.append(b);box.append(r)}return box}
+const drawC=()=>{const cs=data.state.checks||[],done=cs.filter(c=>answerTo(c.id)),todo=cs.filter(c=>!answerTo(c.id));$('checks').replaceChildren(...(todo.length?todo.map(check):[el('p','Nothing for you to test right now.','mute')]));
+ $('answered').hidden=!done.length;$('answeredn').textContent=done.length;$('answeredlist').replaceChildren(...done.map(answered))};
+const entry=(at,head,text)=>{const d=el('div',null,'row');d.append(el('div',head?when(at)+', '+head:when(at),'mute'),...[].concat(text));return d};
+function render(){const s=data.state;if(!s||!s.task){$('task').textContent='Nothing started yet';return}
+ const st=s.task.steps,done=st.filter(x=>x.s=='done').length,cur=st.find(x=>x.s=='now'),open=(s.questions||[]).filter(q=>!answerTo(q.id)).length;
+ let p=Math.round((done+(cur?s.task.part||0:0))/st.length*100);if(p>=100&&done<st.length)p=99;
+ $('task').textContent=s.task.title;$('pct').textContent=p+'%';$('pct').setAttribute('aria-valuenow',p);$('fill').style.width=p+'%';
+ $('note').textContent=s.status=='done'?'Finished '+when(s.task.finished)+'. Nothing is running.'+(s.task.note?' '+s.task.note:''):s.status=='waiting'?'Paused until you answer below.':(s.task.note||(cur?cur.t:''));
+ part('steps',s.task,()=>$('steps').replaceChildren(...st.map(x=>{const l=el('li',null,x.s=='done'?'done':x.s=='now'?'now2':'');l.append(el('b',x.s=='done'?'Done':x.s=='now'?(s.status=='waiting'?'Paused':'Now'):'To do'),el('span',x.t));return l})));
+ document.title=(open?'('+open+') ':'')+(s.status=='working'?p+'% ':'')+'Movie project dashboard';
+ const relevant=list=>[list,(list||[]).map(q=>answerTo(q.id))];
+ part('q',relevant(s.questions),drawQ);part('c',relevant(s.checks),drawC);
+ part('log',s.log,()=>$('log').replaceChildren(...(s.log.length?s.log.map(x=>entry(x.at,x.area,el('p',x.text))):[el('p','No changes yet.','mute')])));
+ part('dec',s.decisions,()=>$('decisions').replaceChildren(...(s.decisions.length?s.decisions.map(x=>entry(x.at,'',[el('p',x.q),el('strong',x.a)])):[el('p','No decisions yet.','mute')])));
+ part('tests',s.tests,()=>{const t=s.tests;if(!t){$('tests').textContent='No tests yet.';return}const all=t.rows.flatMap(r=>r.slice(1)),n=v=>all.filter(x=>x==v).length;$('testinfo').textContent=`Last round ${when(t.at)}: ${n('Pass')} passed, ${n('Fail')} failed, ${n('Not tested')} not tested. ${t.info||''}`;
+  const tb=el('table'),h=el('tr');['Check',...t.cols].forEach(c=>h.append(el('th',c)));tb.append(h);t.rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>tr.append(el('td',c,i&&c!='Pass'?(c=='Fail'?'fail':'mute'):'')));tb.append(tr)});$('tests').replaceChildren(tb)});
+ clock()}
+function clock(){const s=data&&data.state;if(!online){$('live').textContent=data?'Not live: connection lost. Showing the last known progress.':'Can’t connect. Claude’s app may be closed.';return}if(!s)return;
+ const v=data.activity;$('doing').textContent=v?(v.running?'Doing now: ':'Last action: ')+v.text+', '+ago(v.at):'';
+ const quiet=s.status=='working'&&Date.now()-new Date(s.updated)>180000;$('live').textContent='Live. Last update '+ago(s.updated)+(quiet?'. Claude may be on a long step or may have stopped.':'')}
+async function load(){try{const r=await fetch('/api/data',{cache:'no-store',signal:AbortSignal.timeout(4000)});if(!r.ok)throw r.status;data=await r.json();online=true;render()}catch(e){online=false;clock()}}
+(async function loop(){await load();setTimeout(loop,1000)})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+{
+    "log":  [
+                {
+                    "at":  "2026-12-31T14:11:29+10:00",
+                    "area":  "GitHub folder",
+                    "text":  "Made a separate GitHub-ready folder with a clean copy: neutral title and no films marked watched. The checks passed on it in Firefox and Chrome."
+                },
+                {
+                    "at":  "2026-12-31T14:11:29+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Answered checks now move out of Needs your testing into a collapsible list near the bottom."
+                },
+                {
+                    "at":  "2026-12-31T14:02:12+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Added a live \"Doing now\" line that follows each command and edit, using a hook in this session\u0027s Claude settings."
+                },
+                {
+                    "at":  "2026-12-31T13:57:02+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Restyled this page to match the movie dashboard: same colours, font, cards and buttons, in light and dark."
+                },
+                {
+                    "at":  "2026-12-31T13:52:05+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Suggestions now skip films already in Watching, even with “Include watched” ticked."
+                },
+                {
+                    "at":  "2026-12-31T13:50:24+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Built the project dashboard: live progress, clickable questions, your testing checklist, change log, decision history and test results."
+                },
+                {
+                    "at":  "2026-12-31T13:36:46+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Fixed “Talk to Me” (2023), which would have opened a different film with the same name in Stremio."
+                },
+                {
+                    "at":  "2026-12-31",
+                    "area":  "Movie dashboard",
+                    "text":  "Added clickable titles and an “Open on Stremio” button to suggested picks, Watching and the main film list."
+                },
+                {
+                    "at":  "2026-12-31",
+                    "area":  "Movie dashboard",
+                    "text":  "Stored checked Stremio IDs for the 38 films without a single exact match."
+                },
+                {
+                    "at":  "2026-12-31",
+                    "area":  "Movie dashboard",
+                    "text":  "Added the Watching section, with “Start watching” on suggested picks and a “Remove” button. Rating a film takes it out."
+                }
+            ],
+    "decisions":  [
+                      {
+                          "at":  "2026-12-31T14:08:06+10:00",
+                          "q":  "What should I put in a GitHub-ready folder for your friends?",
+                          "a":  "Clean movie dashboard plus this project page, keeping the answers and history"
+                      },
+                      {
+                          "at":  "2026-12-31T13:58:00+10:00",
+                          "q":  "How closely should this page follow my work?",
+                          "a":  "Show every command"
+                      },
+                      {
+                          "at":  "2026-12-31T13:51:16+10:00",
+                          "q":  "Should “Pick something for me” skip films that are already in Watching?",
+                          "a":  "Skip them"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "Which extras should the project dashboard have?",
+                          "a":  "Change log, Test results, Needs your testing, Decision history"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "Where should the project dashboard’s files be kept?",
+                          "a":  "Folder in Downloads"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "Where should the project dashboard run?",
+                          "a":  "On this PC"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "How should the 38 films without an exact match open in Stremio?",
+                          "a":  "Checked ID list"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "Where should the clickable title and “Open on Stremio” button appear?",
+                          "a":  "Everywhere"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "Where should the “Start watching” button appear?",
+                          "a":  "Suggested picks only"
+                      },
+                      {
+                          "at":  "2026-12-31",
+                          "q":  "Which file should get the new build?",
+                          "a":  "movie-dashboard-1.html"
+                      }
+                  ],
+    "checks":  [
+                   {
+                       "id":  "stremio-firefox",
+                       "text":  "Stremio opens from Firefox",
+                       "how":  "Open movie-dashboard-1.html in Firefox, click “Open on Stremio” on any film and allow the link. Stremio should show that film’s stream list."
+                   },
+                   {
+                       "id":  "stremio-chrome",
+                       "text":  "Stremio opens from Chrome",
+                       "how":  "The same check in Chrome. Skip it if you only use Firefox."
+                   },
+                   {
+                       "id":  "stream-order",
+                       "text":  "English, high-quality streams come first",
+                       "how":  "After changing the Torrentio and Peerflix settings I suggested, open a film in Stremio and look at the top streams."
+                   }
+               ],
+    "tests":  {
+                  "at":  "2026-12-31T13:52:05+10:00",
+                  "info":  "The checks on finding all 671 films and sending the right link are from the earlier round; this change didn\u0027t touch them. You confirmed the real Stremio launch from Firefox and Chrome yourself. You also confirmed that English, high-quality streams come first in Stremio.",
+                  "cols":  [
+                               "Firefox",
+                               "Chrome"
+                           ],
+                  "rows":  [
+                               [
+                                   "Existing ratings load and stay unchanged",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "“Start watching” is on picks only and adds the film",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Suggestions skip films already in Watching",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Opening Stremio doesn’t add a film to Watching",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "“Watched” without a rating keeps the film in Watching",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Rating a film takes it out of Watching",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "“Remove” takes out only that film",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Watching survives a page reload",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "“Clear all watched” and Undo keep ratings and Watching",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "Search and sort still work",
+                                   "Pass",
+                                   "Pass"
+                               ],
+                               [
+                                   "All 671 films find a Stremio movie page",
+                                   "Pass",
+                                   "Not tested"
+                               ],
+                               [
+                                   "A click sends the right link, even with a slow or failed lookup",
+                                   "Pass",
+                                   "Not tested"
+                               ],
+                               [
+                                   "The real Stremio app opens on the film",
+                                   "Pass",
+                                   "Pass"
+                               ]
+                           ]
+              },
+    "questions":  [
+
+                  ],
+    "task":  {
+                 "title":  "Building a GitHub-ready folder",
+                 "started":  "2026-12-31T14:08:06+10:00",
+                 "finished":  "2026-12-31T14:11:29+10:00",
+                 "part":  0,
+                 "note":  "The GitHub folder is ready for you to upload.",
+                 "steps":  [
+                               {
+                                   "t":  "Check what would become public",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Build the folder",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test both pages from it",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Confirm the originals are unchanged",
+                                   "s":  "done"
+                               }
+                           ]
+             },
+    "status":  "done",
+    "updated":  "2026-12-31T14:11:29+10:00"
+}

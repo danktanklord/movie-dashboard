@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "PreToolUse": [{"matcher":"*","hooks":[{"type":"command","command":"powershell.exe","args":["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File","${CLAUDE_PROJECT_DIR}/project-dashboard/activity.ps1"],"async":true,"timeout":10}]}],
+    "PostToolUse": [{"matcher":"*","hooks":[{"type":"command","command":"powershell.exe","args":["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File","${CLAUDE_PROJECT_DIR}/project-dashboard/activity.ps1"],"async":true,"timeout":10}]}],
+    "PostToolUseFailure": [{"matcher":"*","hooks":[{"type":"command","command":"powershell.exe","args":["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File","${CLAUDE_PROJECT_DIR}/project-dashboard/activity.ps1"],"async":true,"timeout":10}]}]
+  }
+}
