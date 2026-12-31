@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T19:12:50+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Friends can double-click \"Update Movie Dashboard\" to get the latest version without a Github account, and their page says when there is a new one"
+                },
+                {
                     "at":  "2026-12-31T19:04:15+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Suggestions have a \"Do not show this again\" button, and Sort by has \"Ignored\" to see and bring back ignored movies and shows"
@@ -217,6 +222,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2026-12-31T19:09:58+10:00",
+                          "q":  "How should your friends get updates?",
+                          "a":  "Updater + notice on page"
+                      },
                       {
                           "at":  "2026-12-31T18:49:06+10:00",
                           "q":  "Which pair of colours should the Movies and TV sides use?",
@@ -493,30 +503,30 @@
 
                   ],
     "task":  {
-                 "title":  "Ignore button for suggestions, for movies and TV",
-                 "started":  "2026-12-31T19:01:36+10:00",
-                 "finished":  "2026-12-31T19:04:15+10:00",
+                 "title":  "Updater and \"new version\" notice for your friends",
+                 "started":  "2026-12-31T19:09:58+10:00",
+                 "finished":  "2026-12-31T19:12:50+10:00",
                  "part":  0,
-                 "note":  "Saved. Refresh the movie dashboard to use it",
+                 "note":  "Ready. Click Upload to Github to send it to your friends",
                  "steps":  [
                                {
-                                   "t":  "Look at the current code",
+                                   "t":  "Build the updater",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Build on a copy",
+                                   "t":  "Add the notice on copies",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test and look at the page",
+                                   "t":  "Test everything",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Save to the real file",
+                                   "t":  "Save to the page and Github folder",
                                    "s":  "done"
                                }
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T19:04:15+10:00"
+    "updated":  "2026-12-31T19:12:50+10:00"
 }

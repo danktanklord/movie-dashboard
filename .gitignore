@@ -4,3 +4,5 @@ project-dashboard/activity.json
 .claude/settings.local.json
 # Your own Github link settings
 project-dashboard/github-local.json
+# Old versions kept by the updater
+.backups/

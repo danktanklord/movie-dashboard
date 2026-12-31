@@ -14,6 +14,19 @@ The "Open on Stremio" links need [Stremio](https://www.stremio.com/) installed. 
 
 It has been tested on Windows in Firefox and Chrome.
 
+## Get updates (Windows)
+
+Double-click `Update Movie Dashboard.cmd` in this folder, then refresh the page. You don't need a Github account.
+
+- It downloads the newest public version from Github and replaces the old files here. It sends nothing about you or your ratings.
+- Your ratings, favourites and lists stay, because they are saved in your browser. Keep `movie-dashboard.html` where it is, with the same name.
+- Files it replaces are copied to the `.backups` folder first, and the three newest backups are kept. It never deletes your other files.
+- If you changed `movie-dashboard.html` yourself, an update replaces your changes. Your version will be in `.backups`.
+
+The first time, Windows may warn you because the file came from the internet. You can open it in Notepad to see what it does. If you trust it, choose **More info**, then **Run anyway**.
+
+The page checks Github for a new version when you open it, and shows a notice if there is one. It can take a few minutes to appear after an update is uploaded. On a Mac or phone, download the ZIP again instead.
+
 ## Make your own version
 
 Choose **Fork** on GitHub to get your own copy, then edit `movie-dashboard.html`. All the code is in that one file.
