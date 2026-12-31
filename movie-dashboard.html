@@ -97,6 +97,9 @@ a:focus-visible{outline:3px solid var(--hi)}
 #clearshort{display:block;margin:4px 0 0 auto;padding:2px 6px;background:none;color:var(--mute);font-size:12px}
 #clearshort:hover{color:var(--hi)}
 #clearshort[hidden]{display:none}
+#sides{display:inline-flex;gap:3px;margin:6px 0 10px;padding:3px;background:var(--card);border-radius:8px}
+#sides button{border-radius:6px;padding:5px 14px;font-weight:600}
+#sides button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .head button{flex:none;margin-top:6px}
 #setup{width:min(600px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px 18px;color:var(--ink);background:var(--bg);border:2px solid var(--hi);border-radius:6px}
@@ -124,12 +127,13 @@ a:focus-visible{outline:3px solid var(--hi)}
 <body>
 <main>
 <div class="head"><h1>My movie shelf</h1><button id="setupbtn" aria-haspopup="dialog">Setup</button></div>
+<div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div>
 <p id="sum"></p>
 <div class="row" id="pickrow"><button id="pick">Pick something for me</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><button id="clear" style="margin-left:auto">Clear all watched</button></div>
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
-<h2>Genres (tap to filter films and picks)</h2>
+<h2 id="genrename">Genres (tap to filter films and picks)</h2>
 <div id="bars"></div>
 <h2 id="listname">Films</h2>
 <div class="row" style="align-items:center;gap:12px"><div id="filter"><button id="filterbtn" aria-expanded="false" aria-controls="filterbox">All</button><div id="filterbox" hidden><fieldset><legend>Show</legend><div class="choices" id="shows"></div></fieldset><div role="group" aria-labelledby="langname"><div id="langhead"><strong id="langname">Languages</strong><button id="nolang" hidden>Clear filter</button></div><div class="choices" id="langs"></div></div></div></div>
@@ -884,16 +888,18 @@ Big Hero 6|2014|602|A boy and a care robot form a hero team`.split('\n').forEach
 let saved={};try{saved=JSON.parse(localStorage.getItem('shelf'))||{}}catch(e){}
 const picks=new Set();
 const inGenre=f=>!picks.size||[...picks].some(i=>f[2].includes(gkey(i)));
-const rec=f=>{const v=saved[f[0]];if(v&&typeof v=='object')return v;return{w:v?v!='new':!!f[3],r:0}};
+// The name a title is saved under. Films use their plain name, as they always have.
+const K=f=>S==TV?f[0]+' (TV series)':f[0];
+const rec=f=>{const v=saved[K(f)];if(v&&typeof v=='object')return v;return{w:v?v!='new':!!f[3],r:0}};
 const state=f=>rec(f).w?'seen':'new';
 // Shortlist (the small tiles): kept under its own key, still named "shelfWatching" so films saved before it was renamed aren't lost, so the "shelf" data (watched and ratings) is never touched by it.
 let watching=[];try{const v=JSON.parse(localStorage.getItem('shelfWatching'));if(Array.isArray(v))watching=v.filter(x=>x&&typeof x.t=='string')}catch(e){}
-const isWatching=f=>watching.some(x=>x.t==f[0]);
-function setWatching(f,on){watching=watching.filter(x=>x.t!=f[0]);if(on)watching.unshift({t:f[0],d:Date.now()});try{localStorage.setItem('shelfWatching',JSON.stringify(watching))}catch(e){}}
+const isWatching=f=>watching.some(x=>x.t==K(f));
+function setWatching(f,on){watching=watching.filter(x=>x.t!=K(f));if(on)watching.unshift({t:K(f),d:Date.now()});try{localStorage.setItem('shelfWatching',JSON.stringify(watching))}catch(e){}}
 // Favourites: also under their own key, separate from ratings, watched marks and the tiles.
 let favs=[];try{const v=JSON.parse(localStorage.getItem('shelfFavourites'));if(Array.isArray(v))favs=v.filter(x=>x&&typeof x.t=='string')}catch(e){}
-const isFav=f=>favs.some(x=>x.t==f[0]);
-function setFav(f,on){favs=favs.filter(x=>x.t!=f[0]);if(on)favs.unshift({t:f[0],d:Date.now()});try{localStorage.setItem('shelfFavourites',JSON.stringify(favs))}catch(e){}}
+const isFav=f=>favs.some(x=>x.t==K(f));
+function setFav(f,on){favs=favs.filter(x=>x.t!=K(f));if(on)favs.unshift({t:K(f),d:Date.now()});try{localStorage.setItem('shelfFavourites',JSON.stringify(favs))}catch(e){}}
 // Languages, checked for every film in December 2026: title|main languages (from Wikipedia)|others also listed, often only spoken briefly (from Wikidata).
 const LANG=new Map(`Mad Max: Fury Road|English
 Knives Out|English
@@ -16338,24 +16344,531 @@ d|Spider-Man: Into the Spider-Verse|Spirited Away|Paddington 2|Stardust|The Prin
 // Stremio links. Matching these titles by exact title and year in Cinemeta finds none, several or the wrong film, so their IDs were looked up there and checked by director and cast.
 const IDS={'Talk to Me':'tt10638522','Coco':'tt2380307','Transformers':'tt0418279','Spotlight':'tt1895587','Apollo 13':'tt0112384','Cloverfield':'tt1060277','Tangled':'tt0398286','Split':'tt4972582','Smile':'tt15474916','Civil War':'tt17279496','2 Fast 2 Furious':'tt0322259','Good Luck, Have Fun, Don’t Die':'tt1341338','Anchorman':'tt0357413','Se7en':'tt0114369','Star Wars: The Phantom Menace':'tt0120915','Mission: Impossible 2':'tt0120755','Harry Potter and the Philosopher’s Stone':'tt0241527','Star Wars: Revenge of the Sith':'tt0121766','Star Wars: The Force Awakens':'tt2488496','Interview with the Vampire':'tt0110148','Austin Powers':'tt0118655','X2':'tt0290334','Master and Commander':'tt0311113','The Cabin in the Woods':'tt1259521','Birdman':'tt2562232','It Follows':'tt3235888','Rogue One':'tt3748528','The Gentlemen':'tt8367814','Sound of Metal':'tt5363618','Shang-Chi':'tt9376612','Furiosa':'tt12037194','Mission: Impossible – Dead Reckoning':'tt9603212','Anchorman 2':'tt1229340','Knives Out: Wake Up Dead Man':'tt14364480','F9':'tt5433138','Legally Blonde 2':'tt0333780','Miss Congeniality 2':'tt0385307','Sister Act 2':'tt0108147','Madagascar 3':'tt1277953'};
 const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['‘’`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const found=new Map([...Object.entries(IDS),...LIBID]),asking=new Map();
+// The two sides of the page. Both use everything below; S is the side on screen. Ratings, watched marks, the shortlist and favourites are one shared list for both. A TV show is saved with " (TV series)" after its name, so it can't change a film of the same name.
+// To add TV shows, for each one: TV.F.push([title,year,genres]); TV.D.push(''); TV.LIBID.set(title,'tt...'); TV.LANG.set(title,{main:[languages],also:[]}).
+const MOVIE={id:'movie',recentKey:'shelfRecent',type:'movie',one:'film',many:'films',list:'Films',go:'Watch Movies',F,D,LANG,LIBID,found:new Map([...Object.entries(IDS),...LIBID]),asking:new Map()};
+const TV={id:'tv',recentKey:'shelfTvRecent',type:'series',one:'TV show',many:'TV shows',list:'TV shows',go:'Watch TV Shows',F:[],D:[],LANG:new Map(),LIBID:new Map(),asking:new Map()};TV.found=TV.LIBID;
+// The 500 best-known TV shows first shown 1990 to 2027, gathered in December 2026, by number of Wikipedia languages (Wikidata, Wikipedia, Cinemeta).
+// title|year|genres|languages|IMDb number
+`SpongeBob SquarePants|1999|0126d|English|0206512
+Go, Dog. Go!|2021|016d|English|10687202
+Game of Thrones|2011|024|English|0944947
+South Park|1997|16|English|0121955
+Liv and Maddie|2013|14d|English|2794380
+The Big Bang Theory|2007|17|English|0898266
+Squid Game|2021|034b|Korean|10919420
+Friends|1994|17|English|0108778
+As Aventuras de Gui & Estopa|2009|016d|Portuguese|11762462
+Teletubbies|1997|2cd|English|0142055
+Breaking Bad|2008|014ab|English|0903747
+Family Guy|1999|16|English|0182576
+House|2004|4|English|0412142
+Lost|2004|024|English|0411008
+The X-Files|1993|0245b|English|0106179
+How I Met Your Mother|2005|147|English|0460649
+Prison Break|2005|04b|English|0455275
+The Walking Dead|2010|0245|English|1520211
+The Office (2005)|2005|1|English|0386676
+Mr. Bean|1990|1d|English|0096657
+Xena: Warrior Princess|1995|024|English|0112230
+Futurama|1999|0126|English|0149460
+Stranger Things|2016|245|English|4574334
+Avatar: The Last Airbender|2005|01246d|English|0417299
+Rick and Morty|2013|0126|English|2861424
+Grey’s Anatomy|2005|47|English|0413573
+Money Heist|2017|0147b|Spanish|6468322
+Supernatural|2005|0245|English|0460681
+Sherlock|2010|34b|English|1475582
+Desperate Housewives|2004|134|English|0410975
+Adventure Time|2010|0126|English|1305826
+Peppa Pig|2004|016d|English|0426769
+The Sopranos|1999|4b|English|0141842
+Neon Genesis Evangelion|1995|0246|Japanese|0112159
+The Vampire Diaries|2009|245|English|1405406
+The Penguins of Madagascar|2008|016d|English|0892700
+24|2001|04b|English|0285331
+Hannah Montana|2006|1cd|English|0493093
+Heroes|2006|024b|English|0813715
+Glee|2009|14c|English|1327801
+Gravity Falls|2012|0126d|English|1865718
+Dexter|2006|034b|English|0773262
+Masha and the Bear|2009|06d|Russian|1884856
+Sex and the City|1998|147|English|0159206
+Victorious|2010|1cd|English|1604099
+Phineas and Ferb|2007|0126cd|English|0852863
+Black Mirror|2011|01234b|English|2085059
+Two and a Half Men|2003|17|English|0369179
+Steven Universe|2013|01246cd|English|3061046
+Modern Family|2009|147|English|1442437
+American Horror Story|2011|245|English|1844624
+Peaky Blinders|2013|4b|English|2442560
+Criminal Minds|2005|034b|English|0452046
+The Last of Us|2023|024|English|3581920
+Bluey|2018|016d|English|7678620
+ICarly|2007|17d|English|0972534
+Smallville|2001|024|English|0279600
+My Little Pony: Friendship Is Magic|2010|0126d|English|1751105
+The Adventures of Jimmy Neutron, Boy Genius|2002|0126|English|0320808
+Stargate SG-1|1997|024|English|0118480
+Charmed|1998|1234|English|0158552
+Wednesday|2022|0125b|English|13443470
+Twin Peaks|1990|0345b|English|0098936
+The Fairly OddParents|2001|0126d|English|0235918
+Dora the Explorer|2000|06d|English|0235917
+Buffy the Vampire Slayer|1997|0245|English|0118276
+House of the Dragon|2022|024|English|11198330
+CSI: Crime Scene Investigation|2000|034b|English|0247082
+Chernobyl|2019|04|English|7366338
+Regular Show|2010|01246d|English|1710308
+Ben 10|2005|026d|English|0760437
+The Mentalist|2008|034b|English|1196946
+True Beauty|2020|147|Korean|13274038
+Winx Club|2004|026d|Italian,English|0421482
+Brooklyn Nine-Nine|2013|1b|English|2467372
+Crash Landing on You|2019|0147|Korean|10850932
+NCIS|2003|04b|English|0364845
+Better Call Saul|2015|4b|English|3032476
+Gossip Girl|2007|47|English|0397442
+The Powerpuff Girls|1998|0126d|English|0175058
+House of Cards|2013|04|English|1856010
+Sex Education|2019|147|English|7767422
+Arrow|2012|024b|English|2193021
+ER|1994|47|English|0108757
+The Amazing World of Gumball|2011|0126d|English|1942683
+Monk|2002|134b|English|0312172
+Father of the Pride|2004|016|English|0361179
+The Crown|2016|4|English|4786824
+The Penthouse: War in Life|2020|0134bd|Korean|13067118
+Scrubs|2001|14|English|0285403
+Bob the Builder|1997|016d|English|0262151
+Suits|2011|14|English|1632701
+Westworld|2016|234a|English|0475784
+Paw Patrol|2013|016d|English|3121722
+Guardian: The Lonely and Great God|2016|1247|Korean|5994364
+Band of Brothers|2001|049|English|0185906
+Gilmore Girls|2000|14|English|0238784
+The Mandalorian|2019|02a|English|8111088
+Terra e Paixão|2023|4b|Portuguese|23950448
+Cowboy Bebop|1998|01246a|Japanese|0213338
+Muhteşem Yüzyıl|2011|4|Turkish|1848220
+The Flash|2014|024|English|3107288
+Wizards of Waverly Place|2007|012d|English|0799922
+Vikings|2013|049|English|2306299
+Servant of the People|2015|1|Russian,Ukrainian|6235122
+Castle|2009|14b|English|1219024
+Downton Abbey|2010|47|English|1606375
+Oggy and the Cockroaches|1998|016|French|0213363
+Pretty Little Liars|2010|0347|English|1578873
+Shaun the Sheep|2007|16d|English|0983983
+Descendants of the Sun|2016|0147|Korean|4925000
+The Loud House|2016|016d|English|4859164
+WandaVision|2021|01247|English|9140560
+That ’70s Show|1998|147|English|0165598
+Merlin|2008|024|English|1199099
+Kim Possible|2002|016d|English|0278866
+It’s Okay to Not Be Okay|2020|147|Korean|12451520
+Loki|2021|02|English|9140554
+Bones|2005|345b|English|0460627
+American Dad!|2005|16|English|0397306
+Riverdale|2017|347b|English|5420376
+Happy Tree Friends|1999|0156|English|0770762
+Mad Men|2007|4|English|0804503
+Fringe|2008|0234|English|1119644
+Barney & Friends|1992|cd|English|0144701
+Star Trek: Voyager|1995|024|English|0112178
+MythBusters|2003|38|English|0383126
+Mr. Robot|2015|04b|English|4158110
+Narcos|2015|4b|English,Spanish|2707408
+True Blood|2008|23457|English|0844441
+13 Reasons Why|2017|034|English|1837492
+Dexter’s Laboratory|1996|0126d|English|0115157
+Totally Spies!|2001|016d|French,English|0283226
+The 100|2014|0234|English|2661044
+We Bare Bears|2015|016d|English|4839610
+Miraculous: Tales of Ladybug & Cat Noir|2015|0126d|French|2580046
+The Queen’s Gambit|2020|4|English|10048342
+Beverly Hills, 90210|1990|47|English|0098749
+The Boys|2019|0124b|English|1190634
+Carrossel|2012|014d|Portuguese|2215338
+Once Upon a Time|2011|0247|English|1843230
+Daredevil|2015|024b|English|3322312
+One Tree Hill|2003|47|English|0368530
+Boys Over Flowers|2009|147|Korean|1370334
+American Idol|2002||English|0319931
+The Witcher|2019|024|English|5180504
+Teen Wolf|2011|02457|English|1567432
+Babylon 5|1993|024|English|0105946
+True Detective|2014|34b|English|2356777
+Nurses|2019|4|Spanish|11434706
+The Wire|2002|04b|English|0306414
+Mr. Queen|2020|1247|Korean|13400006
+CSI: NY|2004|04b|English|0395843
+Rugrats|1991|016d|English|0101188
+Vincenzo|2021|01b|Korean|13433812
+Samurai Jack|2001|01246|English|0278238
+Young Sheldon|2017|1|English|6226232
+Shameless|2011|14|English|1586680
+Orange Is the New Black|2013|14b|English|2372162
+Euphoria|2019|4|English|8772296
+Star Trek: Deep Space Nine|1993|024|English|0106145
+The O.C.|2003|147|English|0362359
+CSI: Miami|2002|04b|English|0313043
+Courage the Cowardly Dog|1999|01256d|English|0220880
+Will & Grace|1998|17|English|0157246
+The Blacklist|2013|034b|English|2741602
+WWE SmackDown|1999|04|English|0227972
+Malcolm in the Middle|2000|14d|English|0212671
+Snowdrop|2021|047b|Korean|13304700
+Dark|2017|0234b|German|5753856
+Sons of Anarchy|2008|04b|English|1124373
+Top Gear|2002|014|English|1628033
+Gotham|2014|024b|English|3749900
+The West Wing|1999|4|English|0200276
+The Legend of Korra|2012|0246|English|1695360
+Papás por conveniencia|2024|147|Spanish|32187140
+Agents of S.H.I.E.L.D.|2013|024|English|2364582
+Arcane|2021|026|English|11126994
+Star Trek: Enterprise|2001|024|English|0244365
+Frasier|1993|1|English|0106004
+Animaniacs|1993|016cd|English|0105941
+Pokémon|1997|01246d|Japanese|0168366
+The Lord of the Rings: The Rings of Power|2022|024|English|7631058
+Stargate Atlantis|2004|024|English|0374455
+The Falcon and the Winter Soldier|2021|024|English|9208876
+Star Wars: The Clone Wars|2008|0246d|English|0458290
+Johnny Bravo|1997|0167d|English|0118360
+Teenage Mutant Ninja Turtles (2003)|2003|026d|English|0318913
+WWE Raw|1993|04|English|0185103
+Beavis and Butt-Head|1993|16|English|0105950
+The Handmaid’s Tale|2017|024|English|5834204
+The Suite Life of Zack & Cody|2005|1d|English|0426371
+Californication|2007|14|English|0904208
+You|2018|047b|English|7335184
+Supergirl|2015|024|English|4016454
+Marimar|1994|47|Spanish|0130410
+Ally McBeal|1997|147|English|0118254
+LazyTown|2004|012cd|English|0396991
+Heated Rivalry|2025|47|English,Russian|35495073
+Legends of Tomorrow|2016|024|English|4532368
+Fargo|2014|014b|English|2802850
+The Heirs|2013|147|Korean|3243098
+NCIS: Los Angeles|2009|014|English|1378167
+New Girl|2011|17|English|1826940
+All of Us Are Dead|2022|0245|Korean|14169960
+Chuck|2007|014|English|0934814
+Hotel del Luna|2019|0124|Korean|10220588
+Skins|2007|4|English|0840196
+Battlestar Galactica|2003|024|English|0407362
+Lucifer|2016|1245b|English|4052886
+Jessie|2011|14d|English|1865769
+Clarence|2014|016d|English|3061050
+The Pacific|2010|049|English|0374463
+Moon Knight|2022|025|English|10234724
+Rubí|2004|04d|Spanish|0391683
+Boardwalk Empire|2010|4b|English|0979432
+Start-Up|2020|147|Korean|12867810
+Pingu|1990|16d||0100366
+The World of the Married|2020|47|Korean|12042964
+Person of Interest|2011|024b|English|1839578
+She-Hulk: Attorney at Law|2022|0124|English|10857160
+Zoboomafoo|1999|016d|English|0190211
+Ghost Whisperer|2005|24|English|0460644
+BoJack Horseman|2014|146|English|3398228
+Sonic X|2003|01246|Japanese|0367413
+Law & Order|1990|34b|English|0098844
+Skam|2015|47|Norwegian|5288312
+Rome|2005|047|English|0384766
+Succession|2018|14|English|7660850
+2 Broke Girls|2011|1|English|1845307
+Teen Titans Go!|2013|0126d|English|2771780
+Lie to Me|2009|34b|English|1235099
+Hawkeye|2021|02b|English|10160804
+Nip/Tuck|2003|4|English|0361217
+My Love from the Star|2013|1247|Korean|3469052
+Firefly|2002|024a|English|0303461
+Six Feet Under|2001|14|English|0248654
+Rocko’s Modern Life|1993|16d|English|0106115
+The Tudors|2007|47|English|0758790
+Hawaii Five-0|2010|014b|English|1600194
+Alias|2001|0234|English|0285333
+Angel|1999|0245|English|0162065
+Disenchantment|2018|01246|English|5363918
+The Cleveland Show|2009|016|English|1195935
+Everybody Loves Raymond|1996|1|English|0115167
+The Good Wife|2009|34b|English|1442462
+The Good Doctor|2017|4|English|6470478
+CatDog|1998|016d|English|0154061
+The Office (2001)|2001|14|English|0290978
+The Suite Life on Deck|2008|01|English|1181917
+Torchwood|2006|0245|English|0485301
+Super Wings|2014|06d|Korean|3600266
+Community|2009|1|English|1439629
+How to Get Away with Murder|2014|034b|English|3205802
+Shake It Up|2010|1d|English|1661326
+30 Rock|2006|1|English|0496424
+Emily in Paris|2020|147|English|8962124
+Dragon Ball Super|2015|026|Japanese|4644488
+Star Wars Rebels|2014|026|English|2930604
+The Originals|2013|245|English|2632424
+Parks and Recreation|2009|1|English|1266020
+Moon Lovers: Scarlet Heart Ryeo|2016|0247|Korean|5320412
+Homeland|2011|034b|English|1796960
+King of the Hill|1997|146|English|0118375
+Elementary|2012|034b|English|2191671
+Star Trek: Discovery|2017|024|English|5171438
+What If...?|2021|026|English|10168312
+Queer as Folk|2000|147|English|0262985
+Law & Order: Special Victims Unit|1999|034b|English|0203259
+America’s Next Top Model|2003||English|0363307
+Cosmos: A Spacetime Odyssey|2014|8d|English|2395695
+Code Lyoko|2003|026d|French|0417311
+Mi corazón es tuyo|2014|147|Spanish|3825904
+KikoRiki|2004|0146d|Russian|0853174
+The Ren & Stimpy Show|1991|016d|English|0101178
+Outlander|2014|0247|English,Scottish Gaelic,French|3006802
+Ozark|2017|04b|English|5071412
+Sam & Cat|2013|14d|English|2487090
+The Good Place|2016|124|English|4955642
+Digimon Adventure|1999|01246|Japanese|0210418
+The L Word|2004|47|English|0330251
+Ed, Edd n Eddy|1999|16d|English|0184111
+Jessica Jones|2015|024b|English|2357547
+Monsters at Work|2021|016|English|8610082
+Serial Experiments Lain|1998|2456|Japanese|0500092
+Secret Invasion|2023|0234|English|13157618
+Under the Dome|2013|0234|English|1553656
+Hannibal|2013|045b|English|2243973
+Harry Potter|2026|024|English|13918446
+It|1990|0345|English|0099864
+Keeping Up with the Kardashians|2007|d|English|1086761
+Bridgerton|2020|47|English|8740790
+Sonny with a Chance|2009|1d|English|1252374
+Iron Fist|2017|02b|English|3322310
+Dawson’s Creek|1998|47|English|0118300
+H2O: Just Add Water|2006|0124|Australian English|0491603
+Mindhunter|2017|034b|English|5290382
+Ms. Marvel|2022|0124|English|10857164
+Mr. Bean: The Animated Series|2002|16|English|0280277
+My Name Is Earl|2005|1|English|0460091
+Danny Phantom|2004|01256d|English|0366005
+Peacemaker|2022|012|English|13146488
+Puella Magi Madoka Magica|2011|023456|Japanese|1773185
+The White Lotus|2021|134|English|13406094
+Jewel in the Palace|2003|4|Korean|0409546
+Agent Carter|2015|0234b|English|3475734
+Good Luck Charlie|2010|14d|English|1415889
+Diriliş: Ertuğrul|2014|04|Turkish|4320258
+Psych|2006|134b|English|0491738
+Cow and Chicken|1997|016d|English|0118289
+Inspector Rex|1994|0134b|German,Italian|0108829
+The End of the F***ing World|2017|014b|English|6257970
+O Clone|2001|247|Portuguese|0289800
+The Umbrella Academy|2019|0124|English|1312171
+The Amazing Digital Circus|2023|01456|English|27610198
+The Ellen DeGeneres Show|2003||English|0379623
+Terminator: The Sarah Connor Chronicles|2008|024|English|0851851
+Sofia the First|2012|016|English|2136138
+Obi-Wan Kenobi|2022|02|English|8466564
+Fallout|2024|024a|English|12637874
+Spider-Man: The Animated Series|1994|026d|English|0112175
+Veep|2012|1|English|1759761
+Andor|2022|024|English|9253284
+White Collar|2009|14b|English|1358522
+Ben 10: Alien Force|2008|026d|English|1192169
+El Chavo Animado|2006|016|Spanish|0883625
+Hero Elementary|2020|026d|English|11452860
+Elite|2018|04b|Spanish|7134908
+7th Heaven|1996|14d|English|0115083
+Big Little Lies|2017|134b|English|3920596
+Helga y Flora|2020|034b|Spanish|12226556
+Without a Trace|2002|34b|English|0321021
+The IT Crowd|2006|1|English|0487831
+The Americans|2013|034b|English,Russian|2149175
+Cold Case|2003|34b|English|0368479
+This Is Us|2016|147|English|5555260
+Weeds|2005|14b|English|0439100
+Batman: The Animated Series|1992|026d|English|0103359
+Sabrina the Teenage Witch|1996|124d|English|0115341
+RuPaul’s Drag Race|2009||English|1353056
+Over the Garden Wall|2014|012346|English|3718778
+Fear the Walking Dead|2015|245|English|3743822
+Kyle XY|2006|2347|English|0756509
+Curb Your Enthusiasm|2000|1|English|0264235
+Chowder|2007|0126d|English|1140100
+Heartstopper|2022|147|English|10638036
+Hazbin Hotel|2024|12456c|English|7216636
+The Nanny|1993|17|English|0106080
+Ugly Betty|2006|147|English|0805669
+Mi camino es amarte|2022|4|Spanish|20833282
+Dragon Ball GT|1996|026|Japanese|0139774
+Entourage|2004|14|English|0387199
+Batwoman|2019|024b|English|8712204
+Daria|1997|146|English|0118298
+The Orville|2017|0124|English|5691552
+Yo soy Betty, la fea|1999|147|Spanish|0233127
+Man vs. Wild|2006|0|English|0883772
+The Fresh Prince of Bel-Air|1990|1|English|0098800
+The Emperor’s New School|2006|0126d|English|0465327
+Shōgun|2024|04|Japanese,English|2788316
+Grimm|2011|0245b|English|1830617
+3rd Rock from the Sun|1996|12d|English|0115082
+María la del Barrio|1995|47|Spanish|0163464
+Mickey Mouse Clubhouse|2006|0126d|English|0784896
+Scooby-Doo! Mystery Incorporated|2010|01256d|English|1660055
+The Book of Boba Fett|2021|024|English|13668894
+The Lion Guard|2015|016c|English|3793630
+Only Murders in the Building|2021|134b|English|11691774
+Chicago Fire|2012|04|English|2261391
+V|2009|024|English|1307824
+Altered Carbon|2018|024b|English|2261227
+Austin & Ally|2011|147cd|English|1830491
+JAG|1995|04b|English|0112022
+Joey|2004|17|English|0375355
+Sense8|2015|234|English|2431438
+Walker, Texas Ranger|1993|0b|English|0106168
+Boston Legal|2004|14b|English|0402711
+Luke Cage|2016|024b|English|3322314
+Severance|2022|01234|English|11280740
+Midsomer Murders|1997|34b|English|0118401
+The Owl House|2020|01246d|English|8050756
+The Legend of the Blue Sea|2016|1247|Korean|5766194
+Adolescence|2025|04b|English|31806037
+Peep and the Big Wide World|2004|16d|English|0389668
+Pluribus|2025|0124|English|22202452
+Carinha de Anjo|2016|4cd|Portuguese|6267820
+Quantico|2015|034b|English|4428122
+Fleabag|2016|14|English|5687612
+Teen Titans|2003|026d|English|0343314
+Annoying Orange|2009|16|English|1715368
+It’s Always Sunny in Philadelphia|2005|1|English|0472954
+Dr. Romantic|2016|47|Korean|6157190
+Foster’s Home for Imaginary Friends|2004|0126d|English|0419326
+Chilling Adventures of Sabrina|2018|2345|English|7569592
+Hey Arnold!|1996|146d|English|0115200
+American Dragon: Jake Long|2005|0126d|English|0429305
+Yellowstone|2018|4a|English|4236770
+Sol Nascente|2016|147|Portuguese|5975438
+DuckTales|2017|016|English|5531466
+Big Time Rush|2009|14cd|English|1131746
+Scandal|2012|04|English|1837576
+Cobra Kai|2018|014|English|7221388
+Blindspot|2015|04b|English|4474344
+Kill la Kill|2013|0126|Japanese|3114390
+Numbers|2005|34b|English|0433309
+Legacies|2018|0245|English|8103070
+Jane the Virgin|2014|147|English,Spanish|3566726
+Camp Lazlo|2005|016d|English|0419315
+Ultimate Spider-Man|2012|0126d|English|1722512
+That’s So Raven|2003|12d|English|0300865
+Teenage Mutant Ninja Turtles (2012)|2012|0126d|English|1877889
+A Knight of the Seven Kingdoms|2026|024|English|27497448
+Hetalia: Axis Powers|2009|16|Japanese|1356878
+Stargate Universe|2009|024|English|1286039
+Revenge|2011|034|English|1837642
+Ninjago|2011|06|English,Danish|1871731
+What’s Wrong with Secretary Kim|2018|1347|Korean|8242904
+Star Wars: Clone Wars|2003|026d|English|0361243
+The King: Eternal Monarch|2020|2347|Korean|11228748
+Nature Cat|2015|016cd|English|4947580
+Veronica Mars|2004|34b|English|0412253
+Star vs. the Forces of Evil|2015|0126d|English|2758770
+Jericho|2006|0234|English|0805663
+Alarm for Cobra 11 – The Highway Police|1996|04b|German|0115088
+The Sandman|2022|245|English|1751634
+The Expanse|2015|234|English|3230854
+Silicon Valley|2014|1|English|2575988
+Lizzie McGuire|2001|14d|English|0273366
+3 Body Problem|2024|024|English,Mandarin|13016388
+Great Britons|2002|8|English|0364166
+Mi amor sin tiempo|2024|4d|Spanish|32383381
+Dark Angel|2000|0234|English|0204993
+Medium|2005|024b|English|0412175
+One Piece|2023|01d|English|11737520
+Jumong|2006|4|Korean|0978061
+Ted Lasso|2020|14|English|10986410
+Shadowhunters|2016|02457|English|4145054
+The Grim Adventures of Billy & Mandy|2001|0156d|English|0292800
+90210|2008|147|English|1225901
+The Borgias|2011|04b|English|1582457
+Violetta|2012|4d|Spanish|2171665
+American Crime Story|2016|4b|English|2788432
+A.N.T. Farm|2011|01cd|English|1772752
+Brothers & Sisters|2006|4|English|0758737
+Ben 10: Ultimate Alien|2010|026d|English|1622696
+The Punisher|2017|04b|English|5675620
+Gurren Lagann|2007|01246|Japanese|0948103
+Pocoyo|2005|16d|English,Spanish|0487849
+Jackass|2000|01|English|0264263
+The X Factor|2004|8c|English|0423776
+Andromeda|2000|024|English|0213327
+Samurai Champloo|2004|046|Japanese|0423731
+The Bear|2022|14|English|14452776
+NCIS: New Orleans|2014|014|English|3560084
+The Penguin|2024|024b|English|15435876
+Spin City|1996|1|English|0115369
+Misfits|2009|124|English|1548850
+The Newsroom|2012|4|English|1870479
+Running Man|2010|1|Korean|2185037
+It – Welcome to Derry|2025|25|English|19244304
+Star Wars: The Bad Batch|2021|026|English|12708542
+The Man in the High Castle|2015|024|English|1740299
+His Dark Materials|2019|024d|English|5607976
+Codename: Kids Next Door|2002|0126d|English|0312109
+Agatha All Along|2024|0124|English|15571732
+Alice in Borderland|2020|045|Japanese|10795658
+The Producers|2015|147|Korean|4612922
+Marco Polo|2014|024|English|2189461
+Jonas|2009|1d|English|1044418
+Darkwing Duck|1991|0126d|English|0101076
+W|2016|01247|Korean|5797194
+Arthur|1996|0146|English|0169414
+The 4400|2004|234|English|0389564
+Elena of Avalor|2016|0126c|English|4549142
+Endless Love|2015|47|Turkish|5133998
+Terra Nova|2011|0234|English|1641349
+Arrested Development|2003|1|English|0367279
+Black Sails|2014|04|English|2375692
+Blue Bloods|2010|34b|English|1595859
+Bob’s Burgers|2011|16c|English|1561755
+X-Men: The Animated Series|1992|026d|English|0103584
+Star Trek: Picard|2020|024|English|8806524
+I’m Not a Robot|2017|1247|Korean|7521778
+Aşk-ı Memnu|2008|47|Turkish|1286677
+Banshee|2013|04b|English|2017109
+Angel Beats!|2010|01246|Japanese|1639109
+Rosalinda|1999|47|Spanish|0202200
+Ironheart|2025|02|English|13623126
+Echo|2024|02b|English,American Sign Language|13966962
+Bates Motel|2013|0345|English|2188671
+The Thundermans|2013|01b|English|2712516
+Sonic Boom|2014|0126|English|3232262
+Schitt’s Creek|2015|1|English|3526078
+Killing Eve|2018|014|English|7016936
+Oh My Ghost|2015|01247|Korean|4799574
+Ezel|2009|04b|Turkish|1534360
+Medcezir|2013|147|Turkish|3150586
+The Defenders|2017|024b|English|4230076
+The Daily Show|1996|1|English|0115147
+Late Show with David Letterman|1993|1|English|0106053`.split('\n').forEach(s=>{const[t,y,g,l,id]=s.split('|');TV.F.push([t,+y,g]);TV.D.push('');TV.LIBID.set(t,'tt'+id);TV.LANG.set(t,{main:l?l.split(','):[],also:[]})});
+let S=MOVIE;
 // Resolves to an IMDb ID, or null when there is no single exact match or the lookup fails.
-function lookup(f){const t=f[0];if(found.has(t))return Promise.resolve(found.get(t));
+function lookup(f,s=S){const t=f[0],{found,asking}=s;if(found.has(t))return Promise.resolve(found.get(t));
  if(!asking.has(t)){const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);
-  asking.set(t,fetch('https://v3-cinemeta.strem.io/catalog/movie/top/search='+encodeURIComponent(t)+'.json',{signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+  asking.set(t,fetch('https://v3-cinemeta.strem.io/catalog/'+s.type+'/top/search='+encodeURIComponent(t)+'.json',{signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
    const m=(j.metas||[]).filter(x=>/^tt\d+$/.test(x.id)&&norm(x.name||'')==norm(t)&&parseInt(x.releaseInfo)==f[1]),id=m.length==1?m[0].id:null;found.set(t,id);return id}).catch(()=>null).finally(()=>{clearTimeout(timer);asking.delete(t)}))}
  return asking.get(t)}
-const stremio=f=>{const id=found.get(f[0]);return id?`stremio:///detail/movie/${id}/${id}`:'stremio:///search?search='+encodeURIComponent(f[0])};
+// A film opens on its streams, a TV show on its list of episodes.
+const stremio=(f,s=S)=>{const id=s.found.get(f[0]);return id?`stremio:///detail/${s.type}/${id}`+(s==MOVIE?'/'+id:''):'stremio:///search?search='+encodeURIComponent(f[0])};
 // A link that opens the film in Stremio. eager: look the film up now; otherwise only when it is pointed at, focused or clicked.
-function link(f,text,cls,eager){const a=document.createElement('a');a.className=cls;a.textContent=text;a.href=stremio(f);
- const ready=()=>lookup(f).then(()=>{a.href=stremio(f)});
+function link(f,text,cls,eager){const s=S,a=document.createElement('a');a.className=cls;a.textContent=text;a.href=stremio(f);
+ const ready=()=>lookup(f,s).then(()=>{a.href=stremio(f,s)});
  if(eager)ready();else a.onpointerenter=a.onfocus=ready;
- a.onclick=e=>{if(found.has(f[0])){a.href=stremio(f);return}
+ a.onclick=e=>{if(s.found.has(f[0])){a.href=stremio(f,s);return}
   // Still looking it up: wait at most 3 seconds, because browsers only let a click open an app for about 5.
   e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;a.setAttribute('aria-busy','true');
-  Promise.race([lookup(f),new Promise(r=>setTimeout(r,3000))]).then(()=>{delete a.dataset.busy;a.removeAttribute('aria-busy');location.href=stremio(f)})};
+  Promise.race([lookup(f,s),new Promise(r=>setTimeout(r,3000))]).then(()=>{delete a.dataset.busy;a.removeAttribute('aria-busy');location.href=stremio(f,s)})};
  return a}
-function save(f,v){saved[f[0]]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
+function save(f,v){saved[K(f)]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
 function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document.createElement('span'),fill=document.createElement('span'),hit=document.createElement('div');w.className='stars';base.textContent=fill.textContent='★★★★★';fill.className='fill';fill.style.width=r*20+'%';hit.className='hit';
  for(let i=1;i<=10;i++){const n=i/2,b=document.createElement('button');b.setAttribute('aria-label',`Rate ${f[0]} ${n} out of 5`);b.title=n+' / 5';b.onclick=e=>{if(!e.detail)save(f,{w:true,r:n,d:rec(f).d||Date.now()})};hit.append(b)}
  const val=e=>{const x=hit.getBoundingClientRect(),q=(e.clientX-x.left)/x.width;return q<.04?0:Math.min(10,Math.ceil(q*10))/2};let drag=false;
@@ -16368,9 +16881,9 @@ const $=id=>document.getElementById(id);
 function btn(text,on,fn){const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
 function plain(text,fn){const b=btn(text,false,fn);b.removeAttribute('aria-pressed');return b}
 // Mark as watched, the same button in the film list and the suggestion box. Undoing it also clears the rating.
-function seenBtn(f){const{w}=rec(f),i=F.indexOf(f),b=btn(w?'Watched':'Mark as watched',w,()=>{const box=b.closest('#picked,#list').id;save(f,{w:!w,r:0,d:w?0:Date.now()});const n=$(box).querySelector(`[data-seen="${i}"]`);if(n)n.focus({preventScroll:true})});b.className='seen';b.dataset.seen=i;return b}
-function shortBtn(f){const on=isWatching(f),i=F.indexOf(f),b=btn('Shortlist',on,()=>{const box=b.closest('#picked,#list').id;setWatching(f,!on);draw();const n=$(box).querySelector(`[data-short="${i}"]`);if(n)n.focus({preventScroll:true})});b.className='short';b.dataset.short=i;b.title=on?'Remove from shortlist':'Add to shortlist';return b}
-function favBtn(f){const on=isFav(f),i=F.indexOf(f),b=btn('',on,()=>{const box=b.closest('#picked,#list,#watching').id;setFav(f,!on);draw();const n=$(box).querySelector(`[data-fav="${i}"]`);if(n)n.focus({preventScroll:true})});
+function seenBtn(f){const{w}=rec(f),i=S.F.indexOf(f),b=btn(w?'Watched':'Mark as watched',w,()=>{const box=b.closest('#picked,#list').id;save(f,{w:!w,r:0,d:w?0:Date.now()});const n=$(box).querySelector(`[data-seen="${i}"]`);if(n)n.focus({preventScroll:true})});b.className='seen';b.dataset.seen=i;return b}
+function shortBtn(f){const on=isWatching(f),i=S.F.indexOf(f),b=btn('Shortlist',on,()=>{const box=b.closest('#picked,#list').id;setWatching(f,!on);draw();const n=$(box).querySelector(`[data-short="${i}"]`);if(n)n.focus({preventScroll:true})});b.className='short';b.dataset.short=i;b.title=on?'Remove from shortlist':'Add to shortlist';return b}
+function favBtn(f){const on=isFav(f),i=S.F.indexOf(f),b=btn('',on,()=>{const box=b.closest('#picked,#list,#watching').id;setFav(f,!on);draw();const n=$(box).querySelector(`[data-fav="${i}"]`);if(n)n.focus({preventScroll:true})});
  b.className='fav';b.dataset.fav=i;b.title=on?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label','Favourite: '+f[0]);
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>';return b}
 // A small tile for a shortlisted film. It stays until it is removed, also after rating. Its tick is locked once the film has a rating, so a rating can't be lost by accident here.
@@ -16382,9 +16895,9 @@ function tile(f){const d=document.createElement('div'),a=link(f,f[0],'title',tru
 function arrows(){const w=$('watching'),wide=[...w.children].reduce((n,k)=>n+k.offsetWidth+6,-6)>$('strip').clientWidth;$('stripback').hidden=$('stripon').hidden=!wide;$('stripback').disabled=w.scrollLeft<=1;$('stripon').disabled=w.scrollLeft>=w.scrollWidth-w.clientWidth-1}
 // The bigger library has no descriptions of its own. They are fetched from Cinemeta, Stremio's film database, when a film scrolls into view, and kept until the page is closed.
 const told=new Map();
-function fetchAbout(id){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/movie/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>String(j.meta?.description||'').trim()||'No description available.').catch(()=>{told.delete(id);return ''}));return told.get(id)}
+function fetchAbout(id){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/'+S.type+'/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>String(j.meta?.description||'').trim()||'No description available.').catch(()=>{told.delete(id);return ''}));return told.get(id)}
 const near=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const p=e.target;near.unobserve(p);const t=await fetchAbout(p.dataset.id);p.textContent=t||'Couldn’t load the description.';if(t)p.title=t}),{rootMargin:'300px'});
-function about(f,p){const d=D[F.indexOf(f)];if(d){p.textContent=d+'.';return}p.classList.add('far');p.dataset.id=LIBID.get(f[0]);p.textContent='Loading description…';near.observe(p)}
+function about(f,p){const d=S.D[S.F.indexOf(f)];if(d){p.textContent=d+'.';return}p.classList.add('far');p.dataset.id=S.LIBID.get(f[0]);p.textContent='Loading description…';near.observe(p)}
 function card(f){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(favBtn(f),link(f,f[0],'title'));p.textContent=[f[1],gnames(f)].filter(Boolean).join(', ');r.className='row';
  const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
  r.append(link(f,'Open on Stremio','open'),shortBtn(f),seenBtn(f));
@@ -16392,36 +16905,37 @@ function card(f){const a=document.createElement('article'),h=document.createElem
  a.append(h,p,sum,stars(f),note,r);return a}
 // The filter list: one Show choice, plus any number of languages. With languages ticked, a film shows only if all of its main languages are ticked.
 const SHOW={all:'All',new:'Not watched',seen:'Watched',fav:'Favourites'},langs=new Set();let showing='all';
-const inLang=f=>!langs.size||(f=>f.length?f:[''])(LANG.get(f[0])?.main||[]).every(l=>langs.has(l));
+const inLang=f=>!langs.size||(f=>f.length?f:[''])(S.LANG.get(f[0])?.main||[]).every(l=>langs.has(l));
 function choice(type,text,on,change){const l=document.createElement('label'),i=document.createElement('input');i.type=type;i.checked=on;i.autocomplete='off';i.onchange=()=>change(i.checked);l.append(i,text);return l}
 $('shows').append(...Object.entries(SHOW).map(([k,text])=>{const l=choice('radio',text,k==showing,()=>{showing=k;draw()});l.firstChild.name='show';l.firstChild.value=k;return l}));
-{const n={};F.forEach(f=>LANG.get(f[0])?.main.forEach(l=>n[l]=(n[l]||0)+1));$('langs').append(...Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).map(l=>choice('checkbox',l,false,on=>{on?langs.add(l):langs.delete(l);draw()})))}
+function drawLangs(){const n={};S.F.forEach(f=>S.LANG.get(f[0])?.main.forEach(l=>n[l]=(n[l]||0)+1));$('langhead').parentNode.hidden=!Object.keys(n).length;$('langs').replaceChildren(...Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).map(l=>choice('checkbox',l,false,on=>{on?langs.add(l):langs.delete(l);draw()})))}
+drawLangs();
 function openFilter(on){$('filterbox').hidden=!on;$('filterbtn').setAttribute('aria-expanded',on)}
 $('filterbtn').onclick=()=>openFilter($('filterbox').hidden);
 $('nolang').onclick=()=>{langs.clear();$('langs').querySelectorAll('input').forEach(i=>i.checked=false);draw();$('langs').querySelector('input').focus()};
 document.addEventListener('click',e=>{if(!$('filter').contains(e.target))openFilter(false)},true);
 $('filter').onkeydown=e=>{if(e.key=='Escape'&&!$('filterbox').hidden){openFilter(false);$('filterbtn').focus()}};
-function shown(){const status=showing;return F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&inLang(f)&&(status=='all'||(status=='fav'?isFav(f):state(f)==status)))}
+function shown(){const status=showing;return S.F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&inLang(f)&&(status=='all'||(status=='fav'?isFav(f):state(f)==status)))}
 let limit=24,lastKey='';
 function draw(){
- const seen=F.filter(f=>state(f)!='new').length;
- $('sum').textContent=`${F.length.toLocaleString()} films on the shelf, ${seen} watched. You like action, comedy and sci-fi from 1990 onwards.`;
- $('bars').replaceChildren(...G.map((g,i)=>{const n=F.filter(f=>f[2].includes(gkey(i))).length,d=document.createElement('div');d.className='bar';d.append(btn(g,picks.has(i),()=>{picks.has(i)?picks.delete(i):picks.add(i);draw()}),document.createElement('i'),String(n));d.children[1].style.width=n/F.length*100+'%';return d}));
- const status=showing;$('filterbtn').textContent=$('filterbtn').title=SHOW[status]+(langs.size?': '+(langs.size>2?langs.size+' languages':[...langs].join(', ')):'');$('nolang').hidden=!langs.size;$('listname').textContent=status=='fav'?'Favourites':'Films';
+ const seen=S.F.filter(f=>state(f)!='new').length;
+ $('sum').textContent=`${S.F.length.toLocaleString()} ${S.many} on the shelf, ${seen} watched.`+(S==MOVIE?' You like action, comedy and sci-fi from 1990 onwards.':'');
+ $('bars').replaceChildren(...G.map((g,i)=>{const n=S.F.filter(f=>f[2].includes(gkey(i))).length,d=document.createElement('div');d.className='bar';d.append(btn(g,picks.has(i),()=>{picks.has(i)?picks.delete(i):picks.add(i);draw()}),document.createElement('i'),String(n));d.children[1].style.width=n/(S.F.length||1)*100+'%';return d}));
+ const status=showing;$('filterbtn').textContent=$('filterbtn').title=SHOW[status]+(langs.size?': '+(langs.size>2?langs.size+' languages':[...langs].join(', ')):'');$('nolang').hidden=!langs.size;$('listname').textContent=status=='fav'?'Favourites':S.list;
  const by={az:(a,b)=>a[0].localeCompare(b[0]),new:(a,b)=>b[1]-a[1],old:(a,b)=>a[1]-b[1],date:(a,b)=>(rec(b).d||0)-(rec(a).d||0),rate:(a,b)=>rec(b).r-rec(a).r}[$('sort').value];
  const list=shown();if(by)list.sort(by);
  const key=[status,...picks,...langs,$('sort').value,$('search').value].join();if(key!=lastKey){limit=24;lastKey=key}
  $('more').hidden=list.length<=limit;$('more').textContent=`Load more (${(list.length-limit).toLocaleString()} left)`;
- document.querySelectorAll('#picked li').forEach(li=>{const f=F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.short').replaceWith(shortBtn(f));li.querySelector('.seen').replaceWith(seenBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});
- const now=watching.map(x=>F.find(f=>f[0]==x.t)).filter(Boolean);
+ document.querySelectorAll('#picked li').forEach(li=>{const f=S.F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.short').replaceWith(shortBtn(f));li.querySelector('.seen').replaceWith(seenBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});
+ const now=watching.map(x=>S.F.find(f=>K(f)==x.t)).filter(Boolean);
  const at=$('watching').scrollLeft;$('strip').hidden=$('clearshort').hidden=!now.length;$('watching').replaceChildren(...now.map(tile));arrows();$('watching').scrollLeft=at;arrows();
  $('list').replaceChildren(...list.slice(0,limit).map(card));
- if(!list.length)$('list').textContent=status=='fav'&&!favs.length?'No favourites yet. Click the star next to a film’s name to add it.':langs.size?'No films match. A film in more than one language only shows when all of its languages are ticked.':'Nothing here yet. Try another filter.';
+ if(!list.length)$('list').textContent=!S.F.length?`No ${S.many} here yet. The list hasn’t been added.`:status=='fav'&&!S.F.some(isFav)?`No favourites yet. Click the star next to a ${S.one}’s name to add it.`:langs.size?`No ${S.many} match. A ${S.one} in more than one language only shows when all of its languages are ticked.`:'Nothing here yet. Try another filter.';
 }
 let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Array.isArray(v))recent=v}catch(e){}
-$('pick').onclick=()=>{const c=F.filter(f=>!isWatching(f)&&($('inc').checked||state(f)=='new')&&inGenre(f));const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
+$('pick').onclick=()=>{const c=S.F.filter(f=>!isWatching(f)&&($('inc').checked||state(f)=='new')&&inGenre(f));const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem('shelfRecent',JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent='No films to pick in those genres.'};
+ const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f));li.append(row);return li}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?`No ${S.many} to pick in those genres.`:`No ${S.many} to pick yet. The list hasn’t been added.`};
 // Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
 // It can't see the installed addons either, so those are ticked by hand and kept under their own key.
 const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio','This should come pre-installed with Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];
@@ -16452,7 +16966,7 @@ function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e
 $('clear').onclick=()=>{const b=$('clear');
  if(undo!==null){saved=undo;undo=null;store();draw()}
  else if(!armed){armed=true}
- else{armed=false;undo={...saved};F.filter(f=>rec(f).w).forEach(f=>saved[f[0]]={w:false,r:rec(f).r,d:0});store();draw()}
+ else{armed=false;undo={...saved};S.F.filter(f=>rec(f).w).forEach(f=>saved[K(f)]={w:false,r:rec(f).r,d:0});store();draw()}
  label()};
 function label(){$('clear').textContent=undo!==null?'Undo clear':armed?'Tap again to clear all':'Clear all watched'}
 document.addEventListener('click',e=>{if(e.target.id!='clear'){armed=false;undo=null;label()}},true);
@@ -16461,11 +16975,19 @@ $('sort').onchange=draw;
 for(const[id,way]of[['stripback',-1],['stripon',1]])$(id).onclick=()=>$('watching').scrollBy({left:way*$('watching').clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 // Clear shortlist needs a second click, because it can't be undone. Clicking anywhere else cancels it.
 let sure=false;const ask=on=>{sure=on;$('clearshort').textContent=on?'Click again to clear':'Clear shortlist'};
-$('clearshort').onclick=()=>{if(!sure)return ask(true);ask(false);watching=[];try{localStorage.setItem('shelfWatching','[]')}catch(e){}draw()};
+$('clearshort').onclick=()=>{if(!sure)return ask(true);ask(false);{const here=new Set(S.F.map(K));watching=watching.filter(x=>!here.has(x.t))}try{localStorage.setItem('shelfWatching',JSON.stringify(watching))}catch(e){}draw()};
 document.addEventListener('click',e=>{if(e.target.id!='clearshort'&&sure)ask(false)},true);
 $('watching').onscroll=arrows;addEventListener('resize',arrows);
 $('more').onclick=()=>{limit+=24;draw()};
+// Switching sides: show the other list, and start with no filters or suggestions.
+Object.assign(MOVIE,{recent,h1:document.querySelector('h1').textContent,title:document.title});
+TV.h1=MOVIE.h1.replace('movie','TV');TV.title=MOVIE.title.replace('movie','TV');TV.recent=[];try{const v=JSON.parse(localStorage.getItem('shelfTvRecent'));if(Array.isArray(v))TV.recent=v}catch(e){}
+function setSide(to){if(to==S)return;S.recent=recent;S=to;recent=S.recent;
+ undo=null;armed=false;label();ask(false);picks.clear();langs.clear();showing='all';$('shows').querySelector('input').checked=true;$('search').value='';$('sort').value='';$('inc').checked=false;openFilter(false);$('picked').replaceChildren();lastKey='';$('watching').scrollLeft=0;
+ document.querySelector('h1').textContent=S.h1;document.title=S.title;$('genrename').textContent=`Genres (tap to filter ${S.many} and picks)`;$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
+$('sides').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSide(b.dataset.side=='tv'?TV:MOVIE);try{localStorage.setItem('shelfSide',S.id)}catch(e){}};
 draw();
+try{if(localStorage.getItem('shelfSide')=='tv')setSide(TV)}catch(e){}
 </script>
 </body>
 </html>

@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T18:30:28+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Movies / TV shows switch, with the 500 best-known shows from 1990 to 2027"
+                },
+                {
                     "at":  "2026-12-31T17:10:18+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Watch Movies in Setup now goes to the top of the page"
@@ -458,18 +463,22 @@
 
                   ],
     "task":  {
-                 "title":  "Watch Movies goes to the top of the page",
-                 "started":  "2026-12-31T17:09:29+10:00",
-                 "finished":  "2026-12-31T17:10:18+10:00",
+                 "title":  "Movies / TV shows switch, with the top 500 shows",
+                 "started":  "2026-12-31T18:24:20+10:00",
+                 "finished":  "2026-12-31T18:30:28+10:00",
                  "part":  0,
                  "note":  "Saved. Refresh the movie dashboard to see it",
                  "steps":  [
                                {
-                                   "t":  "Look at the button",
+                                   "t":  "Gather and check 500 shows",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Change and test on a copy",
+                                   "t":  "Build on a copy",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test in both browsers",
                                    "s":  "done"
                                },
                                {
@@ -479,5 +488,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T17:10:18+10:00"
+    "updated":  "2026-12-31T18:30:28+10:00"
 }
