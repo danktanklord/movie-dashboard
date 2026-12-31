@@ -52,3 +52,8 @@
 {"id":"acct-when","value":["Only the date"],"note":"","at":"2026-12-31T23:28:07+10:00"}
 {"id":"acct-ignored","value":["Yes, show the rating"],"note":"","at":"2026-12-31T23:28:25+10:00"}
 {"id":"acct-youlike","value":["Remove it"],"note":"","at":"2026-12-31T23:28:43+10:00"}
+{"id":"acct-try","value":[],"note":"It worked, but it came to my spam folder first.","at":"2026-12-31T23:36:35+10:00"}
+{"id":"prof-open","value":["As its own page"],"note":"","at":"2026-12-31T23:38:51+10:00"}
+{"id":"prof-find","value":["A Friends button at the top"],"note":"","at":"2026-12-31T23:38:59+10:00"}
+{"id":"prof-actions","value":["Add it to my shortlist","Watch on Stremio","See if I’ve watched it"],"note":"","at":"2026-12-31T23:39:13+10:00"}
+{"id":"prof-live","value":["Yes, put them live"],"note":"","at":"2026-12-31T23:49:59+10:00"}

@@ -1,6 +1,26 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T23:48:41+10:00",
+                    "area":  "Profiles",
+                    "text":  "Profile pages, following, requests and blocking built on a copy. 108 account tests, 128 movie tests in each browser and 333 security tests pass"
+                },
+                {
+                    "at":  "2026-12-31T23:39:32+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You chose how profiles open, where friends live and what you can do with their titles"
+                },
+                {
+                    "at":  "2026-12-31T23:38:45+10:00",
+                    "area":  "Profiles",
+                    "text":  "Real sign-up and email tested by you and working. The sign-up screen now says to check the spam folder"
+                },
+                {
+                    "at":  "2026-12-31T23:33:38+10:00",
+                    "area":  "Profiles",
+                    "text":  "Accounts are live on your-movieshelf.web.app, with the security rules on. The Github site has no accounts, and the You like line is gone"
+                },
+                {
                     "at":  "2026-12-31T23:27:33+10:00",
                     "area":  "Profiles",
                     "text":  "Login screens built and joined to a copy of the page. All 76 account tests and the older movie tests pass in Firefox and Chrome"
@@ -352,6 +372,31 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2026-12-31T23:50:22+10:00",
+                          "q":  "Can Claude put profiles and the Friends button live on your-movieshelf.web.app?",
+                          "a":  "Yes, put them live"
+                      },
+                      {
+                          "at":  "2026-12-31T23:39:32+10:00",
+                          "q":  "3. What can you do with a title on a friend’s profile? Pick all you want.",
+                          "a":  "All three: add to my shortlist, watch on Stremio, see if I have watched it"
+                      },
+                      {
+                          "at":  "2026-12-31T23:39:32+10:00",
+                          "q":  "2. Where should people find and manage friends?",
+                          "a":  "A Friends button at the top"
+                      },
+                      {
+                          "at":  "2026-12-31T23:39:32+10:00",
+                          "q":  "1. How should a profile open?",
+                          "a":  "As its own page"
+                      },
+                      {
+                          "at":  "2026-12-31T23:37:07+10:00",
+                          "q":  "Did signing up on your-movieshelf.web.app work?",
+                          "a":  "It worked, but the email came to the spam folder first"
+                      },
                       {
                           "at":  "2026-12-31T23:29:26+10:00",
                           "q":  "4. Every visitor sees “You like action, comedy and sci-fi from 1990 onwards”. What should happen to it?",
@@ -760,31 +805,27 @@
                            ]
               },
     "task":  {
-                 "title":  "Profiles and friends",
-                 "started":  "2026-12-31T21:38:54+10:00",
+                 "title":  "Profile pages and the Friends screen",
+                 "started":  "2026-12-31T23:39:32+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Tests pass. Turning on the security rules, then putting accounts live",
+                 "note":  "Putting profiles and the Friends button live",
                  "steps":  [
                                {
-                                   "t":  "Set up Firebase",
+                                   "t":  "Record your choices",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Move the site",
+                                   "t":  "Build on a copy",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Add accounts",
+                                   "t":  "Test in Firefox and Chrome",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Add profiles and following",
+                                   "t":  "Show you before it goes live",
                                    "s":  "now"
-                               },
-                               {
-                                   "t":  "Add friends activity",
-                                   "s":  "todo"
                                }
                            ]
              },
@@ -792,5 +833,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2026-12-31T23:31:06+10:00"
+    "updated":  "2026-12-31T23:50:22+10:00"
 }
