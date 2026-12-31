@@ -159,7 +159,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
-<h2 id="genrename">Genres (tap to filter films)</h2>
+<h2 id="genrename">Library breakdown</h2>
 <div id="bars"></div>
 <h2 id="listname">Films</h2>
 <div class="row" style="align-items:center;gap:12px"><div id="filter"><button id="filterbtn" aria-expanded="false" aria-controls="filterbox">All</button><div id="filterbox" hidden><fieldset><legend>Show</legend><div class="choices" id="shows"></div></fieldset><div role="group" aria-labelledby="langname"><div id="langhead"><strong id="langname">Languages</strong><button id="nolang" hidden>Clear filter</button></div><div class="choices" id="langs"></div></div></div></div>
@@ -17063,7 +17063,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 10:12:29',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 10:24:50',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
@@ -17082,7 +17082,7 @@ Object.assign(MOVIE,{recent,h1:document.querySelector('h1').textContent,title:do
 TV.h1=MOVIE.h1.replace('Movie','TV');TV.title=MOVIE.title.replace('movie','TV');TV.recent=[];try{const v=JSON.parse(localStorage.getItem('shelfTvRecent'));if(Array.isArray(v))TV.recent=v}catch(e){}
 function setSide(to){if(to==S)return;S.recent=recent;S=to;recent=S.recent;
  undo=null;armed=false;label();ask(false);picks.clear();langs.clear();showing='all';$('shows').querySelector('input').checked=true;$('search').value='';$('sort').value='';$('inc').checked=false;openFilter(false);$('picked').replaceChildren();lastKey='';$('watching').scrollLeft=0;
- document.documentElement.dataset.side=S.id;document.querySelector('h1').textContent=S.h1;document.title=S.title;$('genrename').textContent=`Genres (tap to filter ${S.many})`;openRefine(false);drawRefine();$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
+ document.documentElement.dataset.side=S.id;document.querySelector('h1').textContent=S.h1;document.title=S.title;openRefine(false);drawRefine();$('watchmovies').textContent=S.go;$('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side==S.id));drawLangs();draw()}
 $('sides').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSide(b.dataset.side=='tv'?TV:MOVIE);try{localStorage.setItem('shelfSide',S.id)}catch(e){}};
 draw();
 try{if(localStorage.getItem('shelfSide')=='tv')setSide(TV)}catch(e){}

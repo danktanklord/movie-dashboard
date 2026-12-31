@@ -1,6 +1,11 @@
 {
     "log":  [
                 {
+                    "at":  "2026-12-31T20:24:50+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Genres heading is now Library breakdown"
+                },
+                {
                     "at":  "2026-12-31T20:12:29+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Refine Recommendations remembers your choices and has a Reset search conditions button"
@@ -558,18 +563,14 @@
 
                   ],
     "task":  {
-                 "title":  "Remember Refine choices and add a reset button",
-                 "started":  "2026-12-31T20:11:50+10:00",
-                 "finished":  "2026-12-31T20:12:29+10:00",
+                 "title":  "Rename the Genres heading",
+                 "started":  "2026-12-31T20:24:26+10:00",
+                 "finished":  "2026-12-31T20:24:50+10:00",
                  "part":  0,
                  "note":  "Saved and uploaded",
                  "steps":  [
                                {
-                                   "t":  "Remember the choices",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Add Reset search conditions and test",
+                                   "t":  "Change it on a copy and test",
                                    "s":  "done"
                                },
                                {
@@ -579,5 +580,5 @@
                            ]
              },
     "status":  "done",
-    "updated":  "2026-12-31T20:12:29+10:00"
+    "updated":  "2026-12-31T20:24:50+10:00"
 }
