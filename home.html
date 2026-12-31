@@ -137,7 +137,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 #setup .addon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:2px solid var(--bg)}
 #setup .addon>div{flex:1 1 200px;min-width:0}
 #setup .addon label{white-space:nowrap}
-#addonlist{margin:8px 0}
+#setup #stremioname{margin:8px 0;padding:6px 10px;color:var(--ink);border:2px solid var(--tag);border-radius:6px}#stremioname strong{font-weight:700}#addonlist{margin:8px 0}
 #stremiostate{margin-top:8px;color:var(--ink)}
 #setup .addon .note{font-size:13px;color:var(--ink)}
 #getapp,#backup{margin-top:10px;padding:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px}
@@ -170,7 +170,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 <div class="head"><h2 id="setupname">Set up Stremio</h2><button id="setupclose" aria-label="Close setup" style="margin:0;padding:2px 9px">✕</button></div>
 <p>The film links on this page open in Stremio, a free app. Do these steps once. Ratings, favourites and your shortlist work without it.</p>
 <ol>
-<li><h3>1. Get Stremio</h3><p>Open Stremio if you have it, then check. If your browser asks to reach apps or devices on your network, choose Allow.</p><p id="stremiostate" role="status"></p><div class="row" id="stremiorow"></div></li>
+<li><h3>1. Get Stremio</h3><p>Open Stremio if you have it, then check. If your browser asks to reach apps or devices on your network, choose Allow.</p><p id="stremioname">The first time you’re asked to open Stremio, the program will be called <strong>Freedom to Stream</strong>. It’s the same app, so choose to open it.</p><p id="stremiostate" role="status"></p><div class="row" id="stremiorow"></div></li>
 <li><h3>2. Add the addons</h3><p>Addons are what find films inside Stremio. This page can’t see which ones you have, so look under Addons in Stremio and tick them here.</p><div id="addonlist"></div><p id="addonstate" role="status"></p><p style="margin-top:8px;font-size:13px">Torrentio and Peerflix find torrents. Downloading or sharing films without permission is illegal in many countries, so check the law where you live. WatchHub points to legal services.</p></li>
 <li><h3>3. Try it</h3><p>Close this and choose “Open on Stremio” on any film. The first time, your browser asks if it can open Stremio. Allow it.</p></li>
 </ol>
@@ -17063,7 +17063,7 @@ addEventListener('appinstalled',()=>{installBox=null;appSay('Installed. '+pinHel
 // Website only: lets browsers install the page as an app.
 if(location.protocol!='file:')for(const[rel,href]of[['manifest','app.webmanifest'],['icon','icon-192.png'],['apple-touch-icon','icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2026-12-31 10:32:14',repo:'danktanklord/movie-dashboard'};
+const UPDATE={v:'2026-12-31 10:38:19',repo:'danktanklord/movie-dashboard'};
 appRow();
 async function newest(fresh){const get=async(url,o)=>{const r=await fetch(url,{signal:AbortSignal.timeout(10000),...o}),t=(await r.text()).trim();if(!r.ok||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(t))throw r.status;return t},raw=()=>get(`https://raw.githubusercontent.com/${UPDATE.repo}/HEAD/version.txt`);
  if(location.protocol!='file:')return get('version.txt',{cache:'no-store'});
