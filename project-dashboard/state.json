@@ -1,6 +1,26 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T18:05:54+10:00",
+                    "area":  "Layout",
+                    "text":  "Approved, putting the new suggestion box live"
+                },
+                {
+                    "at":  "2027-01-01T18:05:00+10:00",
+                    "area":  "Layout",
+                    "text":  "New suggestion box tested in Chrome and Firefox, pictures shown"
+                },
+                {
+                    "at":  "2027-01-01T18:00:09+10:00",
+                    "area":  "Layout",
+                    "text":  "Asked for: the suggestion box adapts to the screen, up to 3 suggestions next to each other"
+                },
+                {
+                    "at":  "2027-01-01T17:57:45+10:00",
+                    "area":  "Layout",
+                    "text":  "New layout live: big Pick something for me button, profile sections in pairs, Friends page cards in rows"
+                },
+                {
                     "at":  "2027-01-01T17:53:44+10:00",
                     "area":  "Layout",
                     "text":  "Approved, putting the new layout live"
@@ -807,6 +827,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T18:05:54+10:00",
+                          "q":  "Can I put the new suggestion box live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T17:53:44+10:00",
                           "q":  "Can I put the new layout live?",
@@ -1770,14 +1795,14 @@
                            ]
               },
     "task":  {
-                 "title":  "Tidier homepage, profiles and Friends page: plan first",
-                 "started":  "2027-01-01T17:27:27+10:00",
+                 "title":  "Suggestion box: up to 3 next to each other",
+                 "started":  "2027-01-01T18:00:09+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Putting the new layout live",
+                 "note":  "Putting the new suggestion box live",
                  "steps":  [
                                {
-                                   "t":  "Plan and questions",
+                                   "t":  "Look at it now",
                                    "s":  "done"
                                },
                                {
@@ -1790,11 +1815,11 @@
                                },
                                {
                                    "t":  "Show you",
-                                   "s":  "now"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Put live",
-                                   "s":  "todo"
+                                   "s":  "now"
                                }
                            ]
              },
@@ -1802,5 +1827,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T17:53:44+10:00"
+    "updated":  "2027-01-01T18:05:54+10:00"
 }
