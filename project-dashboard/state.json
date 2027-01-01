@@ -1,6 +1,36 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T15:07:01+10:00",
+                    "area":  "Layout",
+                    "text":  "Putting the centred suggestion box live"
+                },
+                {
+                    "at":  "2027-01-01T15:04:51+10:00",
+                    "area":  "Watching activity",
+                    "text":  "You chose for watching activity: \"Last opened\", a small x to fix mistakes, and turning it off deletes the saved titles"
+                },
+                {
+                    "at":  "2027-01-01T15:04:29+10:00",
+                    "area":  "Layout",
+                    "text":  "The suggestion box is centred on a copy and checked at every size. Sharing is built too, and is being added to the combined copy"
+                },
+                {
+                    "at":  "2027-01-01T15:01:10+10:00",
+                    "area":  "Layout",
+                    "text":  "You asked for the suggestion box in the centre. Doing that first, on a copy"
+                },
+                {
+                    "at":  "2027-01-01T14:57:51+10:00",
+                    "area":  "Admin",
+                    "text":  "You confirmed the Moderator feature works"
+                },
+                {
+                    "at":  "2027-01-01T14:55:42+10:00",
+                    "area":  "Layout",
+                    "text":  "The wider layout is live on the website and Github"
+                },
+                {
                     "at":  "2027-01-01T14:53:56+10:00",
                     "area":  "Layout",
                     "text":  "The wider layout is built and tested on a copy: 1 to 8 tiles per row. Waiting for your yes"
@@ -642,6 +672,26 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T15:07:01+10:00",
+                          "q":  "Which list should get the little x?",
+                          "a":  "Watching Activity"
+                      },
+                      {
+                          "at":  "2027-01-01T15:07:01+10:00",
+                          "q":  "Put the centred suggestion box live?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2027-01-01T15:01:10+10:00",
+                          "q":  "Did Import ratings on the admin page finish too?",
+                          "a":  "Yes, it finished"
+                      },
+                      {
+                          "at":  "2027-01-01T14:57:51+10:00",
+                          "q":  "Cloudflare steps to do now. Does Make Moderator work afterwards?",
+                          "a":  "Yes, Make Moderator works"
+                      },
                       {
                           "at":  "2027-01-01T14:54:25+10:00",
                           "q":  "Put the wider layout live?",
@@ -1454,52 +1504,34 @@
                                ]
                            ]
               },
-    "questions":  [
-                      {
-                          "id":  "role-fix",
-                          "text":  "Cloudflare steps to do now. Does Make Moderator work afterwards?",
-                          "why":  "1. Open admin-worker.js from our chat and copy all of it. 2. Log in to Cloudflare, open Workers and Pages, then tight-lab-f695, then Edit code. 3. Select everything in the editor, delete it, paste the copy and press Deploy. Don\u0027t change anything under Settings, your secrets stay as they are. 4. In Google Cloud, open IAM, then Roles, and check that the role used by your service account has all of these: datastore.databases.get, datastore.entities.get, datastore.entities.list, datastore.entities.create, datastore.entities.update, datastore.entities.delete, firebaseauth.users.get, firebaseauth.users.update. Add any that are missing and save. 5. Wait a few minutes, log in again at your-movieshelf.web.app/admin and try Make Moderator. 6. If that works, press Import ratings on the same page. Everyone\u0027s older ratings then count in the averages.",
-                          "options":  [
-                                          {
-                                              "label":  "Yes, both work now",
-                                              "desc":  "The person shows as Moderator and the import finished."
-                                          },
-                                          {
-                                              "label":  "Moderator works, import doesn\u0027t",
-                                              "desc":  "Type the import\u0027s message in the box instead if it shows one."
-                                          },
-                                          {
-                                              "label":  "It shows a message",
-                                              "desc":  "Type or paste the whole message in the box instead of clicking this."
-                                          }
-                                      ]
-                      }
-                  ],
     "task":  {
-                 "title":  "Putting the wider layout live",
-                 "started":  "2027-01-01T14:54:25+10:00",
+                 "title":  "Combining the new features on a copy",
+                 "started":  "2027-01-01T14:57:51+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Save your movie file",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Website",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Github",
+                                   "t":  "Connected accounts and watching activity together",
                                    "s":  "now"
                                },
                                {
-                                   "t":  "Check the live site",
+                                   "t":  "Test them",
+                                   "s":  "todo"
+                               },
+                               {
+                                   "t":  "Add sharing",
+                                   "s":  "todo"
+                               },
+                               {
+                                   "t":  "Show you",
                                    "s":  "todo"
                                }
                            ]
              },
     "status":  "working",
-    "updated":  "2027-01-01T14:54:52+10:00"
+    "questions":  [
+
+                  ],
+    "updated":  "2027-01-01T15:07:01+10:00"
 }

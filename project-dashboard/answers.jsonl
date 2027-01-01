@@ -174,3 +174,8 @@
 {"id":"con-meta","value":["No, leave them out"],"note":"","at":"2027-01-01T14:42:11+10:00"}
 {"id":"role-fix","value":[],"note":"Bring up these instructions again for me to action now","at":"2027-01-01T14:42:57+10:00"}
 {"id":"lay-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T14:54:01+10:00"}
+{"id":"imp-done","value":["Yes, it finished"],"note":"","at":"2027-01-01T14:58:04+10:00"}
+{"id":"act-word","value":[],"note":"Add a little \u0027x\u0027 to the recently watched section for people to fix it if its incorrect + option 1","at":"2027-01-01T14:59:00+10:00"}
+{"id":"act-off","value":["Delete them too (Recommended)"],"note":"","at":"2027-01-01T14:59:15+10:00"}
+{"id":"act-x","value":["Watching Activity (Recommended)"],"note":"","at":"2027-01-01T15:05:23+10:00"}
+{"id":"center-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T15:05:25+10:00"}
