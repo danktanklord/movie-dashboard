@@ -225,7 +225,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-01 12:42:49',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-01 13:14:29',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -17658,7 +17658,7 @@ const COMMUNITY=location.protocol!='file:'&&!/\.github\.io$/.test(location.hostn
 function crowd(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const d=document.createElement('div');d.className='crowd';d.dataset.crowd=id;window.movieReviews?.paint(d);return d}
 function reviewsBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('View User Reviews',()=>window.movieReviews?.open(id,b));b.className='userreviews';b.dataset.reviews=id;b.setAttribute('aria-label','View User Reviews: '+f[0]);return b}
 function leaveBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('Leave a review',()=>window.movieReviews?.open(id,b,true));b.className='leave';b.dataset.leave=id;b.setAttribute('aria-label','Leave a review: '+f[0]);window.movieReviews?.paintLeave?.(b);return b}
-function recommendBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('',()=>window.movieReviews?.recommend(id));b.className='recommend';b.dataset.recommend=id;b.hidden=true;window.movieReviews?.paintRec(b);return b}
+function recommendBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('',()=>window.movieRecommend?.(id,b));b.className='recommend';b.setAttribute('aria-expanded',false);b.dataset.recommend=id;b.hidden=true;window.movieReviews?.paintRec(b);return b}
 function shareBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('Share',()=>window.movieShare?.(id,'',b));b.className='share';b.dataset.share=id;b.setAttribute('aria-label','Share: '+f[0]);return b}
 function favBtn(f){const on=isFav(f),i=S.F.indexOf(f),b=btn('',on,()=>{const box=b.closest('#picked,#list,#watching').id;setFav(f,!on);draw();const n=$(box).querySelector(`[data-fav="${i}"]`);if(n)n.focus({preventScroll:true})});
  b.className='fav';b.dataset.fav=i;b.title=on?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label','Favourite: '+f[0]);
@@ -17692,6 +17692,9 @@ function about(f,p,s=S){const d=s.D[s.F.indexOf(f)];if(d)return showAbout(f,p,d+
   const w=document.createElement('span');w.textContent='Loading description…';p.replaceChildren(w);p.classList.add('wait');p.setAttribute('aria-busy',true);p.dataset.id=id;p.film={f,s};near.observe(p)}
 // The information pop-up. Everything in it is already on the page, so it asks for nothing.
 function showFilm(f,t,s=S){const d=$('filmbox');delete d.dataset.g;tint(d,f);$('filmbody').querySelector('.poster')?.remove();$('filmbody').prepend(poster(f,s));$('filmname').textContent=f[0];$('filminfo').textContent=[f[1],gnames(f)].filter(Boolean).join(', ');$('filmtext').textContent=t;if(!d.open)d.showModal();$('filmbody').scrollTop=0}
+// The same pop-up from a title's number. A description that isn't here yet is fetched, as in the library.
+function viewFilm(id,{f,s}){const d=s.D[s.F.indexOf(f)],n=s.LIBID.get(f[0])||id,t=d?d+'.':known.get(n);showFilm(f,t||'Loading description…',s);if(t)return;
+  fetchAbout(n,s).then(t=>{if($('filmbox').open&&$('filmname').textContent==f[0])$('filmtext').textContent=t||'Couldn’t load the description. Check your internet connection.'})}
 $('filmclose').onclick=()=>$('filmbox').close();
 // The larger poster. The small one, which is already here, shows until the large one has arrived, and stays if it doesn't come.
 function showLarge(id,name){const d=$('posterbox');d.querySelectorAll('img').forEach(i=>i.remove());d.setAttribute('aria-label','Poster of '+name);
@@ -17903,14 +17906,16 @@ const community=startCommunity({reviews,main:document.querySelector('main'),page
  const connect=connecting?.startConnect({accounts,address:options.connect});
  let card=null;const inviteSpot=()=>{if(!card){card=document.createElement('section');card.className='acct-card';import('./referral.js').then(m=>m.inviteCard(card,{A:accounts.people,share:o=>sharer().then(s=>s.sheet(o))})).catch(e=>{console.warn('invite',e);card.remove();card=null})}card.look?.();return card};
  const friends=startFriends({accounts,reviews,community,launches,connect,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),party:()=>invites.start(),page:{invites:inviteSpot,find,link,tint,extra:(f,k)=>{const s=k=='tv'?TV:MOVIE;return extra(f,s)},byId:id=>{const b=byId.get(id);return b?{t:b.f[0],k:b.s.id}:null},poster:(f,k,name)=>poster(f,k=='tv'?TV:MOVIE,name),side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
- let sharing=null;const sharer=()=>sharing||=import('./share.js').then(m=>m.startShare({accounts,reviews,page:{title,mine:id=>as(id,rec),recommended:id=>!!document.querySelector(`[data-recommend="${id}"][aria-pressed=true]:not([hidden])`),poster:id=>as(id,(f,s)=>poster(f,s)),link:id=>as(id,f=>link(f,'Watch on Stremio','open')),info:id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', ')),extras:id=>as(id,extra),isShort:id=>as(id,isWatching),setShort:(id,on)=>{as(id,f=>setWatching(f,on));draw()},profile:n=>friends.show(n)}})).catch(e=>{sharing=null;throw e});
+ let sharing=null;const sharer=()=>sharing||=import('./share.js').then(m=>m.startShare({accounts,reviews,page:{title,mine:id=>as(id,rec),recommended:id=>!!document.querySelector(`[data-recommend="${id}"][data-on]:not([hidden])`),poster:id=>as(id,(f,s)=>poster(f,s)),link:id=>as(id,f=>link(f,'Watch on Stremio','open')),info:id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', ')),extras:id=>as(id,extra),isShort:id=>as(id,isWatching),setShort:(id,on)=>{as(id,f=>setWatching(f,on));draw()},profile:n=>friends.show(n)}})).catch(e=>{sharing=null;throw e});
  window.movieShare=(id,kind,b)=>sharer().then(s=>s.open(id,kind,b)).catch(e=>{console.warn('share',e);if(!b)return;const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
+ // The Recommend button's menu. Its file loads the first time it's used.
+ let advising=null;window.movieRecommend=(id,b)=>(advising||=import('./recommend.js').then(m=>m.startRecommend({accounts,reviews,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),friends:()=>friends.open()}})).catch(e=>{advising=null;throw e})).then(r=>r.menu(id,b)).catch(e=>{console.warn('recommend',e);const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
  const landed=()=>{if(sharing||/^#(t|join)=/.test(location.hash))sharer().then(s=>s.land()).catch(e=>console.warn('share',e))};addEventListener('hashchange',landed);landed();
  window.accountShelf={...accounts,friends,launches,opened(f,s){launches.opened(s.found.has(f[0])?s.found.get(f[0]):lookup(f,s))},changed(){accounts.changed();reviews.changed();friends.redraw()}};
  reviews.changed();window.accountShelf.community=community;$('communitybtn').hidden=false;$('communitybtn').onclick=()=>friends.show('!');
  header=startHeader({accounts,friends,bar:$('mebar'),main:$('acctbtn'),arrow:$('mearrow'),menu:$('memenu'),asks:$('friendsbtn'),badges:$('badgesbtn'),settings:$('acctset'),out:$('logout')});
  invites=startInvites({accounts,spot:$('partyspot'),marked:()=>notices?.draw()});
- notices=startNotices({accounts,bell:$('bellbtn'),panel:$('bellbox'),invites:()=>invites,friends});
+ notices=startNotices({accounts,bell:$('bellbtn'),panel:$('bellbox'),invites:()=>invites,friends,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),view:id=>viewFilm(id,byId.get(id))}});
  if(location.hash=='#login'){history.replaceState(null,'',location.pathname+location.search);if(accounts.people.phase!='in')accounts.open()}
 }).catch(e=>console.warn('Accounts are not available',e));
 </script>

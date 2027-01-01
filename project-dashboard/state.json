@@ -1,6 +1,26 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T23:14:15+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You said yes: putting phase 4, recommending to a friend, live."
+                },
+                {
+                    "at":  "2027-01-01T23:13:42+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 4 passes every test in Chrome, Firefox and Brave. Waiting for your yes to put it live."
+                },
+                {
+                    "at":  "2027-01-01T23:03:28+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 4, recommending to a friend, is built on a copy. Running the full tests now."
+                },
+                {
+                    "at":  "2027-01-01T22:46:28+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3 is live: 60 files compared, 0 different."
+                },
+                {
                     "at":  "2027-01-01T22:42:30+10:00",
                     "area":  "Movie dashboard",
                     "text":  "You said yes: putting phase 3, friends and notifications, live."
@@ -967,6 +987,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T23:14:15+10:00",
+                          "q":  "Put phase 4, recommending to a friend, live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T22:42:30+10:00",
                           "q":  "Put phase 3, friends and notifications, live?",
@@ -2090,14 +2115,14 @@
                            ]
               },
     "task":  {
-                 "title":  "Big update, phase 3: friends and notifications",
-                 "started":  "2027-01-01T22:17:42+10:00",
+                 "title":  "Big update, phase 4: recommend to a friend",
+                 "started":  "2027-01-01T22:46:28+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Look at the code",
+                                   "t":  "Check the web and the code",
                                    "s":  "done"
                                },
                                {
@@ -2114,11 +2139,11 @@
                                },
                                {
                                    "t":  "Show you",
-                                   "s":  "done"
+                                   "s":  "now"
                                },
                                {
                                    "t":  "Go live",
-                                   "s":  "now"
+                                   "s":  "todo"
                                }
                            ]
              },
@@ -2126,5 +2151,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T22:42:49+10:00"
+    "updated":  "2027-01-01T23:14:29+10:00"
 }
