@@ -1,6 +1,31 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T14:15:22+10:00",
+                    "area":  "Next features",
+                    "text":  "Three agents started on copies: sharing, connected accounts, watching activity"
+                },
+                {
+                    "at":  "2027-01-01T14:12:27+10:00",
+                    "area":  "Reviews",
+                    "text":  "You said yes: reviews, community ratings and recommendations are going live"
+                },
+                {
+                    "at":  "2027-01-01T09:59:50+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Plans for sharing and watching activity are ready, with questions"
+                },
+                {
+                    "at":  "2027-01-01T09:59:50+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Reviews, community ratings, recommendations and the community page are built and tested on a copy"
+                },
+                {
+                    "at":  "2027-01-01T07:24:19+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Movie posters are live on suggestions, the shortlist, the library, profiles and What friends watched"
+                },
+                {
                     "at":  "2027-01-01T07:04:35+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Poster plan ready: 141 of 141 sampled titles have a poster"
@@ -577,6 +602,111 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T14:14:27+10:00",
+                          "q":  "Sharing: who can share a watch party link?",
+                          "a":  "Only the host"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Watching activity: is an estimate good enough?",
+                          "a":  "Yes, a clear estimate"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Watching activity: should it be visible to others from the start?",
+                          "a":  "On, and they can turn it off"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "After the reviews are live, may I build sharing and then watching activity?",
+                          "a":  "Yes, build both on copies"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Watching activity: how much should be kept?",
+                          "a":  "The latest 5"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Does Make Moderator work after pasting the new Cloudflare code?",
+                          "a":  "I\u0027ll do it later"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Sharing: should friend invite links be built now?",
+                          "a":  "Yes, a simple version"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Sharing: should shared links show the poster and title in chats?",
+                          "a":  "Yes, with the poster"
+                      },
+                      {
+                          "at":  "2027-01-01T14:14:26+10:00",
+                          "q":  "Watching activity: include TV shows?",
+                          "a":  "Yes, both"
+                      },
+                      {
+                          "at":  "2027-01-01T14:12:27+10:00",
+                          "q":  "Sharing: which accounts should people be able to connect to their profile?",
+                          "a":  "As many as possible"
+                      },
+                      {
+                          "at":  "2027-01-01T14:12:27+10:00",
+                          "q":  "Put reviews, community ratings and recommendations live?",
+                          "a":  "Yes, put it all live"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "Build reviews first, then recommendations, on a copy?",
+                          "a":  "Yes, build it on a copy"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "When someone deletes their account, what happens to their ratings in the averages?",
+                          "a":  "Take them out"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "What should be possible with a rude or spam review?",
+                          "a":  "Admin plus Report button"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "Should TV shows get reviews, averages and recommendations too?",
+                          "a":  "Yes, both"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "Who should see community averages, reviews and recommendations?",
+                          "a":  "Everyone"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "How should ratings people have already given be counted?",
+                          "a":  "Import, then at login"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "What should happen to a review when its writer removes their star rating?",
+                          "a":  "Warn, then remove it"
+                      },
+                      {
+                          "at":  "2027-01-01T07:27:53+10:00",
+                          "q":  "Who can read a review written by someone with a private profile?",
+                          "a":  "Everyone"
+                      },
+                      {
+                          "at":  "2027-01-01T07:25:25+10:00",
+                          "q":  "Should ratings from people with a private profile count towards the community average?",
+                          "a":  "Yes, without names"
+                      },
+                      {
+                          "at":  "2027-01-01T07:25:25+10:00",
+                          "q":  "Do the posters work for you on the real website?",
+                          "a":  "Yes, they work"
+                      },
                       {
                           "at":  "2027-01-01T07:22:31+10:00",
                           "q":  "Put the movie posters live?",
@@ -1186,162 +1316,85 @@
                    }
                ],
     "tests":  {
-                  "at":  "2026-12-31T16:22:19+10:00",
+                  "at":  "2027-01-01T09:45:00+10:00",
                   "cols":  [
                                "Firefox",
                                "Chrome"
                            ],
                   "rows":  [
                                [
-                                   "Existing ratings and watched marks stay unchanged",
+                                   "Reviews, averages, recommendations and the community page (17 tests)",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Films in Watching moved to the small tiles",
+                                   "Accounts, profiles, friends and badges (77 tests)",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Tiles are 30px tall, with name, year, genres, rating, tick and cross",
+                                   "Admin page, reports and rating import (119 tests)",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Tiles scroll sideways and keep their place",
+                                   "Library, suggestions, shortlist and settings (222 tests)",
                                    "Pass",
                                    "Pass"
                                ],
                                [
-                                   "Shortlist adds and removes a tile, Start watching does not",
-                                   "Pass",
+                                   "Watch party (26 tests)",
+                                   "Not run",
                                    "Pass"
                                ],
                                [
-                                   "Tick, undo and cross work on each tile",
-                                   "Pass",
+                                   "Posters (31 tests)",
+                                   "Not run",
                                    "Pass"
                                ],
                                [
-                                   "Clear shortlist asks first, and keeps ratings and favourites",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Rating a film saves, and its tile stays",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Drop-down shows All, Not watched, Watched, Favourites",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Star adds and removes favourites",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Favourites show in the Films area",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Favourites and tiles survive a reload",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Clear all watched and Undo keep favourites",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Search and sort still work",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Shortlist button on every film works",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Setup opens, checks for Stremio and remembers addon ticks",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "Every film has language data and the language filter works",
-                                   "Pass",
-                                   "Pass"
-                               ],
-                               [
-                                   "All 671 films find a Stremio movie page",
-                                   "Pass",
-                                   "Not tested"
-                               ],
-                               [
-                                   "A click sends the right link, even with a slow or failed lookup",
-                                   "Pass",
-                                   "Not tested"
-                               ],
-                               [
-                                   "The real Stremio app opens on the film",
+                                   "Database rules (617 tests, no browser needed)",
                                    "Pass",
                                    "Pass"
                                ]
                            ]
               },
+    "questions":  [
+
+                  ],
     "task":  {
-                 "title":  "Movie posters",
-                 "started":  "2027-01-01T07:02:53+10:00",
+                 "title":  "Putting reviews, ratings and recommendations live",
+                 "started":  "2027-01-01T14:12:27+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Putting the posters live",
+                 "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Plan",
+                                   "t":  "Check the files",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Your answers",
+                                   "t":  "Database rules",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Build on a copy",
+                                   "t":  "Save your movie file",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test",
+                                   "t":  "Website",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Go live",
+                                   "t":  "Github",
                                    "s":  "now"
+                               },
+                               {
+                                   "t":  "Check the live site",
+                                   "s":  "todo"
                                }
                            ]
              },
     "status":  "working",
-    "questions":  [
-                      {
-                          "id":  "role-fix",
-                          "text":  "Can you make someone a Moderator now?",
-                          "why":  "In the role Movie Shelf Admin, add these two: datastore.entities.allocateIds (I think this one causes the message) and datastore.entities.delete (for removing pictures). Press Edit role, Add permissions, search each name, tick it, Add, then Update. Wait about 5 minutes and try again.",
-                          "options":  [
-                                          {
-                                              "label":  "Yes, it works now"
-                                          },
-                                          {
-                                              "label":  "Same message as before"
-                                          },
-                                          {
-                                              "label":  "A different message",
-                                              "desc":  "Type it in the box below instead."
-                                          }
-                                      ]
-                      }
-                  ],
-    "updated":  "2027-01-01T07:22:31+10:00"
+    "updated":  "2027-01-01T14:15:22+10:00"
 }
