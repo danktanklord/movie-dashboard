@@ -17,7 +17,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 :root[data-theme=dark][data-side=tv]{--bg:#1e1232;--card:#33214f;--ink:#f4eefc;--mute:#c3b4da;--hi:#bd9cff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:920px;margin:auto;padding:20px 16px 40px}
+main{padding:20px clamp(16px,2.5vw,64px) 40px}
 h1{font-size:clamp(28px,6vw,44px);font-weight:800;margin:0 0 4px}
 h2{font-size:18px;margin:24px 0 8px}
 p{margin:0;color:var(--mute)}
@@ -27,7 +27,8 @@ button:focus-visible{outline:3px solid var(--hi)}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .bar{display:grid;grid-template-columns:122px 1fr 40px;gap:8px;align-items:center;margin:4px 0}
 .bar i{display:block;height:12px;background:var(--hi);border-radius:2px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin-top:12px}
+#bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));column-gap:40px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(340px,22vw,420px)),1fr));gap:10px;margin-top:12px}
 article{display:flex;gap:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px}
 .facts{flex:1;min-width:0;display:flex;flex-direction:column}
 .poster{position:relative;flex:none;display:block;box-sizing:border-box;width:120px;aspect-ratio:2/3;overflow:hidden;border-radius:4px;background:var(--bg)}
@@ -56,7 +57,9 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #filterbox[hidden],#nolang[hidden],#refinebox[hidden]{display:none}
 #filterbox{max-height:min(510px,75vh)}
 #refinebox{left:auto;right:0;max-width:100%;max-height:min(700px,75vh)}
-#pickright{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
+@media(min-width:820px){#refine{position:relative}#refinebox{left:0;right:auto;max-width:none}}
+#refinewatched{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding-top:10px;border-top:2px solid var(--card)}
+#refinewatched button{padding:3px 9px;font-size:13px}
 #refinebtn::after{content:' ▾'}
 #refinebtn.on{background:var(--tag);color:#14213d}
 #filterbox label[hidden],#refinebox label[hidden]{display:none}
@@ -87,7 +90,7 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #picked li>span{color:var(--mute)}
 #picked li>strong{display:inline-block;vertical-align:middle;margin-right:8px}
 #picked li>.stars{display:inline-block;vertical-align:middle;font-size:23px;margin-top:0}
-#picked{position:relative}
+#picked{position:relative;max-width:888px}
 #picked .close{position:absolute;top:8px;right:8px;padding:2px 9px}
 @media(min-width:481px){#picked ul{padding-right:48px!important}}
 #pickrow{position:relative;margin-top:12px;margin-bottom:8px}
@@ -137,6 +140,7 @@ a:focus-visible{outline:3px solid var(--hi)}
 #picked .row button{border-color:var(--bg);padding:4px 9px;font-size:13px}
 #picked .row button[aria-pressed=true]{background:var(--tag);color:#14213d;border-color:var(--tag)}
 #clearshort{display:block;margin:4px 0 0 auto;padding:2px 6px;background:none;color:var(--mute);font-size:12px}
+@media(min-width:960px){#clearshort{margin-left:0}}
 #clearshort:hover{color:var(--hi)}
 #clearshort[hidden]{display:none}
 #sides{flex:none;display:inline-flex;gap:3px;padding:3px;background:var(--card);border-radius:8px}
@@ -190,7 +194,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-01 04:14:27',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-01 04:54:25',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -202,7 +206,7 @@ if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentEl
 <div id="update" role="status" hidden></div>
 <div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="setupbtn" aria-haspopup="dialog">Click here FIRST to get started</button><div id="mebar" hidden><button id="acctbtn" class="acct-open">Login</button><button id="mearrow" aria-label="More options" aria-expanded="false" aria-controls="memenu" hidden>▾</button><div id="memenu" hidden><div id="partyspot" hidden></div><button id="friendsbtn" class="friends-open">View friends</button><button id="badgesbtn">View badges</button><button id="acctset">Account settings</button><button id="logout">Logout</button></div></div></div>
 <div id="sumrow"><p id="sum"></p><button id="communitybtn" hidden>Community recommendations</button></div>
-<div class="row" id="pickrow"><button id="pick">Pick something for me</button><button id="partybtn" class="party-start" hidden>Start watch party</button><label style="align-self:center"><input type="checkbox" id="inc"> Include watched</label><div id="pickright"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="clear">Clear all watched</button></div></div>
+<div class="row" id="pickrow"><button id="pick">Pick something for me</button><button id="partybtn" class="party-start" hidden>Start watch party</button><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinewatched"><label><input type="checkbox" id="inc"> Include watched</label><button id="clear">Clear all watched</button></div><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div></div>
 <div id="picked" aria-live="polite"></div>
 <div id="strip" role="group" aria-label="Shortlist" hidden><button id="stripback" aria-label="Scroll back">‹</button><div id="watching"></div><button id="stripon" aria-label="Scroll forward">›</button></div>
 <button id="clearshort" hidden>Clear shortlist</button>
@@ -17679,7 +17683,7 @@ let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Arr
  for(const s of[MOVIE,TV]){const o=old[s.id]||{},ys=new Set(s.F.map(f=>f[1])),lo=Math.min(...ys),hi=Math.max(...ys),year=y=>Number.isInteger(y)&&y>=lo&&y<=hi?y:0;s.refine={from:year(o.from),to:year(o.to),genres:new Set((Array.isArray(o.genres)?o.genres:[]).map(g=>G.indexOf(g)).filter(i=>i>=0)),not:new Set((Array.isArray(o.not)?o.not:[]).map(g=>G.indexOf(g)).filter(i=>i>=0))};s.refine.not.forEach(i=>s.refine.genres.delete(i));for(const k of['langs','notLangs'])s.refine[k]=new Set((Array.isArray(o[k])?o[k]:[]).filter(l=>langNames(s).includes(l)));s.refine.notLangs.forEach(l=>s.refine.langs.delete(l));if(s.refine.from&&s.refine.to&&s.refine.from>s.refine.to)s.refine.from=s.refine.to=0}}
 function keepRefine(){const o={};for(const s of[MOVIE,TV])o[s.id]={from:s.refine.from,to:s.refine.to,genres:[...s.refine.genres].map(i=>G[i]),not:[...s.refine.not].map(i=>G[i]),langs:[...s.refine.langs],notLangs:[...s.refine.notLangs]};try{localStorage.setItem('shelfRefine',JSON.stringify(o))}catch(e){}refineState()}
 const canPick=f=>{const{from,to,genres,not,langs,notLangs}=S.refine,l=primary(f);return!notLangs.has(l)&&(!langs.size||langs.has(l))&&![...not].some(i=>f[2].includes(gkey(i)))&&!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
-function refineState(){const{from,to,genres,not,langs,notLangs}=S.refine,inL=[...langs].join(', '),notL=[...notLangs].join(', '),no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size||langs.size||notLangs.size);$('restricted').textContent=no?': '+no:'';$('langson').textContent=inL?': '+inL:'';$('langsoff').textContent=notL?': '+notL:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no,inL&&'in '+inL,notL&&'not in '+notL].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
+function refineState(){const{from,to,genres,not,langs,notLangs}=S.refine,inL=[...langs].join(', '),notL=[...notLangs].join(', '),no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size||langs.size||notLangs.size);$('restricted').textContent=no?': '+no:'';$('langson').textContent=inL?': '+inL:'';$('langsoff').textContent=notL?': '+notL:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'')+($('inc').checked?', watched included':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no,inL&&'in '+inL,notL&&'not in '+notL].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
 function drawRefine(){const r=S.refine,ys=S.F.map(f=>f[1]),lo=Math.min(...ys),hi=Math.max(...ys);for(const[id,k]of[['yearfrom','from'],['yearto','to']]){$(id).replaceChildren(new Option('Any',0),...Array.from({length:ys.length?hi-lo+1:0},(_,i)=>new Option(hi-i,hi-i)));$(id).value=r[k];
   // Picking a From year after the To year, or the other way round, moves the other one along with it.
   $(id).onchange=()=>{r[k]=+$(id).value;if(r.from&&r.to&&r.from>r.to){r.from=r.to=r[k];$('yearfrom').value=$('yearto').value=r[k]}keepRefine()}}
@@ -17726,11 +17730,12 @@ $('watchmovies').onclick=()=>{$('setup').close();scrollTo(0,0)};
 $('setup').onclick=e=>{if(e.target==$('setup')){const r=$('setup').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('setup').close()}};
 let undo=null,armed=false;
 function store(){try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}}
+$('inc').onchange=refineState;
 $('clear').onclick=()=>{const b=$('clear');
  if(undo!==null){saved=undo;undo=null;store();draw()}
  else if(!armed){armed=true}
  else{armed=false;undo={...saved};S.F.filter(f=>rec(f).w).forEach(f=>saved[K(f)]={w:false,r:rec(f).r,d:0});store();draw()}
- label()};
+ label();refineState()};
 function label(){$('clear').textContent=undo!==null?'Undo clear':armed?'Tap again to clear all':'Clear all watched'}
 document.addEventListener('click',e=>{if(e.target.id!='clear'){armed=false;undo=null;label()}},true);
 $('search').oninput=draw;

@@ -1,6 +1,46 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T14:53:56+10:00",
+                    "area":  "Layout",
+                    "text":  "The wider layout is built and tested on a copy: 1 to 8 tiles per row. Waiting for your yes"
+                },
+                {
+                    "at":  "2027-01-01T14:43:32+10:00",
+                    "area":  "Watching activity",
+                    "text":  "Watching activity is built on a copy and passes its tests. Not live"
+                },
+                {
+                    "at":  "2027-01-01T14:36:25+10:00",
+                    "area":  "Connected accounts",
+                    "text":  "Connected accounts is built on a copy and passes its tests against pretend platforms. Not live"
+                },
+                {
+                    "at":  "2027-01-01T14:35:04+10:00",
+                    "area":  "Layout",
+                    "text":  "Layout plan ready: 1, 2, 4, 5, 7 and 8 tiles per row measured at the sizes in your picture. Questions are open"
+                },
+                {
+                    "at":  "2027-01-01T14:33:43+10:00",
+                    "area":  "Layout",
+                    "text":  "New request: wider page, more tiles per row, recommendation controls on one row. Plan first, nothing changed yet"
+                },
+                {
+                    "at":  "2027-01-01T14:26:06+10:00",
+                    "area":  "Reviews",
+                    "text":  "You confirmed reviews and recommendations work with your real account"
+                },
+                {
+                    "at":  "2027-01-01T14:19:57+10:00",
+                    "area":  "Reviews",
+                    "text":  "Reviews, community ratings and recommendations are live and load on the website"
+                },
+                {
+                    "at":  "2027-01-01T14:16:32+10:00",
+                    "area":  "Reviews",
+                    "text":  "Rules, movie file, website and Github are updated; waiting for Google to finish the review lists"
+                },
+                {
                     "at":  "2027-01-01T14:15:22+10:00",
                     "area":  "Next features",
                     "text":  "Three agents started on copies: sharing, connected accounts, watching activity"
@@ -602,6 +642,61 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T14:54:25+10:00",
+                          "q":  "Put the wider layout live?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2027-01-01T14:44:49+10:00",
+                          "q":  "Connected accounts: do you have a registered business?",
+                          "a":  "No, leave them out"
+                      },
+                      {
+                          "at":  "2027-01-01T14:43:32+10:00",
+                          "q":  "Connected accounts: which ones should I get ready to switch on?",
+                          "a":  "Discord first"
+                      },
+                      {
+                          "at":  "2027-01-01T14:43:32+10:00",
+                          "q":  "Connected accounts: is paying for X okay?",
+                          "a":  "No, leave X off"
+                      },
+                      {
+                          "at":  "2027-01-01T14:43:32+10:00",
+                          "q":  "Layout: should the Refine button show when Include watched is on?",
+                          "a":  "Yes, show a note on the button"
+                      },
+                      {
+                          "at":  "2027-01-01T14:40:44+10:00",
+                          "q":  "Layout: build this on a copy?",
+                          "a":  "Yes, build it on a copy"
+                      },
+                      {
+                          "at":  "2027-01-01T14:40:08+10:00",
+                          "q":  "Layout: where should Include watched and Clear all watched go?",
+                          "a":  "Inside Refine Recommendations"
+                      },
+                      {
+                          "at":  "2027-01-01T14:39:24+10:00",
+                          "q":  "Layout: what is \"the star control\" in your request?",
+                          "a":  "Not needed, it was a mistake in the request"
+                      },
+                      {
+                          "at":  "2027-01-01T14:37:18+10:00",
+                          "q":  "Layout: what should the Library breakdown bars do on a wide screen?",
+                          "a":  "Two or more columns"
+                      },
+                      {
+                          "at":  "2027-01-01T14:36:52+10:00",
+                          "q":  "Layout: how should the three suggestions look on the wider page?",
+                          "a":  "Keep them stacked"
+                      },
+                      {
+                          "at":  "2027-01-01T14:26:06+10:00",
+                          "q":  "Do reviews and recommendations work with your real account?",
+                          "a":  "Yes, it all works"
+                      },
                       {
                           "at":  "2027-01-01T14:14:27+10:00",
                           "q":  "Sharing: who can share a watch party link?",
@@ -1360,23 +1455,33 @@
                            ]
               },
     "questions":  [
-
+                      {
+                          "id":  "role-fix",
+                          "text":  "Cloudflare steps to do now. Does Make Moderator work afterwards?",
+                          "why":  "1. Open admin-worker.js from our chat and copy all of it. 2. Log in to Cloudflare, open Workers and Pages, then tight-lab-f695, then Edit code. 3. Select everything in the editor, delete it, paste the copy and press Deploy. Don\u0027t change anything under Settings, your secrets stay as they are. 4. In Google Cloud, open IAM, then Roles, and check that the role used by your service account has all of these: datastore.databases.get, datastore.entities.get, datastore.entities.list, datastore.entities.create, datastore.entities.update, datastore.entities.delete, firebaseauth.users.get, firebaseauth.users.update. Add any that are missing and save. 5. Wait a few minutes, log in again at your-movieshelf.web.app/admin and try Make Moderator. 6. If that works, press Import ratings on the same page. Everyone\u0027s older ratings then count in the averages.",
+                          "options":  [
+                                          {
+                                              "label":  "Yes, both work now",
+                                              "desc":  "The person shows as Moderator and the import finished."
+                                          },
+                                          {
+                                              "label":  "Moderator works, import doesn\u0027t",
+                                              "desc":  "Type the import\u0027s message in the box instead if it shows one."
+                                          },
+                                          {
+                                              "label":  "It shows a message",
+                                              "desc":  "Type or paste the whole message in the box instead of clicking this."
+                                          }
+                                      ]
+                      }
                   ],
     "task":  {
-                 "title":  "Putting reviews, ratings and recommendations live",
-                 "started":  "2027-01-01T14:12:27+10:00",
+                 "title":  "Putting the wider layout live",
+                 "started":  "2027-01-01T14:54:25+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
-                               {
-                                   "t":  "Check the files",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Database rules",
-                                   "s":  "done"
-                               },
                                {
                                    "t":  "Save your movie file",
                                    "s":  "done"
@@ -1396,5 +1501,5 @@
                            ]
              },
     "status":  "working",
-    "updated":  "2027-01-01T14:15:22+10:00"
+    "updated":  "2027-01-01T14:54:52+10:00"
 }

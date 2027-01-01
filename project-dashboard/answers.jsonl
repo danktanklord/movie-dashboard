@@ -162,3 +162,15 @@
 {"id":"act-tv","value":["Yes, both (Recommended)"],"note":"","at":"2027-01-01T14:13:38+10:00"}
 {"id":"next-go","value":["Yes, build both on copies"],"note":"","at":"2027-01-01T14:13:44+10:00"}
 {"id":"role-fix","value":["I\u0027ll do it later"],"note":"","at":"2027-01-01T14:13:56+10:00"}
+{"id":"rev-try","value":["Yes, it all works"],"note":"","at":"2027-01-01T14:25:55+10:00"}
+{"id":"lay-star","value":[],"note":"what was the full line for this part of the request again?","at":"2027-01-01T14:36:21+10:00"}
+{"id":"lay-suggest","value":["Keep them stacked (Recommended)"],"note":"","at":"2027-01-01T14:36:37+10:00"}
+{"id":"lay-bars","value":["Two or more columns (Recommended)"],"note":"","at":"2027-01-01T14:36:55+10:00"}
+{"id":"lay-row","value":["Inside Refine Recommendations"],"note":"","at":"2027-01-01T14:39:40+10:00"}
+{"id":"lay-go","value":["Yes, build it on a copy"],"note":"","at":"2027-01-01T14:40:09+10:00"}
+{"id":"lay-hint","value":[],"note":"Yes because it is being moved into that section so the only way to click it will be inside Refine Recommendations","at":"2027-01-01T14:40:59+10:00"}
+{"id":"con-x","value":["No, leave X off (Recommended)"],"note":"","at":"2027-01-01T14:41:39+10:00"}
+{"id":"con-first","value":["Discord first (Recommended)"],"note":"","at":"2027-01-01T14:41:49+10:00"}
+{"id":"con-meta","value":["No, leave them out"],"note":"","at":"2027-01-01T14:42:11+10:00"}
+{"id":"role-fix","value":[],"note":"Bring up these instructions again for me to action now","at":"2027-01-01T14:42:57+10:00"}
+{"id":"lay-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T14:54:01+10:00"}
