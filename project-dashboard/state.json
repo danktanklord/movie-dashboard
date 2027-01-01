@@ -1,6 +1,26 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T22:42:30+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You said yes: putting phase 3, friends and notifications, live."
+                },
+                {
+                    "at":  "2027-01-01T22:41:59+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3 passes every test in Chrome and Firefox, and the watch party in Brave too. Waiting for your yes to put it live."
+                },
+                {
+                    "at":  "2027-01-01T22:28:33+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3: all 709 database rule tests pass. Running the full browser tests now."
+                },
+                {
+                    "at":  "2027-01-01T22:17:42+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 2, the watch party, is live. 58 files compared with the live website, none different."
+                },
+                {
                     "at":  "2027-01-01T22:11:25+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Putting phase 2, the watch party, live."
@@ -947,6 +967,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T22:42:30+10:00",
+                          "q":  "Put phase 3, friends and notifications, live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T22:11:25+10:00",
                           "q":  "Put phase 2, the watch party, live?",
@@ -2065,18 +2090,14 @@
                            ]
               },
     "task":  {
-                 "title":  "Big update, phase 2: watch party",
-                 "started":  "2027-01-01T21:46:57+10:00",
+                 "title":  "Big update, phase 3: friends and notifications",
+                 "started":  "2027-01-01T22:17:42+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Look at the code and browsers",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Test Brave",
+                                   "t":  "Look at the code",
                                    "s":  "done"
                                },
                                {
@@ -2084,7 +2105,11 @@
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test in Chrome, Firefox and Brave",
+                                   "t":  "Test the database rules",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test in Chrome and Firefox",
                                    "s":  "done"
                                },
                                {
@@ -2093,7 +2118,7 @@
                                },
                                {
                                    "t":  "Go live",
-                                   "s":  "done"
+                                   "s":  "now"
                                }
                            ]
              },
@@ -2101,5 +2126,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T22:15:06+10:00"
+    "updated":  "2027-01-01T22:42:49+10:00"
 }
