@@ -1,6 +1,21 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T15:21:06+10:00",
+                    "area":  "Social",
+                    "text":  "Putting sharing, invites and watching activity live: rules first"
+                },
+                {
+                    "at":  "2027-01-01T15:20:01+10:00",
+                    "area":  "Social",
+                    "text":  "Sharing, invites and watching activity are combined and tested on a copy. Ready for your yes"
+                },
+                {
+                    "at":  "2027-01-01T15:08:22+10:00",
+                    "area":  "Layout",
+                    "text":  "The centred suggestion box is live, on the website and Github too. Now testing the three new features together"
+                },
+                {
                     "at":  "2027-01-01T15:07:01+10:00",
                     "area":  "Layout",
                     "text":  "Putting the centred suggestion box live"
@@ -672,6 +687,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T15:21:06+10:00",
+                          "q":  "Put sharing, invites and watching activity live?",
+                          "a":  "Yes, put it all live"
+                      },
                       {
                           "at":  "2027-01-01T15:07:01+10:00",
                           "q":  "Which list should get the little x?",
@@ -1533,5 +1553,5 @@
     "questions":  [
 
                   ],
-    "updated":  "2027-01-01T15:07:01+10:00"
+    "updated":  "2027-01-01T15:21:06+10:00"
 }
