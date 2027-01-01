@@ -193,3 +193,10 @@
 {"id":"anim-pay","value":["I give VIP by hand (Recommended)"],"note":"","at":"2027-01-01T15:32:24+10:00"}
 {"id":"roles-go","value":["Yes, all three on a copy"],"note":"","at":"2027-01-01T15:32:29+10:00"}
 {"id":"under-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T15:35:56+10:00"}
+{"id":"mod-list","value":["A card on the Friends page (Recommended)"],"note":"","at":"2027-01-01T15:37:52+10:00"}
+{"id":"mod-mine","value":["No, not mine (Recommended)"],"note":"","at":"2027-01-01T15:38:06+10:00"}
+{"id":"side-tiles","value":["Same size as the library tiles (Recommended)"],"note":"","at":"2027-01-01T15:57:00+10:00"}
+{"id":"side-all","value":["Open its own page (Recommended)"],"note":"","at":"2027-01-01T15:57:05+10:00"}
+{"id":"side-odd","value":["One wider tile each (Recommended)"],"note":"","at":"2027-01-01T15:57:18+10:00"}
+{"id":"side-empty","value":["Recently reviewed uses the full width (Recommended)"],"note":"","at":"2027-01-01T15:57:24+10:00"}
+{"id":"roles-live","value":["Yes, put it all live (Recommended)"],"note":"","at":"2027-01-01T16:43:14+10:00"}

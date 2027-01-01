@@ -1,6 +1,41 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T16:43:53+10:00",
+                    "area":  "Layout",
+                    "text":  "Yes to everything: rules first, then the website, your file and Github"
+                },
+                {
+                    "at":  "2027-01-01T16:22:32+10:00",
+                    "area":  "Layout",
+                    "text":  "Side by side layout, Moderator tools, role labels and animated pictures are tested on a copy and ready to look at"
+                },
+                {
+                    "at":  "2027-01-01T15:59:40+10:00",
+                    "area":  "Layout",
+                    "text":  "Building Shortlist and Recently reviewed side by side on a copy"
+                },
+                {
+                    "at":  "2027-01-01T15:56:37+10:00",
+                    "area":  "Layout",
+                    "text":  "Four questions about Shortlist and Recently reviewed side by side"
+                },
+                {
+                    "at":  "2027-01-01T15:55:48+10:00",
+                    "area":  "Layout",
+                    "text":  "Asked for: Shortlist and Recently reviewed next to each other, half the width each, with View all on both. Building on a copy"
+                },
+                {
+                    "at":  "2027-01-01T15:54:08+10:00",
+                    "area":  "Layout",
+                    "text":  "Adding a Shortlist heading above the shortlist, on a copy"
+                },
+                {
+                    "at":  "2027-01-01T15:39:09+10:00",
+                    "area":  "Roles",
+                    "text":  "The moved button and setup note are live. Building roles on a copy"
+                },
+                {
                     "at":  "2027-01-01T15:36:46+10:00",
                     "area":  "Layout",
                     "text":  "Putting the moved Community recommendations button and the setup note live"
@@ -727,6 +762,41 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T16:43:53+10:00",
+                          "q":  "Put the new layout and the three role features live?",
+                          "a":  "Yes, put it all live (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T15:59:40+10:00",
+                          "q":  "What if your shortlist is empty?",
+                          "a":  "Recently reviewed uses the full width (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T15:59:40+10:00",
+                          "q":  "What if the window is 3 tiles wide?",
+                          "a":  "One wider tile each (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T15:59:40+10:00",
+                          "q":  "What should View all do?",
+                          "a":  "Open its own page (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T15:59:40+10:00",
+                          "q":  "What should the tiles look like in Shortlist and Recently reviewed?",
+                          "a":  "Same size as the library tiles (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T15:39:09+10:00",
+                          "q":  "May a Moderator end a party that you host?",
+                          "a":  "No, not mine"
+                      },
+                      {
+                          "at":  "2027-01-01T15:39:09+10:00",
+                          "q":  "Where should Moderators open the user list?",
+                          "a":  "A card on the Friends page"
+                      },
                       {
                           "at":  "2027-01-01T15:35:49+10:00",
                           "q":  "Start building after these answers?",
@@ -1619,63 +1689,22 @@
                                ]
                            ]
               },
+    "questions":  [
+
+                  ],
     "task":  {
-                 "title":  "Centring the three buttons",
-                 "started":  "2027-01-01T15:27:41+10:00",
+                 "title":  "Putting the new layout and role features live",
+                 "started":  "2027-01-01T16:43:53+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Check",
+                                   "t":  "",
                                    "s":  "now"
-                               },
-                               {
-                                   "t":  "Change a copy",
-                                   "s":  "todo"
-                               },
-                               {
-                                   "t":  "Test",
-                                   "s":  "todo"
-                               },
-                               {
-                                   "t":  "Show you",
-                                   "s":  "todo"
                                }
                            ]
              },
     "status":  "working",
-    "questions":  [
-                      {
-                          "id":  "mod-list",
-                          "text":  "Where should Moderators open the user list?",
-                          "why":  "Ending a party gets a button on the host\u0027s profile and in the party. The user list needs a place too. It shows usernames and sign-up dates, no emails.",
-                          "options":  [
-                                          {
-                                              "label":  "A card on the Friends page (Recommended)",
-                                              "desc":  "Only Moderators and you see it."
-                                          },
-                                          {
-                                              "label":  "In the View my profile menu",
-                                              "desc":  "An extra line that only Moderators and you see."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "mod-mine",
-                          "text":  "May a Moderator end a party that you host?",
-                          "why":  "They can end anyone else\u0027s.",
-                          "options":  [
-                                          {
-                                              "label":  "No, not mine (Recommended)",
-                                              "desc":  "Only you can end your own party."
-                                          },
-                                          {
-                                              "label":  "Yes, any party",
-                                              "desc":  "The same rule for everyone."
-                                          }
-                                      ]
-                      }
-                  ],
-    "updated":  "2027-01-01T15:36:46+10:00"
+    "updated":  "2027-01-01T16:43:53+10:00"
 }
