@@ -1,6 +1,36 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T22:11:25+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Putting phase 2, the watch party, live."
+                },
+                {
+                    "at":  "2027-01-01T22:10:30+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 2 passes all its tests on the copy. Waiting for your yes to go live."
+                },
+                {
+                    "at":  "2027-01-01T21:52:43+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 2 is built on a copy: joining from other browsers, recommending from your shortlist in the chat, and emojis. Testing now."
+                },
+                {
+                    "at":  "2027-01-01T21:49:52+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Tested: Brave can host a watch party, with sound, and the host does not hear it twice here. Chrome and Edge also pass."
+                },
+                {
+                    "at":  "2027-01-01T21:46:57+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Brave is installed from brave.com, to test hosting and joining."
+                },
+                {
+                    "at":  "2027-01-01T21:46:57+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 6 is live: faster suggestions, View More with a pop-up, and larger posters. 57 files compared, 0 different."
+                },
+                {
                     "at":  "2027-01-01T21:40:45+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Putting phase 6 live."
@@ -917,6 +947,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T22:11:25+10:00",
+                          "q":  "Put phase 2, the watch party, live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T21:40:45+10:00",
                           "q":  "Put phase 6 live?",
@@ -2030,14 +2065,18 @@
                            ]
               },
     "task":  {
-                 "title":  "Big update, phase 6: loading and the information pop-up",
-                 "started":  "2027-01-01T20:52:42+10:00",
+                 "title":  "Big update, phase 2: watch party",
+                 "started":  "2027-01-01T21:46:57+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Measure",
+                                   "t":  "Look at the code and browsers",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test Brave",
                                    "s":  "done"
                                },
                                {
@@ -2045,7 +2084,7 @@
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test in Chrome and Firefox",
+                                   "t":  "Test in Chrome, Firefox and Brave",
                                    "s":  "done"
                                },
                                {
@@ -2054,7 +2093,7 @@
                                },
                                {
                                    "t":  "Go live",
-                                   "s":  "now"
+                                   "s":  "done"
                                }
                            ]
              },
@@ -2062,5 +2101,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T21:41:01+10:00"
+    "updated":  "2027-01-01T22:15:06+10:00"
 }
