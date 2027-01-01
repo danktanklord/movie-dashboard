@@ -1,6 +1,41 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T20:47:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Putting phase 1 live."
+                },
+                {
+                    "at":  "2027-01-01T20:47:08+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 1 is built and tested on a copy. Waiting for your yes to go live."
+                },
+                {
+                    "at":  "2027-01-01T20:29:35+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Changed answer on animated films (in the chat): they get the colour of their other genre. Everything else keeps its colour."
+                },
+                {
+                    "at":  "2027-01-01T20:28:56+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Tile colours will follow the first genre listed, added to phase 1."
+                },
+                {
+                    "at":  "2027-01-01T20:21:49+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Started phase 1 of the big update on a copy."
+                },
+                {
+                    "at":  "2027-01-01T20:13:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The plan for the big update is ready, with 18 questions. Nothing of it is built yet."
+                },
+                {
+                    "at":  "2027-01-01T20:13:43+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Genre colours and the Leave a review button are live on the website and Github."
+                },
+                {
                     "at":  "2027-01-01T20:09:44+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Putting the genre colours and Leave a review live."
@@ -852,6 +887,106 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T20:47:43+10:00",
+                          "q":  "Put phase 1 live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:28:56+10:00",
+                          "q":  "Which colour should animated films get?",
+                          "a":  "The first genre listed, for all films"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Do you approve the plan for the big update?",
+                          "a":  "Yes, start with phase 1 (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "How long may a description be before View More?",
+                          "a":  "About 150 characters (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "May someone delete comments under their own review?",
+                          "a":  "No"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Which formatting should comments have?",
+                          "a":  "All of it, with 8 set colours (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "How should comment formatting be kept safe?",
+                          "a":  "Save no HTML at all (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Where should notifications be?",
+                          "a":  "A bell next to View my profile (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Whose films should What friends watched show?",
+                          "a":  "People I follow and friends (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Who can see your friends list?",
+                          "a":  "Everyone who can see my profile"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "May friends see each other\u0027s lists when a profile is private?",
+                          "a":  "Yes, friends can (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "May I download and install Brave on this PC to test hosting?",
+                          "a":  "Yes, install Brave (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "May people join a watch party on a phone?",
+                          "a":  "Yes, as a guest (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Someone wants to host a watch party in a browser that can\u0027t share sound, such as Firefox. What then?",
+                          "a":  "Don\u0027t let them host"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Should the small What friends watched tiles also get the year and genre?",
+                          "a":  "Yes, there too (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "What should happen with the other languages?",
+                          "a":  "Hide them"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Are these the right 26 languages?",
+                          "a":  "Yes, these 26 (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "What should the filter button say after you choose something?",
+                          "a":  "Filter: Watched (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Big update: when should each phase go live?",
+                          "a":  "After each phase, with my yes (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T20:21:49+10:00",
+                          "q":  "Big update: which order should I build in?",
+                          "a":  "1, 6, 2, 3, 4, 5, 7 (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T20:09:44+10:00",
                           "q":  "Put the genre colours and the Leave a review button live?",
@@ -1860,22 +1995,18 @@
                            ]
               },
     "task":  {
-                 "title":  "Leave a review button and genre colours: plan first",
-                 "started":  "2027-01-01T18:09:34+10:00",
+                 "title":  "Big update, phase 1: small improvements",
+                 "started":  "2027-01-01T20:21:49+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Genre colours and Leave a review: finishing the copy",
+                 "note":  "",
                  "steps":  [
-                               {
-                                   "t":  "Plan and questions",
-                                   "s":  "done"
-                               },
                                {
                                    "t":  "Build on a copy",
                                    "s":  "now"
                                },
                                {
-                                   "t":  "Test",
+                                   "t":  "Test in Chrome and Firefox",
                                    "s":  "todo"
                                },
                                {
@@ -1883,7 +2014,7 @@
                                    "s":  "todo"
                                },
                                {
-                                   "t":  "Put live",
+                                   "t":  "Go live",
                                    "s":  "todo"
                                }
                            ]
@@ -1892,5 +2023,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T20:09:44+10:00"
+    "updated":  "2027-01-01T20:47:44+10:00"
 }
