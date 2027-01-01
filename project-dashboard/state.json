@@ -1,6 +1,31 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T20:09:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Putting the genre colours and Leave a review live."
+                },
+                {
+                    "at":  "2027-01-01T20:07:50+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Genre colours and Leave a review are built and tested on a copy. Waiting for your yes to go live."
+                },
+                {
+                    "at":  "2027-01-01T18:10:43+10:00",
+                    "area":  "Library",
+                    "text":  "Plan approved: whole tile coloured by its most specific genre, everywhere"
+                },
+                {
+                    "at":  "2027-01-01T18:09:34+10:00",
+                    "area":  "Library",
+                    "text":  "Asked for: a Leave a review button on library tiles, and a tile colour for each main genre"
+                },
+                {
+                    "at":  "2027-01-01T18:09:34+10:00",
+                    "area":  "Layout",
+                    "text":  "New suggestion box live: up to three suggestions next to each other"
+                },
+                {
                     "at":  "2027-01-01T18:05:54+10:00",
                     "area":  "Layout",
                     "text":  "Approved, putting the new suggestion box live"
@@ -827,6 +852,46 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T20:09:44+10:00",
+                          "q":  "Put the genre colours and the Leave a review button live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:43+10:00",
+                          "q":  "Can I build this plan on a copy?",
+                          "a":  "Yes, build it on a copy"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:43+10:00",
+                          "q":  "When should Leave a review show?",
+                          "a":  "On every tile (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:43+10:00",
+                          "q":  "Should the Library breakdown bars use the same colours?",
+                          "a":  "Yes (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:42+10:00",
+                          "q":  "Should TV shows get genre colours too?",
+                          "a":  "Yes, the same colours (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:42+10:00",
+                          "q":  "Where should the colours show?",
+                          "a":  "Every film tile"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:42+10:00",
+                          "q":  "How should I pick the main genre?",
+                          "a":  "The most specific one (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T18:10:42+10:00",
+                          "q":  "How much of the tile should be coloured?",
+                          "a":  "The whole tile (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T18:05:54+10:00",
                           "q":  "Can I put the new suggestion box live?",
@@ -1795,31 +1860,31 @@
                            ]
               },
     "task":  {
-                 "title":  "Suggestion box: up to 3 next to each other",
-                 "started":  "2027-01-01T18:00:09+10:00",
+                 "title":  "Leave a review button and genre colours: plan first",
+                 "started":  "2027-01-01T18:09:34+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "Putting the new suggestion box live",
+                 "note":  "Genre colours and Leave a review: finishing the copy",
                  "steps":  [
                                {
-                                   "t":  "Look at it now",
+                                   "t":  "Plan and questions",
                                    "s":  "done"
                                },
                                {
                                    "t":  "Build on a copy",
-                                   "s":  "done"
+                                   "s":  "now"
                                },
                                {
                                    "t":  "Test",
-                                   "s":  "done"
+                                   "s":  "todo"
                                },
                                {
                                    "t":  "Show you",
-                                   "s":  "done"
+                                   "s":  "todo"
                                },
                                {
                                    "t":  "Put live",
-                                   "s":  "now"
+                                   "s":  "todo"
                                }
                            ]
              },
@@ -1827,5 +1892,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T18:05:54+10:00"
+    "updated":  "2027-01-01T20:09:44+10:00"
 }
