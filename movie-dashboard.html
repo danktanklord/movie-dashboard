@@ -93,8 +93,8 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #picked{position:relative;max-width:888px;margin-inline:auto}
 #picked .close{position:absolute;top:8px;right:8px;padding:2px 9px}
 @media(min-width:481px){#picked ul{padding-right:48px!important}}
-#pickrow{position:relative;justify-content:center;margin-top:12px;margin-bottom:8px}
-#pick{background:var(--tag);color:#14213d}
+#pickrow,#recrow{position:relative;justify-content:center;margin-top:16px}#recrow{margin:12px 0 8px}
+#pick{background:var(--tag);color:#14213d;width:min(100%,400px);padding:14px 10px;font-size:clamp(20px,6vw,24px);line-height:1.25;font-weight:700;border-radius:8px}
 .fav{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;background:none;color:var(--mute);vertical-align:middle}
 .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .fav:hover{color:var(--hi)}
@@ -122,7 +122,7 @@ main[data-short]:not([data-page])>:not(.head):not(#pair):not(#shortbackrow):not(
 .tile>.fav[aria-pressed=true]{background:none;color:#e8a800}
 .tile :focus-visible{outline-offset:-3px}
 /* The community's average: smaller, in the page's own colour and with a label, so it can't be taken for your own stars. */
-#sumrow{text-align:center}#communitybtn{display:block;margin:0 auto}#communitybtn[hidden]{display:none}
+#sumrow{text-align:center}#communitybtn[hidden]{display:none}
 .crowd{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-height:20px;margin-top:4px;font-size:13px;line-height:20px;color:var(--mute)}
 .crowd-label{font-weight:600}.crowd b{color:var(--ink)}
 .crowd-stars{position:relative;font-size:15px;line-height:20px;white-space:nowrap;color:color-mix(in srgb,var(--mute) 45%,transparent)}
@@ -196,7 +196,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-01 06:44:18',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-01 07:53:45',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -208,8 +208,8 @@ if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentEl
 <div id="update" role="status" hidden></div>
 <div class="head"><h1>My Movie shelf</h1><div id="sides" role="group" aria-label="Movies or TV shows"><button data-side="movie" aria-pressed="true">Movies</button><button data-side="tv" aria-pressed="false">TV shows</button></div><button id="setupbtn" aria-haspopup="dialog">Click here FIRST to get started</button><div id="mebar" hidden><button id="acctbtn" class="acct-open">Login</button><button id="mearrow" aria-label="More options" aria-expanded="false" aria-controls="memenu" hidden>▾</button><div id="memenu" hidden><div id="partyspot" hidden></div><button id="friendsbtn" class="friends-open">View friends</button><button id="badgesbtn">View badges</button><button id="acctset">Account settings</button><button id="logout">Logout</button></div></div></div>
 <div id="sumrow"><p id="sum"></p></div>
-<div class="row" id="pickrow"><button id="pick">Pick something for me</button><button id="partybtn" class="party-start" hidden>Start watch party</button><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinewatched"><label><input type="checkbox" id="inc"> Include watched</label><button id="clear">Clear all watched</button></div><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div></div>
-<button id="communitybtn" hidden>Community recommendations</button>
+<div class="row" id="pickrow"><button id="pick">Pick something for me</button></div>
+<div class="row" id="recrow"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinewatched"><label><input type="checkbox" id="inc"> Include watched</label><button id="clear">Clear all watched</button></div><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="communitybtn" hidden>Community recommendations</button></div>
 <div id="picked" aria-live="polite"></div>
 <div class="row" id="shortbackrow" hidden><button id="shortback"></button></div>
 <div id="pair"><section id="shorthalf" class="pairhalf" aria-labelledby="shortname" hidden><div class="pairhead"><h2 id="shortname" tabindex="-1">Shortlist</h2><button id="shortall" aria-label="View all of your shortlist">View all</button></div><div id="watching" class="pairlist"></div><button id="clearshort" hidden>Clear shortlist</button></section></div>
@@ -17841,7 +17841,7 @@ if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.
  window.accountShelf={...accounts,friends,launches,opened(f,s){launches.opened(s.found.has(f[0])?s.found.get(f[0]):lookup(f,s))},changed(){accounts.changed();reviews.changed();friends.redraw()}};
  reviews.changed();window.accountShelf.community=community;$('communitybtn').hidden=false;$('communitybtn').onclick=()=>friends.show('!');
  header=startHeader({accounts,friends,bar:$('mebar'),main:$('acctbtn'),arrow:$('mearrow'),menu:$('memenu'),asks:$('friendsbtn'),badges:$('badgesbtn'),settings:$('acctset'),out:$('logout'),invites:()=>invites?.count||0});
- invites=startInvites({accounts,spot:$('partyspot'),buttons:[$('partybtn')],marked:()=>header()});
+ invites=startInvites({accounts,spot:$('partyspot'),marked:()=>header()});
  if(location.hash=='#login'){history.replaceState(null,'',location.pathname+location.search);if(accounts.people.phase!='in')accounts.open()}
 }).catch(e=>console.warn('Accounts are not available',e));
 </script>

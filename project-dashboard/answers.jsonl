@@ -200,3 +200,11 @@
 {"id":"side-odd","value":["One wider tile each (Recommended)"],"note":"","at":"2027-01-01T15:57:18+10:00"}
 {"id":"side-empty","value":["Recently reviewed uses the full width (Recommended)"],"note":"","at":"2027-01-01T15:57:24+10:00"}
 {"id":"roles-live","value":["Yes, put it all live (Recommended)"],"note":"","at":"2027-01-01T16:43:14+10:00"}
+{"id":"roles-work","value":["I\u0027ll do it later"],"note":"","at":"2027-01-01T17:06:39+10:00"}
+{"id":"tidy-pairs","value":["The pairs in the sketch (Recommended)"],"note":"","at":"2027-01-01T17:28:18+10:00"}
+{"id":"tidy-more","value":["Open up right there (Recommended)"],"note":"","at":"2027-01-01T17:28:22+10:00"}
+{"id":"tidy-sugg","value":["Yes, all buttons on one line (Recommended)"],"note":"","at":"2027-01-01T17:28:31+10:00"}
+{"id":"tidy-sugg","value":["Leave it as it is"],"note":"","at":"2027-01-01T17:28:34+10:00"}
+{"id":"tidy-friends","value":["Yes, cards next to each other (Recommended)"],"note":"","at":"2027-01-01T17:28:48+10:00"}
+{"id":"tidy-go","value":["Yes, build it on a copy"],"note":"","at":"2027-01-01T17:28:50+10:00"}
+{"id":"tidy-live","value":["Yes, put it live (Recommended)"],"note":"","at":"2027-01-01T17:53:15+10:00"}

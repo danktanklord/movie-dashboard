@@ -1,6 +1,51 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T17:53:44+10:00",
+                    "area":  "Layout",
+                    "text":  "Approved, putting the new layout live"
+                },
+                {
+                    "at":  "2027-01-01T17:53:11+10:00",
+                    "area":  "Layout",
+                    "text":  "New layout tested in Chrome and Firefox, pictures shown"
+                },
+                {
+                    "at":  "2027-01-01T17:38:07+10:00",
+                    "area":  "Layout",
+                    "text":  "Homepage, profiles and Friends page built on a copy. The new layout passes at 9 screen widths"
+                },
+                {
+                    "at":  "2027-01-01T17:29:38+10:00",
+                    "area":  "Layout",
+                    "text":  "Plan approved, suggestion box stays as it is"
+                },
+                {
+                    "at":  "2027-01-01T17:27:52+10:00",
+                    "area":  "Layout",
+                    "text":  "Plan and five questions for the tidier homepage, profiles and Friends page"
+                },
+                {
+                    "at":  "2027-01-01T17:27:27+10:00",
+                    "area":  "Layout",
+                    "text":  "Asked for: less empty space on profiles and the Friends page, a bigger Pick something for me, Refine next to Community recommendations, no Start watch party on the homepage"
+                },
+                {
+                    "at":  "2027-01-01T17:18:09+10:00",
+                    "area":  "Accounts",
+                    "text":  "Cloudflare step done by you"
+                },
+                {
+                    "at":  "2027-01-01T17:07:10+10:00",
+                    "area":  "Accounts",
+                    "text":  "Cloudflare step: later. Role features stay off until then"
+                },
+                {
+                    "at":  "2027-01-01T16:47:59+10:00",
+                    "area":  "Layout",
+                    "text":  "Live: Shortlist and Recently reviewed side by side, Moderator tools, role labels and animated pictures (57 files checked, 0 different)"
+                },
+                {
                     "at":  "2027-01-01T16:43:53+10:00",
                     "area":  "Layout",
                     "text":  "Yes to everything: rules first, then the website, your file and Github"
@@ -762,6 +807,41 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T17:53:44+10:00",
+                          "q":  "Can I put the new layout live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T17:29:38+10:00",
+                          "q":  "Can I build this plan on a copy?",
+                          "a":  "Yes, build it on a copy"
+                      },
+                      {
+                          "at":  "2027-01-01T17:29:38+10:00",
+                          "q":  "Is the Friends page layout in the sketch right?",
+                          "a":  "Yes, cards next to each other (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T17:29:38+10:00",
+                          "q":  "Should the suggestion box get tighter too?",
+                          "a":  "Leave it as it is"
+                      },
+                      {
+                          "at":  "2027-01-01T17:29:38+10:00",
+                          "q":  "What should Show more do on a profile?",
+                          "a":  "Open up right there (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T17:29:38+10:00",
+                          "q":  "Which profile sections should share a row?",
+                          "a":  "The pairs in the sketch (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-01T17:07:00+10:00",
+                          "q":  "Have you pasted the new admin file in Cloudflare and clicked Update labels?",
+                          "a":  "I\u0027ll do it later"
+                      },
                       {
                           "at":  "2027-01-01T16:43:53+10:00",
                           "q":  "Put the new layout and the three role features live?",
@@ -1689,22 +1769,38 @@
                                ]
                            ]
               },
-    "questions":  [
-
-                  ],
     "task":  {
-                 "title":  "Putting the new layout and role features live",
-                 "started":  "2027-01-01T16:43:53+10:00",
+                 "title":  "Tidier homepage, profiles and Friends page: plan first",
+                 "started":  "2027-01-01T17:27:27+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "",
+                 "note":  "Putting the new layout live",
                  "steps":  [
                                {
-                                   "t":  "",
+                                   "t":  "Plan and questions",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Build on a copy",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Test",
+                                   "s":  "done"
+                               },
+                               {
+                                   "t":  "Show you",
                                    "s":  "now"
+                               },
+                               {
+                                   "t":  "Put live",
+                                   "s":  "todo"
                                }
                            ]
              },
+    "questions":  [
+
+                  ],
     "status":  "working",
-    "updated":  "2027-01-01T16:43:53+10:00"
+    "updated":  "2027-01-01T17:53:44+10:00"
 }
