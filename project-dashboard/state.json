@@ -1,6 +1,16 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T15:36:46+10:00",
+                    "area":  "Layout",
+                    "text":  "Putting the moved Community recommendations button and the setup note live"
+                },
+                {
+                    "at":  "2027-01-01T15:35:49+10:00",
+                    "area":  "Roles",
+                    "text":  "The centring is live. The moved button and setup note are ready to look at. Starting on Moderator powers, labels and animated pictures, on a copy"
+                },
+                {
                     "at":  "2027-01-01T15:31:17+10:00",
                     "area":  "Layout",
                     "text":  "Putting the centred buttons and film count live. Next on a copy: Community recommendations under the buttons, and a note in the setup"
@@ -717,6 +727,46 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "Start building after these answers?",
+                          "a":  "Yes, all three on a copy"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "How should people pay for VIP?",
+                          "a":  "I give VIP by hand"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "Who should be able to use an animated picture?",
+                          "a":  "VIPs, Moderators and me"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "Where should the label show?",
+                          "a":  "Everywhere a name appears"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "Which roles should everyone see?",
+                          "a":  "Admin, Moderator and VIP"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "How should a Moderator recognise an account to verify?",
+                          "a":  "Leave verifying to me"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "What may a Moderator see about a running watch party?",
+                          "a":  "Host and all guest names"
+                      },
+                      {
+                          "at":  "2027-01-01T15:35:49+10:00",
+                          "q":  "Where should Moderators do their work?",
+                          "a":  "Buttons on profiles and parties"
+                      },
                       {
                           "at":  "2027-01-01T15:30:15+10:00",
                           "q":  "What should I plan next?",
@@ -1594,148 +1644,38 @@
                                }
                            ]
              },
+    "status":  "working",
     "questions":  [
                       {
-                          "id":  "mod-page",
-                          "text":  "Where should Moderators do their work?",
-                          "why":  "You already have an admin page at /admin.",
+                          "id":  "mod-list",
+                          "text":  "Where should Moderators open the user list?",
+                          "why":  "Ending a party gets a button on the host\u0027s profile and in the party. The user list needs a place too. It shows usernames and sign-up dates, no emails.",
                           "options":  [
                                           {
-                                              "label":  "The admin page, only their parts (Recommended)",
-                                              "desc":  "They log in at /admin and see just their three powers."
+                                              "label":  "A card on the Friends page (Recommended)",
+                                              "desc":  "Only Moderators and you see it."
                                           },
                                           {
-                                              "label":  "Buttons on profiles and parties",
-                                              "desc":  "No separate page. This is more work to build."
+                                              "label":  "In the View my profile menu",
+                                              "desc":  "An extra line that only Moderators and you see."
                                           }
                                       ]
                       },
                       {
-                          "id":  "mod-party",
-                          "text":  "What may a Moderator see about a running watch party?",
-                          "why":  "They need to pick the right one to end. They never see the chat.",
+                          "id":  "mod-mine",
+                          "text":  "May a Moderator end a party that you host?",
+                          "why":  "They can end anyone else\u0027s.",
                           "options":  [
                                           {
-                                              "label":  "Host and number of people (Recommended)",
-                                              "desc":  "Guest names stay private."
+                                              "label":  "No, not mine (Recommended)",
+                                              "desc":  "Only you can end your own party."
                                           },
                                           {
-                                              "label":  "Host and all guest names",
-                                              "desc":  "They can see who is watching with whom."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "mod-verify",
-                          "text":  "How should a Moderator recognise an account to verify?",
-                          "why":  "They don’t see emails. An account that isn’t verified has no username yet, only the name the person asked for.",
-                          "options":  [
-                                          {
-                                              "label":  "Name and sign-up date (Recommended)",
-                                              "desc":  "No part of the email is shown."
-                                          },
-                                          {
-                                              "label":  "Also a partly hidden email",
-                                              "desc":  "Such as j•••@gmail.com."
-                                          },
-                                          {
-                                              "label":  "Leave verifying to me",
-                                              "desc":  "Moderators get the other two powers only."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "role-which",
-                          "text":  "Which roles should everyone see?",
-                          "why":  "A small label next to the name.",
-                          "options":  [
-                                          {
-                                              "label":  "Admin, Moderator and VIP (Recommended)",
-                                              "desc":  "All three get a label."
-                                          },
-                                          {
-                                              "label":  "Admin and Moderator only",
-                                              "desc":  "VIP stays between you and them."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "role-where",
-                          "text":  "Where should the label show?",
-                          "why":  "More places means a little more loading.",
-                          "options":  [
-                                          {
-                                              "label":  "Profiles and reviews (Recommended)",
-                                              "desc":  "Where people most want to know who they’re dealing with."
-                                          },
-                                          {
-                                              "label":  "Everywhere a name appears",
-                                              "desc":  "Also friends lists, tiles and watch party chat."
-                                          },
-                                          {
-                                              "label":  "Profiles only",
-                                              "desc":  "The simplest version."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "anim-who",
-                          "text":  "Who should be able to use an animated picture?",
-                          "why":  "You can already make someone VIP on your admin page.",
-                          "options":  [
-                                          {
-                                              "label":  "VIPs and me (Recommended)",
-                                              "desc":  "Paying makes someone VIP."
-                                          },
-                                          {
-                                              "label":  "VIPs, Moderators and me",
-                                              "desc":  "Moderators get it as a thank you."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "anim-pay",
-                          "text":  "How should people pay for VIP?",
-                          "why":  "Ko-fi and Stripe need an account in your name and take a fee. Costs are in the plan in our chat.",
-                          "options":  [
-                                          {
-                                              "label":  "I give VIP by hand (Recommended)",
-                                              "desc":  "No payment system. Automatic payment can be added later."
-                                          },
-                                          {
-                                              "label":  "Ko-fi",
-                                              "desc":  "You still give and remove VIP yourself."
-                                          },
-                                          {
-                                              "label":  "Automatic with Stripe",
-                                              "desc":  "The most work, and you handle refunds and tax."
-                                          },
-                                          {
-                                              "label":  "No payment, VIP is a gift",
-                                              "desc":  "You choose who gets it."
-                                          }
-                                      ]
-                      },
-                      {
-                          "id":  "roles-go",
-                          "text":  "Start building after these answers?",
-                          "why":  "Everything is built on a copy and shown to you first.",
-                          "options":  [
-                                          {
-                                              "label":  "Yes, all three on a copy",
-                                              "desc":  "Moderator powers and labels first, then animated pictures."
-                                          },
-                                          {
-                                              "label":  "Moderator and labels only",
-                                              "desc":  "Animated pictures wait."
-                                          },
-                                          {
-                                              "label":  "Not yet",
-                                              "desc":  "Type what you want to change or ask."
+                                              "label":  "Yes, any party",
+                                              "desc":  "The same rule for everyone."
                                           }
                                       ]
                       }
                   ],
-    "status":  "waiting",
-    "updated":  "2027-01-01T15:31:17+10:00"
+    "updated":  "2027-01-01T15:36:46+10:00"
 }

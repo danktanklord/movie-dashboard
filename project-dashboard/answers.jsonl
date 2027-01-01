@@ -186,3 +186,10 @@
 {"id":"mid-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T15:30:34+10:00"}
 {"id":"mod-page","value":["Buttons on profiles and parties"],"note":"","at":"2027-01-01T15:31:06+10:00"}
 {"id":"mod-party","value":["Host and all guest names"],"note":"","at":"2027-01-01T15:31:17+10:00"}
+{"id":"mod-verify","value":["Leave verifying to me"],"note":"","at":"2027-01-01T15:31:36+10:00"}
+{"id":"role-which","value":["Admin, Moderator and VIP (Recommended)"],"note":"","at":"2027-01-01T15:31:39+10:00"}
+{"id":"role-where","value":["Everywhere a name appears"],"note":"","at":"2027-01-01T15:31:55+10:00"}
+{"id":"anim-who","value":["VIPs, Moderators and me"],"note":"","at":"2027-01-01T15:32:04+10:00"}
+{"id":"anim-pay","value":["I give VIP by hand (Recommended)"],"note":"","at":"2027-01-01T15:32:24+10:00"}
+{"id":"roles-go","value":["Yes, all three on a copy"],"note":"","at":"2027-01-01T15:32:29+10:00"}
+{"id":"under-live","value":["Yes, put it live"],"note":"","at":"2027-01-01T15:35:56+10:00"}
