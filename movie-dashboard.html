@@ -55,7 +55,30 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 .stars .fill{position:absolute;left:0;top:0;overflow:hidden;color:#e8a800}
 .stars .hit{position:absolute;inset:0;display:flex;touch-action:pan-y;cursor:pointer}
 .stars .hit button{flex:1;padding:0;border:0;background:none;border-radius:2px}
-.about.far{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+/* While a description is on its way, grey lines keep its place. They are about as long as the longest preview. */
+.about.wait::after{content:"A few plain words that stand in for the text of this film while it loads, so that the tile keeps its size and nothing on the page has to move later on, whatever it is";content:"A few plain words that stand in for the text of this film while it loads, so that the tile keeps its size and nothing on the page has to move later on, whatever it is" / "";color:transparent;background:color-mix(in srgb,var(--mute) 22%,transparent);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:none}
+.about.wait>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.about.wait::after{animation:waiting 1.2s ease-in-out infinite alternate}@keyframes waiting{from{opacity:1}to{opacity:.5}}}
+#picked .about.wait{padding-bottom:1.6em}
+.about .more{display:inline;padding:0;border:0;border-radius:2px;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.about .more:hover{text-decoration-thickness:2px}
+#filmbox{box-sizing:border-box;width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:hidden;padding:0;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-left-width:10px;border-radius:6px}
+#filmbox::backdrop{background:rgba(5,10,25,.65)}
+#filmbox[open]{display:flex;flex-direction:column}
+#filmbody{display:flex;gap:18px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px}
+#filmbody .poster{width:200px;align-self:flex-start}
+#filmfacts{flex:1;min-width:0}
+#filmfacts h2{margin:0 50px 4px 0;font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+#filmtext{margin-top:12px;color:var(--ink);line-height:1.55;overflow-wrap:anywhere}
+#filmclose{position:absolute;top:12px;right:20px;min-width:36px;min-height:36px;padding:2px 9px;background:var(--bg)}
+/* A poster that can be opened larger */
+.poster .zoom{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:zoom-in}
+.poster .zoom:hover{background:rgba(255,255,255,.1)}.poster .zoom:focus-visible{outline-offset:-3px}
+#posterbox{box-sizing:border-box;width:min(780px,calc(100vw - 24px),calc((100dvh - 24px)*2/3));aspect-ratio:2/3;max-width:none;max-height:none;padding:0;overflow:hidden;border:0;border-radius:6px;background:var(--bg)}
+#posterbox::backdrop{background:rgba(5,10,25,.8)}
+#posterbox img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+#posterclose{position:absolute;z-index:1;top:10px;right:10px;min-width:36px;min-height:36px;padding:2px 9px;background:var(--bg)}
+@media(max-width:560px){#filmbody{display:block;padding:14px}#filmbody .poster{width:130px;margin-bottom:12px}#filmfacts h2{margin-right:0;font-size:21px}}
 #filter{position:relative}
 #filterbtn{max-width:min(320px,calc(100vw - 40px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 #filterbtn::after{content:' ▾'}
@@ -90,7 +113,7 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 #picked li{display:flex;flex-direction:column;align-items:flex-start;flex:1 1 calc((100% - 40.3px)/3);min-width:min(100%,310px);position:relative;box-sizing:border-box;min-height:155px;padding:10px 12px 10px 112px;background:var(--card);border-left:8px solid var(--hi);border-radius:4px}
 #picked li>.poster{position:absolute;left:10px;top:10px;width:90px}
 #picked li>.poster.none{display:flex}
-@media(max-width:480px){#picked li:first-child>strong{max-width:calc(100% - 34px)}#picked li>.about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}}
+@media(max-width:480px){#picked li:first-child>strong{max-width:calc(100% - 34px)}}
 #picked li>*{display:block}
 #picked li>span{color:var(--mute)}
 #picked li>strong{display:inline-block;vertical-align:middle;margin-right:8px}
@@ -202,7 +225,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-01 10:48:39',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-01 11:41:01',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -226,6 +249,8 @@ if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentEl
 <input id="search" type="search" placeholder="Search titles" aria-label="Search titles" style="font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px;min-width:0;width:180px">
 <label style="margin-left:auto">Sort by <select id="sort"><option value="">Order suggested</option><option value="az">Title A to Z</option><option value="new">Year, newest first</option><option value="old">Year, oldest first</option><option value="date">Last watched</option><option value="rate">Highest rating</option><option value="ign">Ignored</option></select></label></div>
 <div id="list"></div>
+<dialog id="filmbox" aria-labelledby="filmname"><button id="filmclose" aria-label="Close">✕</button><div id="filmbody"><div id="filmfacts"><h2 id="filmname"></h2><p id="filminfo"></p><p id="filmtext"></p></div></div></dialog>
+<dialog id="posterbox"><button id="posterclose" aria-label="Close">✕</button></dialog>
 <dialog id="setup" aria-labelledby="setupname">
 <div class="head"><h2 id="setupname">Set up Stremio</h2><button id="setupclose" aria-label="Close setup" style="margin:0;padding:2px 9px">✕</button></div>
 <p id="setupnote"><strong>You can skip this for now.</strong> You can use the recommendations browser without finishing the setup, but you won’t be able to watch movies and some features will be limited.</p>
@@ -17603,10 +17628,10 @@ function link(f,text,cls,eager){const s=S,a=document.createElement('a');a.classN
 // Posters, from Stremio's picture server by IMDb number. One is only asked for when its tile is about to scroll into view, so hidden lists ask for nothing.
 // draw() makes the tiles anew each time, so a poster that has been shown is put straight back; the browser still has it and keeps it for 60 days.
 // Its place is reserved from the start, and without a poster (or a connection) the film's name stays there. A failed one is tried again after a minute.
-const posterUrl=id=>'https://images.metahub.space/poster/small/'+id+'/img',inHand=new Set(),noPoster=new Map();
+const posterUrl=(id,size='small')=>'https://images.metahub.space/poster/'+size+'/'+id+'/img',inHand=new Set(),noPoster=new Map();
 const posterEye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){posterEye.unobserve(e.target);showPoster(e.target)}}),{rootMargin:'200px'});
 function showPoster(p){const id=p.dataset.poster,i=new Image();i.alt='';i.draggable=false;i.referrerPolicy='no-referrer';i.decoding=inHand.has(id)?'sync':'async';
- i.onload=()=>{inHand.add(id);noPoster.delete(id)};i.onerror=()=>{inHand.delete(id);noPoster.set(id,Date.now());i.remove();p.classList.add('none')};i.src=posterUrl(id);p.append(i)}
+ i.onload=()=>{inHand.add(id);noPoster.delete(id);if(!p.querySelector('.zoom')){const b=document.createElement('button');b.className='zoom';b.type='button';b.setAttribute('aria-label','Show the poster of '+p.dataset.name+' larger');b.setAttribute('aria-haspopup','dialog');b.onclick=e=>{e.stopPropagation();showLarge(id,p.dataset.name)};p.append(b);p.removeAttribute('aria-hidden')}};i.onerror=()=>{inHand.delete(id);noPoster.set(id,Date.now());i.remove();p.classList.add('none')};i.src=posterUrl(id);p.append(i)}
 function poster(f,s=S,name=f[0]){const p=document.createElement('span'),id=f&&s.found.get(f[0]);p.className='poster';p.setAttribute('aria-hidden',true);p.dataset.name=name;
  if(!id||Date.now()-(noPoster.get(id)||0)<60000)p.classList.add('none');else{p.dataset.poster=id;inHand.has(id)?showPoster(p):posterEye.observe(p)}return p}
 // A rating with a review isn't taken away without asking. reviews.js asks, and calls this again after a yes.
@@ -17652,15 +17677,36 @@ addEventListener('hashchange',shortPage);
 $('homelink').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const top=()=>scrollTo(0,0);if(location.hash.length>1){addEventListener('hashchange',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}top();setTimeout(top);$('homelink').focus({preventScroll:true})},{once:true});location.hash=''}else top()};
 // The bigger library has no descriptions of its own. They are fetched from Cinemeta, Stremio's film database, when a film scrolls into view, and kept until the page is closed.
 const told=new Map();
-function fetchAbout(id){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/'+S.type+'/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>String(j.meta?.description||'').trim()||'No description available.').catch(()=>{told.delete(id);return ''}));return told.get(id)}
-const near=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const p=e.target;near.unobserve(p);const t=await fetchAbout(p.dataset.id);p.textContent=t||'Couldn’t load the description.';if(t)p.title=t}),{rootMargin:'300px'});
-function about(f,p){const d=S.D[S.F.indexOf(f)];if(d){p.textContent=d+'.';return}p.classList.add('far');p.dataset.id=S.LIBID.get(f[0]);p.textContent='Loading description…';near.observe(p)}
+const known=new Map(),ABOUTMAX=150;
+function fetchAbout(id,s=S){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/'+s.type+'/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const t=String(j.meta?.description||'').trim()||'No description available.';known.set(id,t);return t}).catch(()=>{told.delete(id);return ''}));return told.get(id)}
+// The start of a long description, cut after a whole word. A short one comes back as it is.
+function preview(t){if(t.length<=ABOUTMAX)return t;const i=t.lastIndexOf(' ',ABOUTMAX);return t.slice(0,i>ABOUTMAX/2?i:ABOUTMAX).replace(/[\uD800-\uDBFF]$/,'').replace(/[\s.,;:–—-]+$/,'')}
+function showAbout(f,p,t,s){p.classList.remove('wait');p.removeAttribute('aria-busy');
+  if(!t){const b=document.createElement('button');b.className='more';b.textContent='Try again';b.setAttribute('aria-label','Try again to load the description of '+f[0]);b.onclick=()=>{p.tabIndex=-1;p.focus({preventScroll:true});about(f,p,s)};p.replaceChildren('Couldn’t load the description. ',b);return}
+  const short=preview(t);if(short==t){p.textContent=t;return}
+  const b=document.createElement('button');b.className='more';b.textContent='... View More';b.setAttribute('aria-label','View More about '+f[0]);b.setAttribute('aria-haspopup','dialog');b.onclick=()=>showFilm(f,t,s);p.replaceChildren(short,b)}
+const near=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const p=e.target,{f,s}=p.film;near.unobserve(p);const t=await fetchAbout(p.dataset.id,s);
+  // A suggestion keeps the height it had, so its buttons don't move under the pointer.
+  if(p.closest('#picked'))p.style.minHeight=p.getBoundingClientRect().height+'px';showAbout(f,p,t,s)}),{rootMargin:'300px'});
+function about(f,p,s=S){const d=s.D[s.F.indexOf(f)];if(d)return showAbout(f,p,d+'.',s);const id=s.LIBID.get(f[0]);if(known.has(id))return showAbout(f,p,known.get(id),s);
+  const w=document.createElement('span');w.textContent='Loading description…';p.replaceChildren(w);p.classList.add('wait');p.setAttribute('aria-busy',true);p.dataset.id=id;p.film={f,s};near.observe(p)}
+// The information pop-up. Everything in it is already on the page, so it asks for nothing.
+function showFilm(f,t,s=S){const d=$('filmbox');delete d.dataset.g;tint(d,f);$('filmbody').querySelector('.poster')?.remove();$('filmbody').prepend(poster(f,s));$('filmname').textContent=f[0];$('filminfo').textContent=[f[1],gnames(f)].filter(Boolean).join(', ');$('filmtext').textContent=t;if(!d.open)d.showModal();$('filmbody').scrollTop=0}
+$('filmclose').onclick=()=>$('filmbox').close();
+// The larger poster. The small one, which is already here, shows until the large one has arrived, and stays if it doesn't come.
+function showLarge(id,name){const d=$('posterbox');d.querySelectorAll('img').forEach(i=>i.remove());d.setAttribute('aria-label','Poster of '+name);
+  for(const size of['small','large']){const i=new Image();i.alt=size=='small'?'Poster of '+name:'';i.draggable=false;i.referrerPolicy='no-referrer';if(size=='large'){i.style.visibility='hidden';i.onload=()=>{i.style.visibility=''};i.onerror=()=>i.remove()}i.src=posterUrl(id,size);d.append(i)}
+  if(!d.open)d.showModal()}
+$('posterclose').onclick=()=>$('posterbox').close();
+// A click outside closes a pop-up, but not when the press began inside, such as while selecting text.
+for(const d of[$('filmbox'),$('posterbox')]){let out=false;d.onpointerdown=e=>{out=e.target==d};d.onclick=e=>{if(out&&e.target==d)d.close()}}
 function card(f){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div');h.append(favBtn(f),link(f,f[0],'title'));p.textContent=[f[1],gnames(f)].filter(Boolean).join(', ');r.className='row';
  const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
  r.append(link(f,'Open on Stremio','open'),shortBtn(f),seenBtn(f),reviewsBtn(f),leaveBtn(f),recommendBtn(f),shareBtn(f));if(isIgnored(f))r.append(unignoreBtn(f));
  const sum=document.createElement('p'),facts=document.createElement('div');sum.className='about';about(f,sum);
  facts.className='facts';facts.append(h,p,sum,stars(f),note,crowd(f),r);a.append(poster(f),facts);return tint(a,f)}
 // The filter list: one Show choice, plus any number of languages. A film's primary language is the first of its main languages, and that's the only one these lists use.
+let ready=null,readyTimer=0;
 const SHOW={all:'All',new:'Not watched',seen:'Watched',fav:'Favourites'},langs=new Set();let showing='all';
 const primary=(f,s=S)=>{const l=s.LANG.get(f[0])?.main[0]||'';return l=='Australian English'?'English':l};
 const inLang=f=>!langs.size||langs.has(primary(f));
@@ -17681,6 +17727,7 @@ $('filter').onkeydown=e=>{if(e.key=='Escape'&&!$('filterbox').hidden){openFilter
 function shown(){const status=showing;return S.F.filter(f=>f[0].toLowerCase().replaceAll('’',"'").includes($('search').value.trim().toLowerCase().replaceAll('’',"'"))&&inGenre(f)&&inLang(f)&&($('sort').value!='ign'||isIgnored(f))&&(status=='all'||(status=='fav'?isFav(f):state(f)==status)))}
 let limit=24,lastKey='';
 function draw(){
+ soonReady();
  window.accountShelf?.changed();
  const seen=S.F.filter(f=>state(f)!='new').length;
  $('sum').textContent=`${S.F.length.toLocaleString()} ${S.many} on the shelf, ${seen} watched.`;
@@ -17704,7 +17751,7 @@ let recent=[];try{const v=JSON.parse(localStorage.getItem('shelfRecent'));if(Arr
  for(const s of[MOVIE,TV]){const o=old[s.id]||{},ys=new Set(s.F.map(f=>f[1])),lo=Math.min(...ys),hi=Math.max(...ys),year=y=>Number.isInteger(y)&&y>=lo&&y<=hi?y:0;s.refine={from:year(o.from),to:year(o.to),genres:new Set((Array.isArray(o.genres)?o.genres:[]).map(g=>G.indexOf(g)).filter(i=>i>=0)),not:new Set((Array.isArray(o.not)?o.not:[]).map(g=>G.indexOf(g)).filter(i=>i>=0))};s.refine.not.forEach(i=>s.refine.genres.delete(i));for(const k of['langs','notLangs'])s.refine[k]=new Set((Array.isArray(o[k])?o[k]:[]).filter(l=>langNames(s).includes(l)));s.refine.notLangs.forEach(l=>s.refine.langs.delete(l));if(s.refine.from&&s.refine.to&&s.refine.from>s.refine.to)s.refine.from=s.refine.to=0}}
 function keepRefine(){const o={};for(const s of[MOVIE,TV])o[s.id]={from:s.refine.from,to:s.refine.to,genres:[...s.refine.genres].map(i=>G[i]),not:[...s.refine.not].map(i=>G[i]),langs:[...s.refine.langs],notLangs:[...s.refine.notLangs]};try{localStorage.setItem('shelfRefine',JSON.stringify(o))}catch(e){}refineState()}
 const canPick=f=>{const{from,to,genres,not,langs,notLangs}=S.refine,l=primary(f);return!notLangs.has(l)&&(!langs.size||langs.has(l))&&![...not].some(i=>f[2].includes(gkey(i)))&&!isWatching(f)&&!isIgnored(f)&&($('inc').checked||state(f)=='new')&&(!from||f[1]>=from)&&(!to||f[1]<=to)&&(!genres.size||[...genres].some(i=>f[2].includes(gkey(i))))};
-function refineState(){const{from,to,genres,not,langs,notLangs}=S.refine,inL=[...langs].join(', '),notL=[...notLangs].join(', '),no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size||langs.size||notLangs.size);$('restricted').textContent=no?': '+no:'';$('langson').textContent=inL?': '+inL:'';$('langsoff').textContent=notL?': '+notL:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'')+($('inc').checked?', watched included':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no,inL&&'in '+inL,notL&&'not in '+notL].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
+function refineState(){soonReady();const{from,to,genres,not,langs,notLangs}=S.refine,inL=[...langs].join(', '),notL=[...notLangs].join(', '),no=[...not].map(i=>G[i]).join(', '),on=!!(from||to||genres.size||not.size||langs.size||notLangs.size);$('restricted').textContent=no?': '+no:'';$('langson').textContent=inL?': '+inL:'';$('langsoff').textContent=notL?': '+notL:'';const n=S.F.filter(canPick).length;$('refinebtn').className=on?'on':'';$('refinebtn').textContent='Refine Recommendations'+(on?' ✓':'')+($('inc').checked?', watched included':'');$('refinebtn').title=on?[from||to?!to?'From '+from:!from?'Up to '+to:from==to?from:from+' to '+to:'',[...genres].map(i=>G[i]).join(', '),no&&'no '+no,inL&&'in '+inL,notL&&'not in '+notL].filter(Boolean).join(', '):'';$('refinecount').textContent=`${n.toLocaleString()} ${n==1?S.one:S.many} to pick from`}
 function drawRefine(){const r=S.refine,ys=S.F.map(f=>f[1]),lo=Math.min(...ys),hi=Math.max(...ys);for(const[id,k]of[['yearfrom','from'],['yearto','to']]){$(id).replaceChildren(new Option('Any',0),...Array.from({length:ys.length?hi-lo+1:0},(_,i)=>new Option(hi-i,hi-i)));$(id).value=r[k];
   // Picking a From year after the To year, or the other way round, moves the other one along with it.
   $(id).onchange=()=>{r[k]=+$(id).value;if(r.from&&r.to&&r.from>r.to){r.from=r.to=r[k];$('yearfrom').value=$('yearto').value=r[k]}keepRefine()}}
@@ -17721,9 +17768,18 @@ $('setrefine').onclick=()=>{openRefine(false);$('pick').click();$('pick').focus(
 document.addEventListener('click',e=>{if(!$('refine').contains(e.target))openRefine(false)},true);
 $('refine').onkeydown=e=>{if(e.key=='Escape'&&!$('refinebox').hidden){openRefine(false);$('refinebtn').focus()}};
 drawRefine();
-$('pick').onclick=()=>{const c=S.F.filter(canPick);const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
+function choose(){const c=S.F.filter(canPick);const ago=f=>{for(let i=recent.length-1;i>=0;i--)if(recent[i].includes(f[0]))return recent.length-i;return 99};
  const pool=c.filter(f=>ago(f)==99),rest=c.filter(f=>ago(f)<99).sort((a,b)=>ago(b)-ago(a));
- const p=[],got=[];while((pool.length||rest.length)&&p.length<3){const f=pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift();got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}window.accountShelf?.picked();const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f),crowd(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),reviewsBtn(f),recommendBtn(f),shareBtn(f),ignoreBtn(f,li));li.append(row);li.prepend(poster(f));return tint(li,f)}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years, genres or languages.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
+ const fs=[];while((pool.length||rest.length)&&fs.length<3)fs.push(pool.length?pool.splice(Math.random()*pool.length|0,1)[0]:rest.shift());return fs}
+// The next three are chosen ahead of time, and their posters and descriptions fetched, so they appear complete. Any change that matters makes the page choose again.
+const readyKey=()=>{const r=S.refine;return JSON.stringify([S.id,$('inc').checked,r.from,r.to,...['genres','not','langs','notLangs'].map(k=>[...r[k]].sort()),recent])};
+const isReady=()=>!!ready&&ready.films.length==3&&ready.key==readyKey()&&ready.films.every(canPick);
+function getReady(){if(isReady()||document.hidden||navigator.connection?.saveData||!$('pick').getClientRects().length)return;ready={key:readyKey(),films:choose()};
+  for(const f of ready.films){const id=S.found.get(f[0]);if(!S.D[S.F.indexOf(f)])fetchAbout(S.LIBID.get(f[0]));
+    if(id&&!inHand.has(id)&&Date.now()-(noPoster.get(id)||0)>=60000){const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>{inHand.add(id);noPoster.delete(id)};i.onerror=()=>noPoster.set(id,Date.now());i.src=posterUrl(id)}}}
+function soonReady(ms=700){clearTimeout(readyTimer);readyTimer=setTimeout(getReady,ms)}
+addEventListener('hashchange',()=>soonReady());document.addEventListener('visibilitychange',()=>soonReady());
+$('pick').onclick=()=>{const p=[],got=[];for(const f of isReady()?ready.films:choose()){got.push(f[0]);p.push([f[0].endsWith(`(${f[1]})`)?'':` (${f[1]})`,gnames(f),'',f])}if(p.length){recent=[...recent,got].slice(-5);try{localStorage.setItem(S.recentKey,JSON.stringify(recent))}catch(e){}window.accountShelf?.picked();const u=document.createElement('ul');u.append(...p.map(t=>{const li=document.createElement('li');li.append(...['strong','span','span'].map((tag,i)=>{const e=document.createElement(tag);e.textContent=t[i];return e}));const f=t[3],row=document.createElement('div');li.dataset.i=S.F.indexOf(f);li.lastChild.className='about';about(f,li.lastChild);li.firstChild.prepend(favBtn(f),' ',link(f,f[0],'title',true));li.firstChild.after(stars(f),crowd(f));row.className='row';row.append(link(f,'Watch on Stremio','open',true),shortBtn(f),seenBtn(f),reviewsBtn(f),recommendBtn(f),shareBtn(f),ignoreBtn(f,li));li.append(row);li.prepend(poster(f));return tint(li,f)}));const x=btn('✕',false,()=>$('picked').replaceChildren());x.removeAttribute('aria-pressed');x.setAttribute('aria-label','Close suggestions');x.className='close';$('picked').replaceChildren(x,u);ready=null;soonReady(0)}else $('picked').textContent=S.F.length?($('refinebtn').className?`No ${S.many} match your Refine Recommendations choices. Try more years, genres or languages.`:`No ${S.many} left to pick.`):`No ${S.many} to pick yet. The list hasn’t been added.`};
 // Setup. A page can't see which programs are installed, but Stremio answers on this computer's port 11470 while it is running.
 // It can't see the installed addons either, so those are ticked by hand and kept under their own key.
 const ADDONS=[['WatchHub','Stremio’s own. Shows where a film is on legal streaming services.','stremio://watchhub.strem.io/manifest.json','Install in Stremio','This should come pre-installed with Stremio'],['Torrentio','Finds torrents.','https://torrentio.strem.fun/configure','Open its website'],['Peerflix','Finds torrents.','https://addon.peerflix.mov/configure/','Open its website']];

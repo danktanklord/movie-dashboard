@@ -1,6 +1,36 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-01T21:40:45+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Putting phase 6 live."
+                },
+                {
+                    "at":  "2027-01-01T21:40:20+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 6 is built and tested on a copy, with the larger posters. Waiting for your yes to go live."
+                },
+                {
+                    "at":  "2027-01-01T21:34:57+10:00",
+                    "area":  "Project dashboard",
+                    "text":  "Background tasks now have their own progress bar, for tests and going live."
+                },
+                {
+                    "at":  "2027-01-01T21:21:02+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Added to phase 6, on the copy: click a movie or TV show poster to see it larger, with an X in the corner. All tests are running again."
+                },
+                {
+                    "at":  "2027-01-01T21:05:25+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 6 is built on a copy: suggestions appear complete at once, with View More and the information pop-up. The older tests are running."
+                },
+                {
+                    "at":  "2027-01-01T20:52:42+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 1 is live on your file, Github and the website. Started on phase 6: measuring the slow descriptions."
+                },
+                {
                     "at":  "2027-01-01T20:47:44+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Putting phase 1 live."
@@ -887,6 +917,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-01T21:40:45+10:00",
+                          "q":  "Put phase 6 live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T20:47:43+10:00",
                           "q":  "Put phase 1 live?",
@@ -1995,27 +2030,31 @@
                            ]
               },
     "task":  {
-                 "title":  "Big update, phase 1: small improvements",
-                 "started":  "2027-01-01T20:21:49+10:00",
+                 "title":  "Big update, phase 6: loading and the information pop-up",
+                 "started":  "2027-01-01T20:52:42+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
+                                   "t":  "Measure",
+                                   "s":  "done"
+                               },
+                               {
                                    "t":  "Build on a copy",
-                                   "s":  "now"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Test in Chrome and Firefox",
-                                   "s":  "todo"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Show you",
-                                   "s":  "todo"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Go live",
-                                   "s":  "todo"
+                                   "s":  "now"
                                }
                            ]
              },
@@ -2023,5 +2062,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T20:47:44+10:00"
+    "updated":  "2027-01-01T21:41:01+10:00"
 }

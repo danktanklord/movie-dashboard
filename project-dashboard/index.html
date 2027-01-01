@@ -32,6 +32,9 @@ p{margin:0;color:var(--mute)}
 .pct{font-size:44px;font-weight:800;line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
 #meter{height:12px;background:var(--card);border-radius:2px;overflow:hidden}
 #fill{display:block;height:100%;width:0;background:var(--hi);transition:width .5s}
+#bg{margin-top:12px}#bg h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--mute)}#bg .job{margin-bottom:8px}#bg .job:last-child{margin-bottom:0}
+#bg .line{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:space-between;margin-bottom:3px;line-height:1.35}#bg .line strong{font-variant-numeric:tabular-nums}#bg .line span{color:var(--mute)}
+#bg .track{height:8px;background:var(--card);border-radius:2px;overflow:hidden}#bg .track i{display:block;height:100%;width:0;background:var(--hi);transition:width .5s}#bg .bad .track i{background:#d1495b}
 #steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 #steps li{background:var(--card);border-left:10px solid var(--mute);border-radius:4px;padding:8px 12px;line-height:1.3}
 #steps b{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px}
@@ -81,6 +84,7 @@ td:not(:first-child),th:not(:first-child){width:88px}
  <div class="now"><div><h2 id="task">Loading…</h2><p id="note"></p><p id="doing"></p></div><div class="pct" id="pct" role="progressbar" aria-label="Progress of the current task" aria-valuemin="0" aria-valuemax="100"></div></div>
  <div id="meter"><i id="fill"></i></div>
  <ol id="steps"></ol>
+  <div id="bg" role="region" aria-label="Background tasks" hidden></div>
 </div></header>
 <main class="wrap">
  <section><h2>For you to Action</h2><div id="questions"></div><div id="checks"></div><p class="mute" id="nothing" hidden>Nothing for you to do right now. New questions and things to test appear here.</p></section>
@@ -149,12 +153,20 @@ function ghDraw(){if(data.ghBusy==null)return;const g=data.gh;$('ghbtn').hidden=
  $('ghpanel').hidden=!ghOpen;part('gh',[g,data.ghBusy,ghOpen,ghErr],()=>$('ghpanel').replaceChildren(...(ghOpen?ghPanel():[])));
  if(!ghAsked){ghAsked=true;if(!data.ghBusy&&(!g||Date.now()-new Date(g.at)>600000))gh('status')}}
 const entry=(at,head,text)=>{const d=el('div',null,'row');d.append(el('div',head?when(at)+', '+head:when(at),'mute'),...[].concat(text));return d};
+// Background tasks. A bar stays in place between updates, so it slides. A finished one goes away after 10 minutes.
+const jobs=new Map();
+function drawBg(all){const list=all.filter(j=>!j.ended||Date.now()-new Date(j.ended)<600000),box=$('bg');box.hidden=!list.length;if(!box.firstChild)box.append(el('h3','Background tasks'));
+ for(const[k,r]of jobs)if(!list.some(j=>j.title==k)){r.remove();jobs.delete(k)}
+ for(const j of list){let r=jobs.get(j.title);if(!r){r=el('div',null,'job');const line=el('div',null,'line'),left=el('div'),track=el('div',null,'track');left.append(el('b',j.title),' ',el('span'));line.append(left,el('strong'));track.setAttribute('role','progressbar');track.setAttribute('aria-label',j.title);track.setAttribute('aria-valuemin',0);track.setAttribute('aria-valuemax',100);track.append(el('i'));r.append(line,track);jobs.set(j.title,r);box.append(r)}
+  let p=j.total?Math.round(j.done/j.total*100):0;if(!j.ended&&p>99)p=99;const quiet=!j.ended&&Date.now()-new Date(j.at)>600000,t=r.querySelector('.track');
+  r.classList.toggle('bad',j.ok===false);r.querySelector('strong').textContent=j.ended?(j.ok===false?'Needs a look':'Done'):p+'%';r.querySelector('span').textContent=j.ended?(j.note?j.note+', ':'')+ago(j.ended):[j.done+' of '+j.total+' done',j.note&&'now: '+j.note,quiet&&'no news since '+ago(j.at)].filter(Boolean).join(', ');t.setAttribute('aria-valuenow',p);t.firstChild.style.width=p+'%'}}
 function render(){const s=data.state;if(!s||!s.task){$('task').textContent='Nothing started yet';return}
  const st=s.task.steps,done=st.filter(x=>x.s=='done').length,cur=st.find(x=>x.s=='now'),open=(s.questions||[]).filter(q=>!answerTo(q.id)).length;
  let p=Math.round((done+(cur?s.task.part||0:0))/st.length*100);if(p>=100&&done<st.length)p=99;
  $('task').textContent=s.task.title;$('pct').textContent=p+'%';$('pct').setAttribute('aria-valuenow',p);$('fill').style.width=p+'%';
  $('note').textContent=s.status=='done'?'Finished '+when(s.task.finished)+'. Nothing is running.'+(s.task.note?' '+s.task.note:''):s.status=='waiting'?'Paused until you answer below.':(s.task.note||(cur?cur.t:''));
  part('steps',s.task,()=>$('steps').replaceChildren(...st.map(x=>{const l=el('li',null,x.s=='done'?'done':x.s=='now'?'now2':'');l.append(el('b',x.s=='done'?'Done':x.s=='now'?(s.status=='waiting'?'Paused':'Now'):'To do'),el('span',x.t));return l})));
+ drawBg(s.background||[]);
  document.title=(open?'('+open+') ':'')+(s.status=='working'?p+'% ':'')+'Movie project dashboard';
  const relevant=list=>[list,(list||[]).map(q=>answerTo(q.id))];
  part('q',relevant(s.questions),drawQ);part('c',relevant(s.checks),drawC);
