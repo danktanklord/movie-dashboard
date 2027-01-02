@@ -1,6 +1,36 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-02T12:48:55+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Putting phase 3 (tiles) live: backup, website and Github."
+                },
+                {
+                    "at":  "2027-01-02T12:48:17+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3: all 19 test rounds passed in Chrome, Firefox and Brave. Waiting for your answer before it goes live."
+                },
+                {
+                    "at":  "2027-01-02T12:33:26+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3 made Firefox hang on the copy: a layout bug in Firefox with shared tile lines. Found and worked around on the copy, before anything went live. The tiles now pass in Chrome and Firefox. All tests are running once more."
+                },
+                {
+                    "at":  "2027-01-02T11:29:20+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3 is built on a copy. The buttons of neighbouring tiles now start at the same height in every section, measured at 7 widths for movies and TV. Running everything else."
+                },
+                {
+                    "at":  "2027-01-02T11:06:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Starting phase 3: buttons line up at the bottom of each tile, and a smaller View More."
+                },
+                {
+                    "at":  "2027-01-02T11:06:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 1 is live: movies and TV are apart in every section. Website, Github and your page are the same, 63 files compared."
+                },
+                {
                     "at":  "2027-01-02T11:02:59+10:00",
                     "area":  "Movie dashboard",
                     "text":  "You said yes. Putting phase 1 live: backup first, then the database rules, the website and Github."
@@ -1062,6 +1092,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-02T12:48:55+10:00",
+                          "q":  "Phase 3 (the tiles) is ready. Put it live?",
+                          "a":  "Yes, put it live"
+                      },
                       {
                           "at":  "2027-01-02T11:02:59+10:00",
                           "q":  "Phase 1 (movies and TV apart) is ready. Put it live?",
@@ -2295,8 +2330,8 @@
                            ]
               },
     "task":  {
-                 "title":  "Community update, phase 1: movies and TV apart",
-                 "started":  "2027-01-02T10:21:21+10:00",
+                 "title":  "Community update, phase 3: tiles",
+                 "started":  "2027-01-02T11:06:44+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
@@ -2310,16 +2345,16 @@
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test both sides and quick switching",
+                                   "t":  "Measure the buttons at every width",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Check the library for titles on the wrong side",
-                                   "s":  "now"
+                                   "t":  "Run all tests",
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Show it to you",
-                                   "s":  "todo"
+                                   "s":  "now"
                                }
                            ]
              },
@@ -2327,5 +2362,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-02T11:03:17+10:00"
+    "updated":  "2027-01-02T12:48:56+10:00"
 }

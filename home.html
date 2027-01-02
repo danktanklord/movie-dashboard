@@ -35,7 +35,11 @@ button:focus-visible{outline:3px solid var(--hi)}
 :root[data-theme=dark]{--c0:#6b0f1a;--e0:#ff7a70;--c1:#123d20;--e1:#57d36b;--c2:#10305c;--e2:#4da3ff;--c3:#2a2160;--e3:#8f86ff;--c4:#4a3508;--e4:#e3b04b;--c5:#3a1150;--e5:#b766ff;--c6:#5a2a08;--e6:#ff9838;--c7:#5c1440;--e7:#ff7ac0;--c8:#0c3f42;--e8:#38c9c4;--c9:#36390f;--e9:#b3b84a;--ca:#45291a;--ea:#d0935f;--cb:#2f3540;--eb:#a3aebf;--cc:#54105a;--ec:#f06bff;--cd:#4d4200;--ed:#ffe14d}
 [data-g="0"]{--card:var(--c0);--hi:var(--e0)}[data-g="1"]{--card:var(--c1);--hi:var(--e1)}[data-g="2"]{--card:var(--c2);--hi:var(--e2)}[data-g="3"]{--card:var(--c3);--hi:var(--e3)}[data-g="4"]{--card:var(--c4);--hi:var(--e4)}[data-g="5"]{--card:var(--c5);--hi:var(--e5)}[data-g="6"]{--card:var(--c6);--hi:var(--e6)}[data-g="7"]{--card:var(--c7);--hi:var(--e7)}[data-g="8"]{--card:var(--c8);--hi:var(--e8)}[data-g="9"]{--card:var(--c9);--hi:var(--e9)}[data-g="a"]{--card:var(--ca);--hi:var(--ea)}[data-g="b"]{--card:var(--cb);--hi:var(--eb)}[data-g="c"]{--card:var(--cc);--hi:var(--ec)}[data-g="d"]{--card:var(--cd);--hi:var(--ed)}
 .friends-few .tile[data-g]{background:var(--card)}
-article{display:flex;gap:12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px}
+/* Every large tile: the poster, the facts, and under the facts a line of its own for the buttons. In a list that line is
+   shared by the tiles next to each other, so their buttons start at the same height whatever is above them. */
+article{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;gap:0 12px;background:var(--card);border-left:10px solid var(--hi);border-radius:4px;padding:12px}
+article>.poster{grid-area:1/1}article>.facts{grid-area:1/2}article>.row{grid-area:2/2;align-content:flex-start;margin-top:0;padding-top:8px}
+#list>article,.pairlist>article,.friends-grid>article{grid-row:span 2;grid-template-rows:subgrid}
 .facts{flex:1;min-width:0;display:flex;flex-direction:column}
 .poster{position:relative;flex:none;display:block;box-sizing:border-box;width:120px;aspect-ratio:2/3;overflow:hidden;border-radius:4px;background:var(--bg)}
 .poster img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
@@ -60,8 +64,8 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 .about.wait>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.about.wait::after{animation:waiting 1.2s ease-in-out infinite alternate}@keyframes waiting{from{opacity:1}to{opacity:.5}}}
 #picked .about.wait{padding-bottom:1.6em}
-.about .more{display:inline;padding:0;border:0;border-radius:2px;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.about .more:hover{text-decoration-thickness:2px}
+.about .more{display:inline;padding:0;border:0;border-radius:2px;background:none;color:var(--mute);font-size:.85em;font-weight:500;text-decoration:none;text-underline-offset:3px;white-space:nowrap}
+.about .more:hover{color:var(--ink);text-decoration:underline}
 #filmbox{box-sizing:border-box;width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:hidden;padding:0;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-left-width:10px;border-radius:6px}
 #filmbox::backdrop{background:rgba(5,10,25,.65)}
 #filmbox[open]{display:flex;flex-direction:column}
@@ -131,10 +135,13 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 article h3{display:flex;align-items:flex-start;gap:4px}
 article h3 .fav{margin-left:-4px}
 #pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,clamp(340px,22vw,420px)),calc((100% - 12px)/2)),1fr));column-gap:10px}
-.pairhalf{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}
+.pairhalf{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}
 .pairhalf[hidden],.pairlist>[hidden],#shortbackrow[hidden]{display:none}
 .pairhead{display:flex;align-items:center;gap:10px;margin:24px 0 8px}.pairhead h2{margin:0}.pairhead h2:focus{outline:none}.pairhead button{padding:2px 9px;font-size:13px}.pairhead button[hidden]{display:none}
 .pairlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(340px,22vw,420px)),1fr));gap:10px}.pairlist>p{grid-column:1/-1}
+/* Both halves share the line with the buttons too, except on the page with the whole shortlist, which has rows of its own. The number of
+   columns (--n) comes from fitRow: Firefox 162 hangs on auto-fill columns in a grid whose rows are a subgrid, even with one tile in it. */
+main:not([data-short]) .pairlist{grid-row:span 2;grid-template-rows:subgrid;row-gap:0;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
 main[data-short]:not([data-page])>:not(.head):not(#pair):not(#shortbackrow):not(#update):not(#activitynote):not(dialog),main[data-short] #reviewstrip{display:none!important}
 #shortbackrow button{border-color:var(--hi)}
 .tile{flex:none;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:2px 6px;box-sizing:border-box;width:136px;padding:8px;background:var(--card);border-radius:4px;font-size:13px;scroll-snap-align:start}
@@ -142,10 +149,10 @@ main[data-short]:not([data-page])>:not(.head):not(#pair):not(#shortbackrow):not(
 .tile .title{flex:0 1 auto;max-width:100%;margin-right:auto;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile .info{flex:0 0 100%;overflow:hidden;text-overflow:ellipsis;color:var(--mute);white-space:nowrap}
 .tile .stars{flex:none;font-size:22px;margin:0 20px 0 0}
-.tile>button{flex:1;height:30px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
-.tile>button:hover:not(:disabled){color:var(--hi)}
-.tile>button[aria-pressed=true]{background:var(--tag);color:#14213d}
-.tile>button:disabled{cursor:default}
+:is(.tile,.tile-row)>button{flex:1;height:30px;padding:0;border:0;border-radius:4px;font-size:13px;line-height:1}
+:is(.tile,.tile-row)>button:hover:not(:disabled){color:var(--hi)}
+:is(.tile,.tile-row)>button[aria-pressed=true]{background:var(--tag);color:#14213d}
+:is(.tile,.tile-row)>button:disabled{cursor:default}
 .tile>.fav svg{width:18px;height:18px}
 .tile>.fav[aria-pressed=true]{background:none;color:#e8a800}
 .tile :focus-visible{outline-offset:-3px}
@@ -157,7 +164,7 @@ main[data-short]:not([data-page])>:not(.head):not(#pair):not(#shortbackrow):not(
 .crowd-stars i{position:absolute;left:0;top:0;overflow:hidden;font-style:normal;color:var(--hi)}
 .crowd-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tile .crowd{flex:0 0 100%;min-height:60px;align-content:flex-start;margin:0}.tile .crowd-label{flex:0 0 100%}
-.tile>.userreviews,.tile>.recommend,.tile>.share{flex:0 0 100%;background:var(--bg)}.tile>.recommend{font-size:12px}.recommend[hidden]{display:none!important}
+:is(.tile,.tile-row)>:is(.userreviews,.recommend,.share){flex:0 0 100%;background:var(--bg)}:is(.tile,.tile-row)>.recommend{font-size:12px}.recommend[hidden]{display:none!important}
 .tile .userreviews:hover{color:var(--hi)}
 #picked li>.crowd{display:flex}
 .title{color:inherit;text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:3px}
@@ -225,7 +232,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-02 01:03:17',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-02 02:48:57',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -17667,7 +17674,8 @@ function favBtn(f){const on=isFav(f),i=S.F.indexOf(f),b=btn('',on,()=>{const box
 function shortCard(f){const a=card(f);if(rec(f).r){const b=a.querySelector('.seen');b.disabled=true;b.title='Watched and rated'}return a}
 // On the main page a row shows as many tiles as fit next to each other. View all has the rest, on a page of its own (#shortlist).
 let shortOpen=false,shortAt=0;const MOSTWIDE=12;
-function fitRow(e){if(!e.clientWidth)return;const n=e.id=='watching'&&shortOpen?Infinity:getComputedStyle(e).gridTemplateColumns.split(' ').length;[...e.children].forEach((c,i)=>{if(c.tagName=='ARTICLE')c.hidden=i>=n})}
+// The same sizes as the tiles of the library: clamp(340px,22vw,420px) wide at least, and 10px between them.
+function fitRow(e){const w=e.getBoundingClientRect().width;if(!w)return;const n=e.id=='watching'&&shortOpen?Infinity:Math.max(1,Math.floor((w+10)/(Math.min(420,Math.max(340,innerWidth*.22))+10)));if(n<Infinity)e.style.setProperty('--n',n);[...e.children].forEach((c,i)=>{if(c.tagName=='ARTICLE')c.hidden=i>=n})}
 const fitting=new ResizeObserver(es=>requestAnimationFrame(()=>es.forEach(e=>fitRow(e.target))));fitting.observe($('watching'));
 function shortPage(){const on=location.hash=='#shortlist';if(on==shortOpen)return;if(on)shortAt=scrollY;shortOpen=on;document.querySelector('main').toggleAttribute('data-short',on);if(!on)document.title=S.title;draw();scrollTo(0,on?0:shortAt);(on?$('shortname'):$('shortall')).focus({preventScroll:true})}
 $('shortall').onclick=()=>{location.hash='shortlist'};
@@ -17707,7 +17715,7 @@ function card(f){const a=document.createElement('article'),h=document.createElem
  const{w,r:score}=rec(f),note=document.createElement('p');note.textContent=(score?score+' / 5':w?'Watched, not rated':'Not watched')+(w&&rec(f).d?', watched '+new Date(rec(f).d).toLocaleDateString():'');
  r.append(link(f,'Open on Stremio','open'),shortBtn(f),seenBtn(f),reviewsBtn(f),leaveBtn(f),recommendBtn(f),shareBtn(f));if(isIgnored(f))r.append(unignoreBtn(f));
  const sum=document.createElement('p'),facts=document.createElement('div');sum.className='about';about(f,sum);
- facts.className='facts';facts.append(h,p,sum,stars(f),note,crowd(f),r);a.append(poster(f),facts);return tint(a,f)}
+ facts.className='facts';facts.append(h,p,sum,stars(f),note,crowd(f));a.append(poster(f),facts,r);return tint(a,f)}
 // The filter list: one Show choice, plus any number of languages. A film's primary language is the first of its main languages, and that's the only one these lists use.
 let ready=null,readyTimer=0;
 const SHOW={all:'All',new:'Not watched',seen:'Watched',fav:'Favourites'},langs=new Set();let showing='all';
