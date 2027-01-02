@@ -1,6 +1,21 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-02T13:52:14+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Checked the current advice for pop-ups and for who may delete a notification. Building the recommendation pop-up on a copy."
+                },
+                {
+                    "at":  "2027-01-02T13:51:13+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You said to start phase 7. Reading the plan and the code first."
+                },
+                {
+                    "at":  "2027-01-02T13:50:19+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 2 is live on the website and Github, and checked in Firefox and a Chrome-based browser. Next in the plan: phase 7, the recommendation pop-up."
+                },
+                {
                     "at":  "2027-01-02T13:45:45+10:00",
                     "area":  "Movie dashboard",
                     "text":  "You said yes to phase 2. Making a backup, then Github and the website."
@@ -1127,6 +1142,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-02T14:18:42+10:00",
+                          "q":  "Phase 7 (recommendation pop-up) is ready. Put it live?",
+                          "a":  "Yes, put it live"
+                      },
                       {
                           "at":  "2027-01-02T13:45:45+10:00",
                           "q":  "Phase 2 (small improvements) is ready. Put it live?",
@@ -2353,11 +2373,11 @@
                            ]
               },
     "task":  {
-                 "title":  "Community update, phase 2: small improvements",
-                 "started":  "2027-01-02T12:53:39+10:00",
+                 "title":  "Community update, phase 7: recommendation pop-up",
+                 "started":  "2027-01-02T13:51:13+10:00",
                  "finished":  null,
                  "part":  0,
-                 "note":  "",
+                 "note":  "Putting phase 7 live: backup, Github, website",
                  "steps":  [
                                {
                                    "t":  "Check current advice on the web",
@@ -2384,5 +2404,5 @@
 
                ],
     "status":  "working",
-    "updated":  "2027-01-02T13:45:46+10:00"
+    "updated":  "2027-01-02T14:18:43+10:00"
 }

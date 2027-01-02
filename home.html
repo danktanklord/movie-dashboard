@@ -239,7 +239,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-02 03:45:46',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-02 04:18:43',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -17649,14 +17649,14 @@ function showPoster(p){const id=p.dataset.poster,i=new Image();i.alt='';i.dragga
 function poster(f,s=S,name=f[0]){const p=document.createElement('span'),id=f&&s.found.get(f[0]);p.className='poster';p.setAttribute('aria-hidden',true);p.dataset.name=name;
  if(!id||Date.now()-(noPoster.get(id)||0)<60000)p.classList.add('none');else{p.dataset.poster=id;inHand.has(id)?showPoster(p):posterEye.observe(p)}return p}
 // A rating with a review isn't taken away without asking. reviews.js asks, and calls this again after a yes.
-function save(f,v,sure){if(!v.r&&rec(f).r&&!sure&&window.movieReviews?.keep(S.found.get(f[0]),()=>save(f,v,true)))return draw();
- saved[K(f)]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
-function stars(f){const r=rec(f).r,w=document.createElement('div'),base=document.createElement('span'),fill=document.createElement('span'),hit=document.createElement('div');w.className='stars';base.textContent=fill.textContent='★★★★★';fill.className='fill';fill.style.width=r*20+'%';hit.className='hit';
- for(let i=1;i<=10;i++){const n=i/2,b=document.createElement('button');b.setAttribute('aria-label',`Rate ${f[0]} ${n} out of 5`);b.title=n+' / 5';b.onclick=e=>{if(!e.detail)save(f,{w:true,r:n,d:rec(f).d||Date.now()})};hit.append(b)}
+function save(f,v,sure,s=S){if(!v.r&&onSide(s,()=>rec(f)).r&&!sure&&window.movieReviews?.keep(s.found.get(f[0]),()=>save(f,v,true,s)))return draw();
+ saved[onSide(s,()=>K(f))]=v;try{localStorage.setItem('shelf',JSON.stringify(saved))}catch(e){}draw()}
+function stars(f,s=S){const mine=()=>onSide(s,()=>rec(f)),r=mine().r,w=document.createElement('div'),base=document.createElement('span'),fill=document.createElement('span'),hit=document.createElement('div');w.className='stars';base.textContent=fill.textContent='★★★★★';fill.className='fill';fill.style.width=r*20+'%';hit.className='hit';
+ for(let i=1;i<=10;i++){const n=i/2,b=document.createElement('button');b.setAttribute('aria-label',`Rate ${f[0]} ${n} out of 5`);b.title=n+' / 5';b.onclick=e=>{if(!e.detail)save(f,{w:true,r:n,d:mine().d||Date.now()},false,s)};hit.append(b)}
  const val=e=>{const x=hit.getBoundingClientRect(),q=(e.clientX-x.left)/x.width;return q<.04?0:Math.min(10,Math.ceil(q*10))/2};let drag=false;
  hit.onpointerdown=e=>{if(e.button)return;drag=true;hit.setPointerCapture(e.pointerId);fill.style.width=val(e)*20+'%'};
  hit.onpointermove=e=>{if(drag)fill.style.width=val(e)*20+'%'};
- hit.onpointerup=e=>{if(!drag)return;drag=false;const n=val(e);save(f,n?{w:true,r:n,d:rec(f).d||Date.now()}:{w:false,r:0,d:0})};
+ hit.onpointerup=e=>{if(!drag)return;drag=false;const n=val(e);save(f,n?{w:true,r:n,d:mine().d||Date.now()}:{w:false,r:0,d:0},false,s)};
  hit.onpointercancel=()=>{drag=false;fill.style.width=r*20+'%'};
  w.append(base,fill,hit);return w}
 const $=id=>document.getElementById(id);
@@ -17697,8 +17697,8 @@ addEventListener('hashchange',shortPage);
 $('homelink').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const top=()=>scrollTo(0,0);if(location.hash.length>1){addEventListener('hashchange',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}top();setTimeout(top);$('homelink').focus({preventScroll:true})},{once:true});location.hash=''}else top()};
 // The bigger library has no descriptions of its own. They are fetched from Cinemeta, Stremio's film database, when a film scrolls into view, and kept until the page is closed.
 const told=new Map();
-const known=new Map(),ABOUTMAX=150;
-function fetchAbout(id,s=S){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/'+s.type+'/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const t=String(j.meta?.description||'').trim()||'No description available.';known.set(id,t);return t}).catch(()=>{told.delete(id);return ''}));return told.get(id)}
+const known=new Map(),sizes=new Map(),ABOUTMAX=150;
+function fetchAbout(id,s=S){if(!told.has(id))told.set(id,fetch('https://v3-cinemeta.strem.io/meta/'+s.type+'/'+id+'.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const t=String(j.meta?.description||'').trim()||'No description available.';known.set(id,t);sizes.set(id,{time:String(j.meta?.runtime||''),seasons:new Set((Array.isArray(j.meta?.videos)?j.meta.videos:[]).filter(v=>v.season>0&&!(Date.parse(v.released)>Date.now())).map(v=>v.season)).size});return t}).catch(()=>{told.delete(id);return ''}));return told.get(id)}
 // The start of a long description, cut after a whole word. A short one comes back as it is.
 function preview(t){if(t.length<=ABOUTMAX)return t;const i=t.lastIndexOf(' ',ABOUTMAX);return t.slice(0,i>ABOUTMAX/2?i:ABOUTMAX).replace(/[\uD800-\uDBFF]$/,'').replace(/[\s.,;:–—-]+$/,'')}
 function showAbout(f,p,t,s){p.classList.remove('wait');p.removeAttribute('aria-busy');
@@ -17931,13 +17931,18 @@ const community=startCommunity({reviews,main:document.querySelector('main'),page
  let sharing=null;const sharer=()=>sharing||=import('./share.js').then(m=>m.startShare({accounts,reviews,page:{title,favOf,mine:id=>as(id,rec),recommended:id=>!!document.querySelector(`[data-recommend="${id}"][data-on]:not([hidden])`),poster:id=>as(id,(f,s)=>poster(f,s)),link:id=>as(id,f=>link(f,'Watch on Stremio','open')),info:id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', ')),extras:id=>as(id,extra),isShort:id=>as(id,isWatching),setShort:(id,on)=>{as(id,f=>setWatching(f,on));draw()},profile:n=>friends.show(n)}})).catch(e=>{sharing=null;throw e});
  window.movieShare=(id,kind,b)=>sharer().then(s=>s.open(id,kind,b)).catch(e=>{console.warn('share',e);if(!b)return;const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
  // The Recommend button's menu. Its file loads the first time it's used.
- let advising=null;window.movieRecommend=(id,b)=>(advising||=import('./recommend.js').then(m=>m.startRecommend({accounts,reviews,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),friends:()=>friends.open()}})).catch(e=>{advising=null;throw e})).then(r=>r.menu(id,b)).catch(e=>{console.warn('recommend',e);const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
+ let advising=null,advised=null;const advisor=()=>advising||=import('./recommend.js').then(m=>advised=m.startRecommend({accounts,reviews,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),friends:()=>friends.open(),
+  who:x=>friends.personLink(x),fav:id=>favOf(id,'got'),link:(id,text,cls)=>as(id,f=>link(f,text,cls)),tint:(e,id)=>as(id,f=>tint(e,f)),extras:id=>as(id,extra),leave:id=>as(id,leaveBtn),stars:id=>as(id,(f,s)=>stars(f,s)),mine:id=>as(id,rec),
+  isShort:id=>as(id,isWatching),setShort:(id,on)=>{as(id,f=>setWatching(f,on));draw()},setSeen:(id,on)=>{const{f,s}=byId.get(id);save(f,{w:on,r:0,d:on?Date.now():0},false,s)},
+  // The whole description, and how long it is. Both come from one request, also where the page has a description of its own.
+  async about(id){const{f,s}=byId.get(id),n=s.LIBID.get(f[0])||id,d=s.D[s.F.indexOf(f)],t=await fetchAbout(n,s);return{text:d?d+'.':t,...sizes.get(n)}}}})).catch(e=>{advising=null;throw e});
+ window.movieRecommend=(id,b)=>advisor().then(r=>r.menu(id,b)).catch(e=>{console.warn('recommend',e);const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
  const landed=()=>{if(sharing||/^#(t|join)=/.test(location.hash))sharer().then(s=>s.land()).catch(e=>console.warn('share',e))};addEventListener('hashchange',landed);landed();
- window.accountShelf={...accounts,friends,launches,opened(f,s){launches.opened(s.found.has(f[0])?s.found.get(f[0]):lookup(f,s))},changed(){accounts.changed();reviews.changed();community.turn();friends.redraw()}};
+ window.accountShelf={...accounts,friends,launches,opened(f,s){launches.opened(s.found.has(f[0])?s.found.get(f[0]):lookup(f,s))},changed(){accounts.changed();reviews.changed();community.turn();friends.redraw();advised?.changed()}};
  reviews.changed();window.accountShelf.community=community;$('communitybtn').hidden=false;$('communitybtn').onclick=()=>friends.show('!');
  header=startHeader({accounts,friends,bar:$('mebar'),main:$('acctbtn'),arrow:$('mearrow'),menu:$('memenu'),asks:$('friendsbtn'),badges:$('badgesbtn'),settings:$('acctset'),out:$('logout')});
  invites=startInvites({accounts,spot:$('partyspot'),marked:()=>notices?.draw()});
- notices=startNotices({accounts,bell:$('bellbtn'),panel:$('bellbox'),invites:()=>invites,friends,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),view:id=>viewFilm(id,byId.get(id))}});
+ notices=startNotices({accounts,bell:$('bellbtn'),panel:$('bellbox'),invites:()=>invites,friends,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),isShort:id=>as(id,isWatching),view:(x,gone)=>advisor().then(r=>r.received(x,gone)).catch(e=>{console.warn('recommend',e);viewFilm(x.movie,byId.get(x.movie))})}});
  if(location.hash=='#login'){history.replaceState(null,'',location.pathname+location.search);if(accounts.people.phase!='in')accounts.open()}
 }).catch(e=>console.warn('Accounts are not available',e));
 </script>
