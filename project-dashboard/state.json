@@ -1,6 +1,31 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-02T09:56:44+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You said yes: putting comments on reviews live. Backup first."
+                },
+                {
+                    "at":  "2027-01-02T00:57:21+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 5 tested: 831 rule tests, 145 service tests, comments 10 of 10 in Chrome and Firefox, 21 of 21 with real keys in Firefox, and everything older still passes. Waiting for your yes."
+                },
+                {
+                    "at":  "2027-01-02T00:37:15+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Comments are built on the copy. 79 database rule tests, 10 browser tests in Chrome and 145 service tests pass. Now the full rounds in Chrome, Brave and Firefox."
+                },
+                {
+                    "at":  "2027-01-02T00:22:56+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Building comments on reviews on a copy. One question for you, and I carry on meanwhile."
+                },
+                {
+                    "at":  "2027-01-01T23:17:39+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 4 is live: 61 files compared, 0 different."
+                },
+                {
                     "at":  "2027-01-01T23:14:15+10:00",
                     "area":  "Movie dashboard",
                     "text":  "You said yes: putting phase 4, recommending to a friend, live."
@@ -987,6 +1012,16 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-02T09:56:44+10:00",
+                          "q":  "Put comments on reviews live?",
+                          "a":  "Yes, put it live (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T09:56:44+10:00",
+                          "q":  "Can someone answer in the comments under their own review?",
+                          "a":  "Yes, they can answer (Recommended)"
+                      },
                       {
                           "at":  "2027-01-01T23:14:15+10:00",
                           "q":  "Put phase 4, recommending to a friend, live?",
@@ -2115,8 +2150,8 @@
                            ]
               },
     "task":  {
-                 "title":  "Big update, phase 4: recommend to a friend",
-                 "started":  "2027-01-01T22:46:28+10:00",
+                 "title":  "Big update, phase 5: comments on reviews",
+                 "started":  "2027-01-01T23:17:39+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
@@ -2139,11 +2174,11 @@
                                },
                                {
                                    "t":  "Show you",
-                                   "s":  "now"
+                                   "s":  "done"
                                },
                                {
                                    "t":  "Go live",
-                                   "s":  "todo"
+                                   "s":  "now"
                                }
                            ]
              },
@@ -2151,5 +2186,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-01T23:14:29+10:00"
+    "updated":  "2027-01-02T10:02:24+10:00"
 }
