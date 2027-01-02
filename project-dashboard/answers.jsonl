@@ -243,3 +243,22 @@
 {"id":"p4-live","value":["Yes, put it live (Recommended)"],"note":"","at":"2027-01-01T23:13:47+10:00"}
 {"id":"p5-own","value":["Yes, they can answer (Recommended)"],"note":"","at":"2027-01-02T09:56:22+10:00"}
 {"id":"p5-live","value":["Yes, put it live (Recommended)"],"note":"","at":"2027-01-02T09:56:24+10:00"}
+{"id":"p5-worker","value":["Done, it is pasted"],"note":"","at":"2027-01-02T10:07:37+10:00"}
+{"id":"com-go","value":["Yes, start with phase 1 (Recommended)"],"note":"","at":"2027-01-02T10:19:20+10:00"}
+{"id":"com-order","value":["1, 3, 2, 7, 4, 6, 5, 8 (Recommended)"],"note":"","at":"2027-01-02T10:19:20+10:00"}
+{"id":"com-bell","value":["Both, clearly labelled (Recommended)"],"note":"","at":"2027-01-02T10:19:22+10:00"}
+{"id":"com-watch","value":["5 movies and 5 shows (Recommended)"],"note":"","at":"2027-01-02T10:19:24+10:00"}
+{"id":"com-save","value":["Top right of the chat (Recommended)"],"note":"","at":"2027-01-02T10:19:25+10:00"}
+{"id":"com-rows","value":["Side by side, two rows (Recommended)"],"note":"","at":"2027-01-02T10:19:27+10:00"}
+{"id":"com-recrow","value":["Yes, add a row (Recommended)"],"note":"","at":"2027-01-02T10:19:28+10:00"}
+{"id":"com-again","value":["Yes, any time"],"note":"","at":"2027-01-02T10:19:37+10:00"}
+{"id":"com-mods","value":["Yes, as proposed (Recommended)"],"note":"","at":"2027-01-02T10:19:47+10:00"}
+{"id":"com-long","value":["Up to 7 days (Recommended)"],"note":"","at":"2027-01-02T10:19:54+10:00"}
+{"id":"com-pics","value":["Yes (Recommended)"],"note":"","at":"2027-01-02T10:19:56+10:00"}
+{"id":"com-plog","value":["Keep it for the admin"],"note":"","at":"2027-01-02T10:20:05+10:00"}
+{"id":"com-float","value":["Inside the page, plus Pop out (Recommended)"],"note":"","at":"2027-01-02T10:20:10+10:00"}
+{"id":"com-store","value":["In the database, until the party ends (Recommended)"],"note":"","at":"2027-01-02T10:20:18+10:00"}
+{"id":"com-gif","value":["Not now, uploads only (Recommended)"],"note":"","at":"2027-01-02T10:20:27+10:00"}
+{"id":"com-csp","value":["Yes (Recommended)"],"note":"","at":"2027-01-02T10:20:51+10:00"}
+{"id":"com-acts","value":["Poll","Vote on what to watch next","Floating reactions"],"note":"","at":"2027-01-02T10:21:29+10:00"}
+{"id":"c1-live","value":["Yes, put it live"],"note":"","at":"2027-01-02T11:02:36+10:00"}

@@ -225,7 +225,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-01 13:14:29',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-02 01:03:17',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -17901,8 +17901,8 @@ if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.
   rate(id,n){const b=byId.get(id);if(!b)return;const key=b.f[0]+(b.s==TV?' (TV series)':'');saved[key]={w:true,r:n/2,d:saved[key]?.d||Date.now()};store();draw()},profile:n=>friends.show(n),share:(id,kind,b)=>window.movieShare(id,kind,b)}});
  const as=(id,fn)=>{const b=byId.get(id),was=S;S=b.s;try{return fn(b.f,b.s)}finally{S=was}},extra=(f,s)=>[crowd(f,s),reviewsBtn(f,s),recommendBtn(f,s),shareBtn(f,s)].filter(Boolean),title=id=>{const b=byId.get(id);return b?{t:b.f[0],k:b.s.id,year:b.f[1]}:null};
  const infoOf=id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', '));
-const community=startCommunity({reviews,main:document.querySelector('main'),page:{title,infoOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f)),who:x=>friends.personLink(x),fit(e){fitRow(e);fitting.observe(e)},all(){location.hash='reviews'}}});
- const launches=startActivity({accounts,main:document.querySelector('main'),page:{title,infoOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f))}});
+const community=startCommunity({reviews,main:document.querySelector('main'),page:{side:()=>S.id,title,infoOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f)),who:x=>friends.personLink(x),fit(e){fitRow(e);fitting.observe(e)},all(){location.hash='reviews'}}});
+ const launches=startActivity({accounts,main:document.querySelector('main'),page:{side:()=>S.id,title,infoOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f))}});
  const connect=connecting?.startConnect({accounts,address:options.connect});
  let card=null;const inviteSpot=()=>{if(!card){card=document.createElement('section');card.className='acct-card';import('./referral.js').then(m=>m.inviteCard(card,{A:accounts.people,share:o=>sharer().then(s=>s.sheet(o))})).catch(e=>{console.warn('invite',e);card.remove();card=null})}card.look?.();return card};
  const friends=startFriends({accounts,reviews,community,launches,connect,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),party:()=>invites.start(),page:{invites:inviteSpot,find,link,tint,extra:(f,k)=>{const s=k=='tv'?TV:MOVIE;return extra(f,s)},byId:id=>{const b=byId.get(id);return b?{t:b.f[0],k:b.s.id}:null},poster:(f,k,name)=>poster(f,k=='tv'?TV:MOVIE,name),side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
@@ -17911,7 +17911,7 @@ const community=startCommunity({reviews,main:document.querySelector('main'),page
  // The Recommend button's menu. Its file loads the first time it's used.
  let advising=null;window.movieRecommend=(id,b)=>(advising||=import('./recommend.js').then(m=>m.startRecommend({accounts,reviews,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),friends:()=>friends.open()}})).catch(e=>{advising=null;throw e})).then(r=>r.menu(id,b)).catch(e=>{console.warn('recommend',e);const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
  const landed=()=>{if(sharing||/^#(t|join)=/.test(location.hash))sharer().then(s=>s.land()).catch(e=>console.warn('share',e))};addEventListener('hashchange',landed);landed();
- window.accountShelf={...accounts,friends,launches,opened(f,s){launches.opened(s.found.has(f[0])?s.found.get(f[0]):lookup(f,s))},changed(){accounts.changed();reviews.changed();friends.redraw()}};
+ window.accountShelf={...accounts,friends,launches,opened(f,s){launches.opened(s.found.has(f[0])?s.found.get(f[0]):lookup(f,s))},changed(){accounts.changed();reviews.changed();community.turn();friends.redraw()}};
  reviews.changed();window.accountShelf.community=community;$('communitybtn').hidden=false;$('communitybtn').onclick=()=>friends.show('!');
  header=startHeader({accounts,friends,bar:$('mebar'),main:$('acctbtn'),arrow:$('mearrow'),menu:$('memenu'),asks:$('friendsbtn'),badges:$('badgesbtn'),settings:$('acctset'),out:$('logout')});
  invites=startInvites({accounts,spot:$('partyspot'),marked:()=>notices?.draw()});

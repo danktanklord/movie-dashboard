@@ -1,6 +1,56 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-02T11:02:59+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You said yes. Putting phase 1 live: backup first, then the database rules, the website and Github."
+                },
+                {
+                    "at":  "2027-01-02T10:54:11+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 1 passed every test and is ready to show. Waiting for your yes."
+                },
+                {
+                    "at":  "2027-01-02T10:30:10+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The new tests fail on the live site where it mixes movies and TV (6 of 8), and all 8 pass on the copy. The full run in Chrome, Brave and Firefox is going."
+                },
+                {
+                    "at":  "2027-01-02T10:28:19+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Checked all 15,923 titles against Wikidata: none is on the wrong side, so nothing in the library has to change."
+                },
+                {
+                    "at":  "2027-01-02T10:25:46+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 1 is built on a copy. Recently reviewed, the page with all reviews, Watching Activity and the watch party list now show one side at a time. Testing it now."
+                },
+                {
+                    "at":  "2027-01-02T10:21:21+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You approved the community update. Phase 1 has started on a copy: each side shows only its own titles."
+                },
+                {
+                    "at":  "2027-01-02T10:17:50+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Your PC crashed at about 10:13. Your movie page and website are fine. The answers you had just clicked for the new update were lost, so those questions are open again. The final tests are carrying on."
+                },
+                {
+                    "at":  "2027-01-02T10:11:41+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "New update planned: movie and TV split, tiles, moderation, chat and a floating player. 17 questions are waiting for you. The final tests of the previous update are still running."
+                },
+                {
+                    "at":  "2027-01-02T10:07:54+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The new service code is in Cloudflare. Phase 7 started: security, speed and regression checks."
+                },
+                {
+                    "at":  "2027-01-02T10:06:26+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 5 is live: comments on reviews. Backup made, 63 files compared, 0 different. One step left for you: paste the new service code into Cloudflare."
+                },
+                {
                     "at":  "2027-01-02T09:56:44+10:00",
                     "area":  "Movie dashboard",
                     "text":  "You said yes: putting comments on reviews live. Backup first."
@@ -1012,6 +1062,101 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-02T11:02:59+10:00",
+                          "q":  "Phase 1 (movies and TV apart) is ready. Put it live?",
+                          "a":  "Yes, put it live"
+                      },
+                      {
+                          "at":  "2027-01-02T10:22:38+10:00",
+                          "q":  "Which activities?",
+                          "a":  "Poll, Vote on what to watch next, Floating reactions"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Add the extra script protection in the final checks?",
+                          "a":  "Yes (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Add a GIF search?",
+                          "a":  "Not now, uploads only (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Where should chat pictures be stored?",
+                          "a":  "In the database, until the party ends (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Which floating player?",
+                          "a":  "Inside the page, plus Pop out (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Keep a log of what happens in watch parties?",
+                          "a":  "Keep it for the admin"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "May Moderators remove profile pictures?",
+                          "a":  "Yes (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "How long may a Moderator restrict someone?",
+                          "a":  "Up to 7 days (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Is the table of who can do what right?",
+                          "a":  "Yes, as proposed (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "After No Thanks, can the same friend send that title again?",
+                          "a":  "Yes, any time"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Add a Recommended row to the homepage?",
+                          "a":  "Yes, add a row (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "How should Recently reviewed show more?",
+                          "a":  "Side by side, two rows (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Where should Save chat go in the watch party?",
+                          "a":  "Top right of the chat (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "How many titles should Watching Activity keep?",
+                          "a":  "5 movies and 5 shows (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "What should the bell show?",
+                          "a":  "Both, clearly labelled (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Which order?",
+                          "a":  "1, 3, 2, 7, 4, 6, 5, 8 (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:21:21+10:00",
+                          "q":  "Is the plan for the community update good to start?",
+                          "a":  "Yes, start with phase 1 (Recommended)"
+                      },
+                      {
+                          "at":  "2027-01-02T10:07:54+10:00",
+                          "q":  "Have you pasted the new service code into Cloudflare?",
+                          "a":  "Done, it is pasted"
+                      },
                       {
                           "at":  "2027-01-02T09:56:44+10:00",
                           "q":  "Put comments on reviews live?",
@@ -2150,14 +2295,14 @@
                            ]
               },
     "task":  {
-                 "title":  "Big update, phase 5: comments on reviews",
-                 "started":  "2027-01-01T23:17:39+10:00",
+                 "title":  "Community update, phase 1: movies and TV apart",
+                 "started":  "2027-01-02T10:21:21+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
                  "steps":  [
                                {
-                                   "t":  "Check the web and the code",
+                                   "t":  "Check current advice on the web",
                                    "s":  "done"
                                },
                                {
@@ -2165,20 +2310,16 @@
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test the database rules",
+                                   "t":  "Test both sides and quick switching",
                                    "s":  "done"
                                },
                                {
-                                   "t":  "Test in Chrome and Firefox",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Show you",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Go live",
+                                   "t":  "Check the library for titles on the wrong side",
                                    "s":  "now"
+                               },
+                               {
+                                   "t":  "Show it to you",
+                                   "s":  "todo"
                                }
                            ]
              },
@@ -2186,5 +2327,5 @@
 
                   ],
     "status":  "working",
-    "updated":  "2027-01-02T10:02:24+10:00"
+    "updated":  "2027-01-02T11:03:17+10:00"
 }
