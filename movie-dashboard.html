@@ -132,16 +132,23 @@ article .row button[aria-pressed=true]{background:var(--tag);color:#14213d;borde
 .fav:hover{color:var(--hi)}
 .fav[aria-pressed=true]{color:#e8a800}
 .fav[aria-pressed=true] svg{fill:currentColor}
+article :is(h3,h4):has(>.fav){display:flex;align-items:flex-start;gap:4px}article :is(h3,h4)>.title{min-width:0}
 article h3{display:flex;align-items:flex-start;gap:4px}
-article h3 .fav{margin-left:-4px}
+article :is(h3,h4) .fav{margin-left:-4px}
+/* A small tile's star and title share a line. The title may take two. */
+.tile-name{flex:0 0 100%;display:flex;align-items:flex-start;gap:2px;min-width:0}.tile-name .fav{width:22px;height:22px;margin-left:-3px}.tile-name .fav svg{width:17px;height:17px}
+.tile .tile-name .title{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.3;padding-top:2px}
+#searchbox{position:relative;display:inline-flex;min-width:0}#search{appearance:textfield;-webkit-appearance:textfield}#search::-webkit-search-cancel-button{display:none}
+#searchclear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);font-size:14px;line-height:1}#searchclear:hover{color:var(--hi)}
+#search:placeholder-shown+#searchclear{display:none}
 #pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,clamp(340px,22vw,420px)),calc((100% - 12px)/2)),1fr));column-gap:10px}
-.pairhalf{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}
+.pairhalf{display:grid;grid-row:span 6;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}
 .pairhalf[hidden],.pairlist>[hidden],#shortbackrow[hidden]{display:none}
 .pairhead{display:flex;align-items:center;gap:10px;margin:24px 0 8px}.pairhead h2{margin:0}.pairhead h2:focus{outline:none}.pairhead button{padding:2px 9px;font-size:13px}.pairhead button[hidden]{display:none}
 .pairlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(340px,22vw,420px)),1fr));gap:10px}.pairlist>p{grid-column:1/-1}
-/* Both halves share the line with the buttons too, except on the page with the whole shortlist, which has rows of its own. The number of
+/* Two rows of tiles, and each tile has two lines: what it says, and its buttons. Both halves share all of those lines, except on the page with the whole shortlist, which has rows of its own. The number of
    columns (--n) comes from fitRow: Firefox 162 hangs on auto-fill columns in a grid whose rows are a subgrid, even with one tile in it. */
-main:not([data-short]) .pairlist{grid-row:span 2;grid-template-rows:subgrid;row-gap:0;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+main:not([data-short]) .pairlist{grid-row:span 4;grid-template-rows:subgrid;row-gap:0;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
 main[data-short]:not([data-page])>:not(.head):not(#pair):not(#shortbackrow):not(#update):not(#activitynote):not(dialog),main[data-short] #reviewstrip{display:none!important}
 #shortbackrow button{border-color:var(--hi)}
 .tile{flex:none;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:2px 6px;box-sizing:border-box;width:136px;padding:8px;background:var(--card);border-radius:4px;font-size:13px;scroll-snap-align:start}
@@ -232,7 +239,7 @@ main>.head #sides{grid-area:2/1/3/4;justify-self:center}
 </style>
 <script>
 // The upload to Github fills in v, so only downloaded copies and the website have a version. They look for a newer one when opened, and the Update button looks again on request.
-const UPDATE={v:'2027-01-02 02:48:57',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
+const UPDATE={v:'2027-01-02 03:45:46',repo:'danktanklord/movie-dashboard'},SITE='https://your-movieshelf.web.app/home';
 // The website moved to SITE. Only the old Github address shows the notice: downloaded copies and forks keep working as before.
 if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentElement.dataset.moved='';
 </script>
@@ -248,12 +255,12 @@ if(location.hostname==UPDATE.repo.split('/')[0]+'.github.io')document.documentEl
 <div class="row" id="recrow"><div id="refine"><button id="refinebtn" aria-expanded="false" aria-controls="refinebox">Refine Recommendations</button><div id="refinebox" hidden><fieldset><legend id="refineyear">Release year</legend><div class="years"><label>To <select id="yearto" autocomplete="off"></select></label><label>From <select id="yearfrom" autocomplete="off"></select></label></div></fieldset><fieldset><legend>Genres</legend><div class="choices" id="refinegenres"></div></fieldset><details id="restrict" class="fold"><summary><strong>Restrict genres</strong><span id="restricted"></span></summary><p>Never suggest anything with these genres, even if it also has one you ticked above.</p><div class="choices" id="restrictgenres" role="group" aria-label="Restrict genres"></div></details><fieldset><legend>Languages</legend><details id="onlylang" class="fold"><summary><strong>Filter languages</strong><span id="langson"></span></summary><p>Only suggest titles whose main language is ticked here.</p><div class="choices" id="refinelangs" role="group" aria-label="Filter languages"></div></details><details id="nolangs" class="fold"><summary><strong>Restrict languages</strong><span id="langsoff"></span></summary><p>Never suggest titles whose main language is ticked here.</p><div class="choices" id="restrictlangs" role="group" aria-label="Restrict languages"></div></details></fieldset><div id="refinewatched"><label><input type="checkbox" id="inc"> Include watched</label><button id="clear">Clear all watched</button></div><div id="refinefoot"><span id="refinecount" role="status"></span><button id="norefine">Reset search conditions</button><button id="setrefine">Set filter</button></div></div></div><button id="communitybtn" hidden>Community recommendations</button></div>
 <div id="picked" aria-live="polite"></div>
 <div class="row" id="shortbackrow" hidden><button id="shortback"></button></div>
-<div id="pair"><section id="shorthalf" class="pairhalf" aria-labelledby="shortname" hidden><div class="pairhead"><h2 id="shortname" tabindex="-1">Shortlist</h2><button id="shortall" aria-label="View all of your shortlist">View all</button></div><div id="watching" class="pairlist"></div><button id="clearshort" hidden>Clear shortlist</button></section></div>
+<div id="pair"><section id="shorthalf" class="pairhalf" aria-labelledby="shortname" hidden><div class="pairhead"><h2 id="shortname" tabindex="-1">Shortlist</h2><button id="shortall" aria-label="View all of your shortlist">View all</button></div><div id="watching" class="pairlist" data-lines="2"></div><button id="clearshort" hidden>Clear shortlist</button></section></div>
 <h2 id="genrename">Library breakdown</h2><p id="genrehint" style="margin:-4px 0 8px">Tap to filter the library shown below</p>
 <div id="bars"></div>
 <h2 id="listname">Films</h2>
 <div class="row" style="align-items:center;gap:12px"><div id="filter"><button id="filterbtn" aria-expanded="false" aria-controls="filterbox">Filter</button><div id="filterbox" hidden><fieldset><legend>Show</legend><div class="choices" id="shows"></div></fieldset><div role="group" aria-labelledby="langname"><div id="langhead"><strong id="langname">Languages</strong><button id="nolang" hidden>Clear filter</button></div><div class="choices" id="langs"></div></div></div></div>
-<input id="search" type="search" placeholder="Search titles" aria-label="Search titles" style="font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 8px;min-width:0;width:180px">
+<span id="searchbox"><input id="search" type="search" placeholder="Search titles" aria-label="Search titles" style="font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:6px;padding:5px 30px 5px 8px;min-width:0;width:180px"><button id="searchclear" type="button" aria-label="Clear search" title="Clear search">✕</button></span>
 <label style="margin-left:auto">Sort by <select id="sort"><option value="">Order suggested</option><option value="az">Title A to Z</option><option value="new">Year, newest first</option><option value="old">Year, oldest first</option><option value="date">Last watched</option><option value="rate">Highest rating</option><option value="ign">Ignored</option></select></label></div>
 <div id="list"></div>
 <dialog id="filmbox" aria-labelledby="filmname"><button id="filmclose" aria-label="Close">✕</button><div id="filmbody"><div id="filmfacts"><h2 id="filmname"></h2><p id="filminfo"></p><p id="filmtext"></p></div></div></dialog>
@@ -17667,15 +17674,20 @@ function reviewsBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'
 function leaveBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('Leave a review',()=>window.movieReviews?.open(id,b,true));b.className='leave';b.dataset.leave=id;b.setAttribute('aria-label','Leave a review: '+f[0]);window.movieReviews?.paintLeave?.(b);return b}
 function recommendBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('',()=>window.movieRecommend?.(id,b));b.className='recommend';b.setAttribute('aria-expanded',false);b.dataset.recommend=id;b.hidden=true;window.movieReviews?.paintRec(b);return b}
 function shareBtn(f,s=S){const id=s.found.get(f[0]);if(!COMMUNITY||!id)return'';const b=plain('Share',()=>window.movieShare?.(id,'',b));b.className='share';b.dataset.share=id;b.setAttribute('aria-label','Share: '+f[0]);return b}
-function favBtn(f){const on=isFav(f),i=S.F.indexOf(f),b=btn('',on,()=>{const box=b.closest('#picked,#list,#watching').id;setFav(f,!on);draw();const n=$(box).querySelector(`[data-fav="${i}"]`);if(n)n.focus({preventScroll:true})});
- b.className='fav';b.dataset.fav=i;b.title=on?'Remove from favourites':'Add to favourites';b.setAttribute('aria-label','Favourite: '+f[0]);
+const onSide=(s,fn)=>{const was=S;S=s;try{return fn()}finally{S=was}};
+// Every star of a title shows the same: draw() calls this for all of them, wherever they are on the page.
+function paintFav(b){const{f,s}=b.film,on=onSide(s,()=>isFav(f));b.setAttribute('aria-pressed',on);b.title=on?'Remove from favourites':'Add to favourites'}
+function favBtn(f,s=S,spot=''){const b=btn('',false,()=>{const box=b.closest('#picked,#list,#watching')?.id,key=b.dataset.fav;onSide(s,()=>setFav(f,!isFav(f)));draw();if(box&&!b.isConnected)[...$(box).querySelectorAll('.fav')].find(x=>x.dataset.fav==key)?.focus({preventScroll:true})});
+ b.type='button';b.className='fav';b.film={f,s};b.dataset.fav=onSide(s,()=>K(f));if(spot)b.dataset.key='fav '+spot;b.setAttribute('aria-label','Favourite: '+f[0]);paintFav(b);
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>';return b}
 // A shortlisted film is the same tile as in the library. It stays until it is removed, also after rating. Its Watched button is locked once the film has a rating, so a rating can't be lost by accident here.
 function shortCard(f){const a=card(f);if(rec(f).r){const b=a.querySelector('.seen');b.disabled=true;b.title='Watched and rated'}return a}
-// On the main page a row shows as many tiles as fit next to each other. View all has the rest, on a page of its own (#shortlist).
-let shortOpen=false,shortAt=0;const MOSTWIDE=12;
+// On the main page there are as many tiles as fit on two lines (data-lines). View all has the rest, on a page of its own (#shortlist).
+let shortOpen=false,shortAt=0;const MOSTWIDE=24;
 // The same sizes as the tiles of the library: clamp(340px,22vw,420px) wide at least, and 10px between them.
-function fitRow(e){const w=e.getBoundingClientRect().width;if(!w)return;const n=e.id=='watching'&&shortOpen?Infinity:Math.max(1,Math.floor((w+10)/(Math.min(420,Math.max(340,innerWidth*.22))+10)));if(n<Infinity)e.style.setProperty('--n',n);[...e.children].forEach((c,i)=>{if(c.tagName=='ARTICLE')c.hidden=i>=n})}
+function across(e){const w=e.getBoundingClientRect().width;return w&&Math.max(1,Math.floor((w+10)/(Math.min(420,Math.max(340,innerWidth*.22))+10)))}
+const room=e=>across(e)*(+e.dataset.lines||1);
+function fitRow(e){let n=across(e);if(!n)return;if(e.id=='watching'&&shortOpen)n=Infinity;else e.style.setProperty('--n',n);const most=n*(+e.dataset.lines||1);[...e.children].forEach((c,i)=>{if(c.tagName=='ARTICLE'){c.hidden=i>=most;c.style.marginTop=i>=n?'10px':''}})}
 const fitting=new ResizeObserver(es=>requestAnimationFrame(()=>es.forEach(e=>fitRow(e.target))));fitting.observe($('watching'));
 function shortPage(){const on=location.hash=='#shortlist';if(on==shortOpen)return;if(on)shortAt=scrollY;shortOpen=on;document.querySelector('main').toggleAttribute('data-short',on);if(!on)document.title=S.title;draw();scrollTo(0,on?0:shortAt);(on?$('shortname'):$('shortall')).focus({preventScroll:true})}
 $('shortall').onclick=()=>{location.hash='shortlist'};
@@ -17748,7 +17760,7 @@ function draw(){
  const list=shown();if(by)list.sort(by);
  const key=[status,...picks,...langs,$('sort').value,$('search').value].join();if(key!=lastKey){limit=24;lastKey=key}
  $('more').hidden=list.length<=limit;$('more').textContent=`Load more (${(list.length-limit).toLocaleString()} left)`;
- document.querySelectorAll('#picked li').forEach(li=>{const f=S.F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.short').replaceWith(shortBtn(f));li.querySelector('.seen').replaceWith(seenBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});
+ document.querySelectorAll('#picked li').forEach(li=>{const f=S.F[li.dataset.i];li.querySelector('.stars').replaceWith(stars(f));li.querySelector('.short').replaceWith(shortBtn(f));li.querySelector('.seen').replaceWith(seenBtn(f));li.querySelector('.fav').replaceWith(favBtn(f))});document.querySelectorAll('.fav').forEach(paintFav);
  const now=watching.map(x=>S.F.find(f=>K(f)==x.t)).filter(Boolean);
  $('shorthalf').hidden=!now.length&&!shortOpen;$('clearshort').hidden=!now.length;$('shortall').hidden=shortOpen;$('shortbackrow').hidden=!shortOpen;$('shortback').textContent=S==TV?'← Back to the TV shows':'← Back to the films';$('watching').replaceChildren(...now.slice(0,shortOpen?now.length:MOSTWIDE).map(shortCard));fitRow($('watching'));
  if(shortOpen&&!now.length){const p=document.createElement('p');p.textContent=`No ${S.many} on your shortlist. Choose Shortlist on a ${S.one} to add it.`;$('watching').append(p)}
@@ -17827,6 +17839,8 @@ $('clear').onclick=()=>{const b=$('clear');
 function label(){$('clear').textContent=undo!==null?'Undo clear':armed?'Tap again to clear all':'Clear all watched'}
 document.addEventListener('click',e=>{if(e.target.id!='clear'){armed=false;undo=null;label()}},true);
 $('search').oninput=draw;
+// Only the text goes. The other filters stay.
+$('searchclear').onclick=()=>{$('search').value='';draw();$('search').focus()};
 $('sort').onchange=draw;
 // Clear shortlist needs a second click, because it can't be undone. Clicking anywhere else cancels it.
 let sure=false;const ask=on=>{sure=on;$('clearshort').textContent=on?'Click again to clear':'Clear shortlist'};
@@ -17908,13 +17922,13 @@ if(location.protocol!='file:'&&!/\.github\.io$/.test(location.hostname))Promise.
   title(id){const b=byId.get(id);return b?{t:b.f[0],k:b.s.id,year:b.f[1]}:null},stars(id){const b=byId.get(id);return b&&b.s==S?stars(b.f):null},
   rate(id,n){const b=byId.get(id);if(!b)return;const key=b.f[0]+(b.s==TV?' (TV series)':'');saved[key]={w:true,r:n/2,d:saved[key]?.d||Date.now()};store();draw()},profile:n=>friends.show(n),share:(id,kind,b)=>window.movieShare(id,kind,b)}});
  const as=(id,fn)=>{const b=byId.get(id),was=S;S=b.s;try{return fn(b.f,b.s)}finally{S=was}},extra=(f,s)=>[crowd(f,s),reviewsBtn(f,s),recommendBtn(f,s),shareBtn(f,s)].filter(Boolean),title=id=>{const b=byId.get(id);return b?{t:b.f[0],k:b.s.id,year:b.f[1]}:null};
- const infoOf=id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', '));
-const community=startCommunity({reviews,main:document.querySelector('main'),page:{side:()=>S.id,title,infoOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f)),who:x=>friends.personLink(x),fit(e){fitRow(e);fitting.observe(e)},all(){location.hash='reviews'}}});
- const launches=startActivity({accounts,main:document.querySelector('main'),page:{side:()=>S.id,title,infoOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f))}});
+ const infoOf=id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', ')),favOf=(id,spot)=>as(id,(f,s)=>favBtn(f,s,spot));
+const community=startCommunity({reviews,main:document.querySelector('main'),page:{side:()=>S.id,title,infoOf,favOf,room,recs(){location.hash='community'},linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f)),who:x=>friends.personLink(x),fit(e){fitRow(e);fitting.observe(e)},all(){location.hash='reviews'}}});
+ const launches=startActivity({accounts,main:document.querySelector('main'),page:{side:()=>S.id,title,infoOf,favOf,linkTo:id=>as(id,f=>link(f,f[0],'title')),posterOf:id=>as(id,(f,s)=>poster(f,s)),extraOf:id=>as(id,extra),tint:(e,id)=>as(id,f=>tint(e,f))}});
  const connect=connecting?.startConnect({accounts,address:options.connect});
  let card=null;const inviteSpot=()=>{if(!card){card=document.createElement('section');card.className='acct-card';import('./referral.js').then(m=>m.inviteCard(card,{A:accounts.people,share:o=>sharer().then(s=>s.sheet(o))})).catch(e=>{console.warn('invite',e);card.remove();card=null})}card.look?.();return card};
- const friends=startFriends({accounts,reviews,community,launches,connect,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),party:()=>invites.start(),page:{invites:inviteSpot,find,link,tint,extra:(f,k)=>{const s=k=='tv'?TV:MOVIE;return extra(f,s)},byId:id=>{const b=byId.get(id);return b?{t:b.f[0],k:b.s.id}:null},poster:(f,k,name)=>poster(f,k=='tv'?TV:MOVIE,name),side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
- let sharing=null;const sharer=()=>sharing||=import('./share.js').then(m=>m.startShare({accounts,reviews,page:{title,mine:id=>as(id,rec),recommended:id=>!!document.querySelector(`[data-recommend="${id}"][data-on]:not([hidden])`),poster:id=>as(id,(f,s)=>poster(f,s)),link:id=>as(id,f=>link(f,'Watch on Stremio','open')),info:id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', ')),extras:id=>as(id,extra),isShort:id=>as(id,isWatching),setShort:(id,on)=>{as(id,f=>setWatching(f,on));draw()},profile:n=>friends.show(n)}})).catch(e=>{sharing=null;throw e});
+ const friends=startFriends({accounts,reviews,community,launches,connect,button:$('friendsbtn'),back:$('acctbtn'),marked:()=>header(),main:document.querySelector('main'),party:()=>invites.start(),page:{invites:inviteSpot,find,link,tint,fav:(f,k,spot)=>favBtn(f,k=='tv'?TV:MOVIE,spot),favourites:()=>favs.map(x=>x.t.endsWith(' (TV series)')?{t:x.t.slice(0,-12),k:'tv'}:{t:x.t,k:'movie'}).filter(x=>find(x.t,x.k)),extra:(f,k)=>{const s=k=='tv'?TV:MOVIE;return extra(f,s)},byId:id=>{const b=byId.get(id);return b?{t:b.f[0],k:b.s.id}:null},poster:(f,k,name)=>poster(f,k=='tv'?TV:MOVIE,name),side:()=>S.id,info:f=>[f[1],gnames(f)].filter(Boolean).join(', '),mine:rec,isShort:isWatching,setShort(f,on){setWatching(f,on);draw()},back(){document.title=S.title;draw()}}});
+ let sharing=null;const sharer=()=>sharing||=import('./share.js').then(m=>m.startShare({accounts,reviews,page:{title,favOf,mine:id=>as(id,rec),recommended:id=>!!document.querySelector(`[data-recommend="${id}"][data-on]:not([hidden])`),poster:id=>as(id,(f,s)=>poster(f,s)),link:id=>as(id,f=>link(f,'Watch on Stremio','open')),info:id=>as(id,f=>[f[1],gnames(f)].filter(Boolean).join(', ')),extras:id=>as(id,extra),isShort:id=>as(id,isWatching),setShort:(id,on)=>{as(id,f=>setWatching(f,on));draw()},profile:n=>friends.show(n)}})).catch(e=>{sharing=null;throw e});
  window.movieShare=(id,kind,b)=>sharer().then(s=>s.open(id,kind,b)).catch(e=>{console.warn('share',e);if(!b)return;const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});
  // The Recommend button's menu. Its file loads the first time it's used.
  let advising=null;window.movieRecommend=(id,b)=>(advising||=import('./recommend.js').then(m=>m.startRecommend({accounts,reviews,page:{title,info:infoOf,poster:id=>as(id,(f,s)=>poster(f,s)),friends:()=>friends.open()}})).catch(e=>{advising=null;throw e})).then(r=>r.menu(id,b)).catch(e=>{console.warn('recommend',e);const t=b.textContent;b.textContent='Couldn’t load';setTimeout(()=>b.textContent=t,3000)});

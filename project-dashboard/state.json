@@ -1,6 +1,41 @@
 {
     "log":  [
                 {
+                    "at":  "2027-01-02T13:45:45+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "You said yes to phase 2. Making a backup, then Github and the website."
+                },
+                {
+                    "at":  "2027-01-02T13:45:01+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 2 passes every test in Chrome and Firefox, and the watch party in Brave too. The question to put it live is below."
+                },
+                {
+                    "at":  "2027-01-02T13:32:46+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The PC crashed while tests were running. Files and answers are fine, and the live page is unchanged. Carrying on with the last phase 2 tests."
+                },
+                {
+                    "at":  "2027-01-02T13:10:12+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "The phase 2 tests pass in Chrome and Firefox. Running every test on the copy now."
+                },
+                {
+                    "at":  "2027-01-02T13:03:56+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 2 is built on a copy: search X, Save chat next to the Chat heading, two lines of Shortlist and Recently reviewed, a Recommended row, and one favourite star everywhere. Testing it now."
+                },
+                {
+                    "at":  "2027-01-02T12:53:39+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Started phase 2 on a copy: search X, Save chat, two rows of tiles, Recommended row, loading posters only when needed, one favourite star everywhere."
+                },
+                {
+                    "at":  "2027-01-02T12:53:23+10:00",
+                    "area":  "Movie dashboard",
+                    "text":  "Phase 3 (tiles) is live and checked. Next is phase 2, the small improvements."
+                },
+                {
                     "at":  "2027-01-02T12:48:55+10:00",
                     "area":  "Movie dashboard",
                     "text":  "Putting phase 3 (tiles) live: backup, website and Github."
@@ -1092,6 +1127,11 @@
                 }
             ],
     "decisions":  [
+                      {
+                          "at":  "2027-01-02T13:45:45+10:00",
+                          "q":  "Phase 2 (small improvements) is ready. Put it live?",
+                          "a":  "Yes, put it live"
+                      },
                       {
                           "at":  "2027-01-02T12:48:55+10:00",
                           "q":  "Phase 3 (the tiles) is ready. Put it live?",
@@ -2268,23 +2308,6 @@
                           "a":  "movie-dashboard-1.html"
                       }
                   ],
-    "checks":  [
-                   {
-                       "id":  "stremio-firefox",
-                       "text":  "Stremio opens from Firefox",
-                       "how":  "Open movie-dashboard-1.html in Firefox, click “Open on Stremio” on any film and allow the link. Stremio should show that film’s stream list."
-                   },
-                   {
-                       "id":  "stremio-chrome",
-                       "text":  "Stremio opens from Chrome",
-                       "how":  "The same check in Chrome. Skip it if you only use Firefox."
-                   },
-                   {
-                       "id":  "stream-order",
-                       "text":  "English, high-quality streams come first",
-                       "how":  "After changing the Torrentio and Peerflix settings I suggested, open a film in Stremio and look at the top streams."
-                   }
-               ],
     "tests":  {
                   "at":  "2027-01-01T09:45:00+10:00",
                   "cols":  [
@@ -2330,8 +2353,8 @@
                            ]
               },
     "task":  {
-                 "title":  "Community update, phase 3: tiles",
-                 "started":  "2027-01-02T11:06:44+10:00",
+                 "title":  "Community update, phase 2: small improvements",
+                 "started":  "2027-01-02T12:53:39+10:00",
                  "finished":  null,
                  "part":  0,
                  "note":  "",
@@ -2342,10 +2365,6 @@
                                },
                                {
                                    "t":  "Build on a copy",
-                                   "s":  "done"
-                               },
-                               {
-                                   "t":  "Measure the buttons at every width",
                                    "s":  "done"
                                },
                                {
@@ -2361,6 +2380,9 @@
     "questions":  [
 
                   ],
+    "checks":  [
+
+               ],
     "status":  "working",
-    "updated":  "2027-01-02T12:48:56+10:00"
+    "updated":  "2027-01-02T13:45:46+10:00"
 }
